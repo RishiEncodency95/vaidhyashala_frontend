@@ -30,7 +30,8 @@ export interface HeroSlide {
 }
 
 export interface Home2Content {
-  hero: { autoplaySeconds?: number; slides: HeroSlide[] } | null;
+  /** nextStartAt: when the next scheduled banner starts (its content comes with a fresh fetch then) */
+  hero: { autoplaySeconds?: number; slides: HeroSlide[]; nextStartAt?: string | null } | null;
   highlights: { items: { label: string }[] } | null;
   carePillars: {
     eyebrow: string;
@@ -106,7 +107,7 @@ export const defaultHeroSlide: HeroSlide = {
 };
 
 export const defaultHome2: Home2Content = {
-  hero: { autoplaySeconds: 6, slides: [defaultHeroSlide] },
+  hero: { autoplaySeconds: 5, slides: [defaultHeroSlide] },
   highlights: {
     items: [
       { label: "Ayurvedic doctor consultation" },
@@ -247,7 +248,7 @@ export async function fetchHome2(signal?: AbortSignal): Promise<Home2Content | n
     const data = (json?.data ?? null) as Home2Content | null;
     // A backend from before banners sends the hero as one slide's fields
     if (data?.hero && !Array.isArray(data.hero.slides)) {
-      data.hero = { autoplaySeconds: 6, slides: [data.hero as unknown as HeroSlide] };
+      data.hero = { autoplaySeconds: 5, slides: [data.hero as unknown as HeroSlide] };
     }
     return data;
   } catch {

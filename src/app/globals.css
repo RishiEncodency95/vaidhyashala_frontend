@@ -147,3 +147,14 @@ nextjs-portal {
   from { width: 100%; }
   to { width: 0%; }
 }
+
+/* Home page hero banners (HomeHero): the next banner slides in as the current one slides out.
+   --hero-dir is 1 for the next banner (from the right) and -1 for a swipe back. */
+@keyframes heroSlideIn {
+  from { transform: translateX(calc(var(--hero-dir, 1) * 100%)); }
+  to { transform: translateX(0); }
+}
+@keyframes heroSlideOut {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(var(--hero-dir, 1) * -100%)); }
+}

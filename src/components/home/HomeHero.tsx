@@ -3,10 +3,10 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useHome2 } from "@/components/home/Home2Provider";
 import { assetUrl } from "@/lib/api";
-import { HeroSlide, defaultHeroSlide } from "@/lib/content/home";
+import { Home2Content, HeroSlide, defaultHeroSlide, fetchHome2 } from "@/lib/content/home";
 import CmsImage, { canOptimize } from "@/components/common/CmsImage";
 import PlanConsultationModal from "@/components/consultation/PlanConsultationModal";
 
@@ -78,12 +78,13 @@ function SlideImage({ slide, first }: { slide: HeroSlide; first: boolean }) {
 }
 
 export default function HomeHero() {
-  const { hero } = useHome2();
+  const { hero: loadedHero } = useHome2();
+  // Fetched again when a scheduled banner starts while the page is open (undefined = not yet)
+  const [refreshedHero, setRefreshedHero] = useState<Home2Content["hero"] | undefined>(undefined);
+  const hero = refreshedHero !== undefined ? refreshedHero : loadedHero;
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [stopped, setStopped] = useState(false);
+  // Shown slide, the one sliding out and the direction (1 = next from the right, -1 = back)
+  const [show, setShow] = useState<{ index: number; prev: number | null; dir: 1 | -1 }>({ index: 0, prev: null, dir: 1 });
   // null until a banner's start or end time passes while the page is open: until then the
   // backend's list (already filtered when it was loaded) is used as it is
   const [now, setNow] = useState<number | null>(null);
@@ -95,11 +96,33 @@ export default function HomeHero() {
   // Hero switched on but nothing live right now: show the website's own banner
   const slides = live.length ? live : [defaultHeroSlide];
   const count = slides.length;
-  const current = index % count;
-  const autoplayMs = Math.min(Math.max(Number(hero?.autoplaySeconds) || 6, 3), 30) * 1000;
-  const paused = hovered || focused || stopped || isModalOpen || reducedMotion;
+  const current = show.index % count;
+  const outgoing = show.prev === null ? null : show.prev % count;
+  const autoplayMs = Math.min(Math.max(Number(hero?.autoplaySeconds) || 5, 3), 30) * 1000;
 
-  // Re-check the schedule when the next banner starts or ends
+  // A banner scheduled to start later is not sent ahead of time, only when it starts:
+  // fetch the banners again just after that moment
+  useEffect(() => {
+    const start = time(hero?.nextStartAt);
+    if (Number.isNaN(start)) return;
+    let active = true;
+    const wait = Math.min(Math.max(start - Date.now(), 0) + 1000, MAX_SCHEDULE_WAIT);
+    const timer = window.setTimeout(() => {
+      fetchHome2().then((content) => {
+        if (!active || !content) return;
+        setRefreshedHero(content.hero);
+        // The backend has just filtered this list by time: show it as it is (an older "now"
+        // from an earlier end time would hide the banner that has just started)
+        setNow(null);
+      });
+    }, wait);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [hero]);
+
+  // Re-check the end times of the banners on screen
   useEffect(() => {
     const t = Date.now();
     const upcoming = allSlides
@@ -111,16 +134,23 @@ export default function HomeHero() {
     return () => window.clearTimeout(timer);
   }, [allSlides, now]);
 
-  // Autoplay; any change of slide (also by hand) starts the wait again
+  // The banners change by themselves; only the consultation form, while open, holds them.
+  // Any change (also a swipe) starts the wait again.
   useEffect(() => {
-    if (count < 2 || paused) return;
-    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % count), autoplayMs);
+    if (count < 2 || isModalOpen) return;
+    const timer = window.setTimeout(
+      () => setShow((s) => ({ index: ((s.index % count) + 1) % count, prev: s.index % count, dir: 1 })),
+      autoplayMs,
+    );
     return () => window.clearTimeout(timer);
-  }, [current, count, paused, autoplayMs]);
+  }, [current, count, isModalOpen, autoplayMs]);
 
   if (!hero) return null;
 
-  const goTo = (i: number) => setIndex(((i % count) + count) % count);
+  const goTo = (i: number, dir: 1 | -1) => {
+    const next = ((i % count) + count) % count;
+    if (next !== current) setShow({ index: next, prev: current, dir });
+  };
   const multiple = count > 1;
 
   return (
@@ -128,15 +158,6 @@ export default function HomeHero() {
       className="relative w-full overflow-hidden bg-[#FAF7F2]"
       aria-roledescription={multiple ? "carousel" : undefined}
       aria-label={multiple ? "Featured" : undefined}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      // Keyboard focus pauses the slides; a mouse click or tap on a control does not
-      onFocus={(e) => {
-        if ((e.target as HTMLElement).matches?.(":focus-visible")) setFocused(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-      }}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -145,13 +166,17 @@ export default function HomeHero() {
         touchStartX.current = null;
         const end = e.changedTouches[0]?.clientX;
         if (!multiple || start === null || end === undefined || Math.abs(end - start) < 50) return;
-        goTo(end < start ? current + 1 : current - 1);
+        // A swipe on phones still moves to the next / previous banner
+        if (end < start) goTo(current + 1, 1);
+        else goTo(current - 1, -1);
       }}
     >
       {/* Every slide sits in the same grid cell, so the hero is as tall as its tallest slide */}
       <div className="grid">
         {slides.map((slide, i) => {
           const active = i === current;
+          const leaving = !active && i === outgoing;
+          const animate = !reducedMotion && outgoing !== null;
           const Heading = i === 0 ? "h1" : "h2";
           const consultation = opensConsultation(slide.primaryButtonLink);
           return (
@@ -162,8 +187,15 @@ export default function HomeHero() {
               aria-label={multiple ? `${i + 1} of ${count}` : undefined}
               aria-hidden={!active}
               inert={!active}
-              className={`relative col-start-1 row-start-1 ${active ? "z-[1] opacity-100" : "z-0 opacity-0"} ${
-                reducedMotion ? "" : "transition-opacity duration-700 ease-in-out"
+              style={{ "--hero-dir": show.dir } as React.CSSProperties}
+              className={`relative col-start-1 row-start-1 ${
+                active ? "visible z-[1]" : leaving && animate ? "visible z-0" : "invisible z-0"
+              } ${
+                animate && active
+                  ? "animate-[heroSlideIn_0.9s_cubic-bezier(0.65,0,0.35,1)_both]"
+                  : animate && leaving
+                    ? "animate-[heroSlideOut_0.9s_cubic-bezier(0.65,0,0.35,1)_both]"
+                    : ""
               }`}
             >
               {/* Background image */}
@@ -174,11 +206,7 @@ export default function HomeHero() {
               </div>
 
               {/* Content, aligned with the Navbar */}
-              <div
-                className={`relative z-10 mx-auto flex min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] xl:min-h-[580px] max-w-[1400px] flex-col justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 ${
-                  multiple ? "pb-20 sm:pb-20 lg:pb-20" : ""
-                }`}
-              >
+              <div className="relative z-10 mx-auto flex min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] xl:min-h-[580px] max-w-[1400px] flex-col justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
                 <div className="max-w-xl lg:max-w-2xl">
                   {slide.eyebrow && (
                     <span className="text-[12.5px] sm:text-[13px] lg:text-[13.5px] font-bold tracking-[2px] uppercase text-[#A58351]">
@@ -240,60 +268,6 @@ export default function HomeHero() {
           );
         })}
       </div>
-
-      {/* Slide controls: only when more than one banner is live */}
-      {multiple && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-5 sm:bottom-7 z-20">
-          <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 sm:px-6 lg:px-8">
-            <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#D0C9BD] bg-[#FAF7F2]/85 px-2 py-1.5 backdrop-blur-xs">
-              <button
-                type="button"
-                onClick={() => goTo(current - 1)}
-                aria-label="Previous banner"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0E382B] transition-colors hover:bg-[#F2ECE1] cursor-pointer"
-              >
-                <ChevronLeft className="h-4.5 w-4.5" />
-              </button>
-              <div className="flex items-center gap-1.5">
-                {slides.map((slide, i) => (
-                  <button
-                    key={slide._id ?? i}
-                    type="button"
-                    onClick={() => goTo(i)}
-                    aria-label={`Show banner ${i + 1} of ${count}`}
-                    aria-current={i === current ? "true" : undefined}
-                    className="flex h-8 items-center justify-center px-0.5 cursor-pointer"
-                  >
-                    <span
-                      className={`block h-2 rounded-full transition-all duration-300 ${
-                        i === current ? "w-6 bg-[#0A3527]" : "w-2 bg-[#0A3527]/30 hover:bg-[#0A3527]/50"
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => goTo(current + 1)}
-                aria-label="Next banner"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0E382B] transition-colors hover:bg-[#F2ECE1] cursor-pointer"
-              >
-                <ChevronRight className="h-4.5 w-4.5" />
-              </button>
-              {!reducedMotion && (
-                <button
-                  type="button"
-                  onClick={() => setStopped((s) => !s)}
-                  aria-label={stopped ? "Play banners" : "Pause banners"}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#0E382B] transition-colors hover:bg-[#F2ECE1] cursor-pointer"
-                >
-                  {stopped ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Consultation form (primary buttons without a page link) */}
       <PlanConsultationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
