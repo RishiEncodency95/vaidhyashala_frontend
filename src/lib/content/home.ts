@@ -7,20 +7,30 @@
 
 import { API_BASE } from "@/lib/api";
 
+/** One home page banner (Admin → Home Banners). The backend sends only the live ones, in order. */
+export interface HeroSlide {
+  _id?: string;
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  titleHighlight: string;
+  subtitle: string;
+  primaryButtonLabel: string;
+  /** Empty or "#consultation" opens the consultation form */
+  primaryButtonLink: string;
+  secondaryButtonLabel: string;
+  secondaryButtonLink: string;
+  image: string;
+  /** Picture for phones; the main image is used when empty */
+  mobileImage?: string;
+  imageAlt: string;
+  /** Schedule (ISO dates); null = no limit */
+  startAt?: string | null;
+  endAt?: string | null;
+}
+
 export interface Home2Content {
-  hero: {
-    eyebrow: string;
-    titleLine1: string;
-    titleLine2: string;
-    titleHighlight: string;
-    subtitle: string;
-    primaryButtonLabel: string;
-    primaryButtonLink: string;
-    secondaryButtonLabel: string;
-    secondaryButtonLink: string;
-    image: string;
-    imageAlt: string;
-  } | null;
+  hero: { autoplaySeconds?: number; slides: HeroSlide[] } | null;
   highlights: { items: { label: string }[] } | null;
   carePillars: {
     eyebrow: string;
@@ -79,20 +89,24 @@ export interface Home2Content {
   seo?: { metaTitle?: string };
 }
 
+/** The banner the page shipped with: shown when the API is down or no banner is live */
+export const defaultHeroSlide: HeroSlide = {
+  eyebrow: "Rooted in Ayurveda. Focused on you.",
+  titleLine1: "Your care.",
+  titleLine2: "Our Ayurvedic",
+  titleHighlight: "approach.",
+  subtitle: "Doctor consultations, Panchakarma therapies and Ayurvedic medicines, with care tailored to you.",
+  primaryButtonLabel: "Book a Consultation",
+  primaryButtonLink: "/#consultation",
+  secondaryButtonLabel: "Explore Therapies",
+  secondaryButtonLink: "/treatments",
+  image: "/home/hm0.webp",
+  mobileImage: "",
+  imageAlt: "Vaidhyashala Clinic Reception and Lounge - Your care. Our Ayurvedic approach.",
+};
+
 export const defaultHome2: Home2Content = {
-  hero: {
-    eyebrow: "Rooted in Ayurveda. Focused on you.",
-    titleLine1: "Your care.",
-    titleLine2: "Our Ayurvedic",
-    titleHighlight: "approach.",
-    subtitle: "Doctor consultations, Panchakarma therapies and Ayurvedic medicines, with care tailored to you.",
-    primaryButtonLabel: "Book a Consultation",
-    primaryButtonLink: "/#consultation",
-    secondaryButtonLabel: "Explore Therapies",
-    secondaryButtonLink: "/treatments",
-    image: "/home/hm0.webp",
-    imageAlt: "Vaidhyashala Clinic Reception and Lounge - Your care. Our Ayurvedic approach.",
-  },
+  hero: { autoplaySeconds: 6, slides: [defaultHeroSlide] },
   highlights: {
     items: [
       { label: "Ayurvedic doctor consultation" },
@@ -230,7 +244,12 @@ export async function fetchHome2(signal?: AbortSignal): Promise<Home2Content | n
     const res = await fetch(`${API_BASE}/website/home2`, { cache: "no-store", signal });
     if (!res.ok) return null;
     const json = await res.json();
-    return (json?.data ?? null) as Home2Content | null;
+    const data = (json?.data ?? null) as Home2Content | null;
+    // A backend from before banners sends the hero as one slide's fields
+    if (data?.hero && !Array.isArray(data.hero.slides)) {
+      data.hero = { autoplaySeconds: 6, slides: [data.hero as unknown as HeroSlide] };
+    }
+    return data;
   } catch {
     return null;
   }
