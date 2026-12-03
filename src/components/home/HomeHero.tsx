@@ -36,30 +36,44 @@ const subscribeReducedMotion = (onChange: () => void) => {
 const useReducedMotion = () =>
   useSyncExternalStore(subscribeReducedMotion, () => window.matchMedia(reducedMotionQuery).matches, () => false);
 
-const IMAGE_CLASS = "h-full w-full object-cover object-right";
+/** Text and buttons are optional: a banner without any shows only its picture */
+const hasText = (slide: HeroSlide) =>
+  [
+    slide.eyebrow,
+    slide.titleLine1,
+    slide.titleLine2,
+    slide.titleHighlight,
+    slide.subtitle,
+    slide.primaryButtonLabel,
+    slide.secondaryButtonLabel,
+  ].some((value) => (value || "").trim() !== "");
 
-/** Background picture: a separate image for phones when the admin added one */
-function SlideImage({ slide, first }: { slide: HeroSlide; first: boolean }) {
+/**
+ * Background picture: a separate image for phones when the admin added one. With text the
+ * subject sits on the right (the text is on the left); a picture on its own is centred.
+ */
+function SlideImage({ slide, first, centred, alt }: { slide: HeroSlide; first: boolean; centred: boolean; alt: string }) {
   const src = assetUrl(slide.image || defaultHeroSlide.image);
   const mobileSrc = assetUrl(slide.mobileImage);
   const loading = first ? "eager" : "lazy";
   const fetchPriority = first ? "high" : "auto";
+  const imageClass = `h-full w-full object-cover ${centred ? "object-center" : "object-right"}`;
 
   if (!mobileSrc) {
     return (
       <CmsImage
         src={src}
-        alt={slide.imageAlt}
+        alt={alt}
         fill
         sizes="100vw"
         loading={loading}
         fetchPriority={fetchPriority}
-        className={IMAGE_CLASS}
+        className={imageClass}
       />
     );
   }
 
-  const common = { alt: slide.imageAlt, fill: true, sizes: "100vw" } as const;
+  const common = { alt, fill: true, sizes: "100vw" } as const;
   const { props: mobile } = getImageProps({ ...common, src: mobileSrc, unoptimized: !canOptimize(mobileSrc) });
   const { props: desktop } = getImageProps({
     ...common,
@@ -72,7 +86,7 @@ function SlideImage({ slide, first }: { slide: HeroSlide; first: boolean }) {
     <picture>
       <source media="(max-width: 767px)" srcSet={mobile.srcSet || mobile.src} sizes={mobile.sizes} />
       {/* next/image cannot switch pictures by screen size, so its props go on a plain <picture> */}
-      <img {...desktop} alt={slide.imageAlt} className={IMAGE_CLASS} />
+      <img {...desktop} alt={alt} className={imageClass} />
     </picture>
   );
 }
@@ -179,6 +193,11 @@ export default function HomeHero() {
           const animate = !reducedMotion && outgoing !== null;
           const Heading = i === 0 ? "h1" : "h2";
           const consultation = opensConsultation(slide.primaryButtonLink);
+          const withText = hasText(slide);
+          const hasTitle = Boolean(slide.titleLine1 || slide.titleLine2 || slide.titleHighlight);
+          // A picture-only first banner still gives the page its main heading, from the
+          // image description (read once: the picture itself is then marked decorative)
+          const hiddenHeading = !withText && i === 0 && Boolean(slide.imageAlt?.trim());
           return (
             <div
               key={slide._id ?? i}
@@ -200,69 +219,76 @@ export default function HomeHero() {
             >
               {/* Background image */}
               <div className="absolute inset-0 z-0">
-                <SlideImage slide={slide} first={i === 0} />
+                <SlideImage slide={slide} first={i === 0} centred={!withText} alt={hiddenHeading ? "" : slide.imageAlt} />
                 {/* Soft responsive fade on smaller screens to ensure pristine text readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent sm:via-[#FAF7F2]/40 md:hidden" />
+                {withText && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent sm:via-[#FAF7F2]/40 md:hidden" />
+                )}
               </div>
 
-              {/* Content, aligned with the Navbar */}
+              {/* Content, aligned with the Navbar (also keeps a picture-only banner the same height) */}
               <div className="relative z-10 mx-auto flex min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] xl:min-h-[580px] max-w-[1400px] flex-col justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-                <div className="max-w-xl lg:max-w-2xl">
-                  {slide.eyebrow && (
-                    <span className="text-[12.5px] sm:text-[13px] lg:text-[13.5px] font-bold tracking-[2px] uppercase text-[#A58351]">
-                      {slide.eyebrow}
-                    </span>
-                  )}
+                {hiddenHeading && <Heading className="sr-only">{slide.imageAlt}</Heading>}
+                {withText && (
+                  <div className="max-w-xl lg:max-w-2xl">
+                    {slide.eyebrow && (
+                      <span className="text-[12.5px] sm:text-[13px] lg:text-[13.5px] font-bold tracking-[2px] uppercase text-[#A58351]">
+                        {slide.eyebrow}
+                      </span>
+                    )}
 
-                  <Heading className="mt-2.5 font-serif text-[44px] sm:text-[54px] lg:text-[60px] xl:text-[68px] font-medium leading-[1.06] tracking-[-0.02em] text-[#0F382B]">
-                    {[slide.titleLine1, slide.titleLine2].filter(Boolean).map((line, n) => (
-                      <React.Fragment key={n}>
-                        {line}
-                        <br />
-                      </React.Fragment>
-                    ))}
-                    {slide.titleHighlight && <span className="italic font-medium">{slide.titleHighlight}</span>}
-                  </Heading>
-
-                  {slide.subtitle && (
-                    <p className="mt-3.5 sm:mt-4 text-[16px] sm:text-[17px] lg:text-[18px] font-medium leading-[1.6] text-[#4A5950] max-w-[520px]">
-                      {slide.subtitle}
-                    </p>
-                  )}
-
-                  {(slide.primaryButtonLabel || slide.secondaryButtonLabel) && (
-                    <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
-                      {slide.primaryButtonLabel &&
-                        (consultation ? (
-                          <button
-                            type="button"
-                            onClick={() => setIsModalOpen(true)}
-                            className="group inline-flex items-center gap-3 rounded-md bg-[#0A3527] px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534] cursor-pointer"
-                          >
-                            <span>{slide.primaryButtonLabel}</span>
-                            <ArrowRight className="h-4.5 w-4.5 sm:h-5 sm:w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                          </button>
-                        ) : (
-                          <Link
-                            href={slide.primaryButtonLink}
-                            className="group inline-flex items-center gap-3 rounded-md bg-[#0A3527] px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534]"
-                          >
-                            <span>{slide.primaryButtonLabel}</span>
-                            <ArrowRight className="h-4.5 w-4.5 sm:h-5 sm:w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                          </Link>
+                    {hasTitle && (
+                      <Heading className="mt-2.5 font-serif text-[44px] sm:text-[54px] lg:text-[60px] xl:text-[68px] font-medium leading-[1.06] tracking-[-0.02em] text-[#0F382B]">
+                        {[slide.titleLine1, slide.titleLine2].filter(Boolean).map((line, n) => (
+                          <React.Fragment key={n}>
+                            {line}
+                            <br />
+                          </React.Fragment>
                         ))}
+                        {slide.titleHighlight && <span className="italic font-medium">{slide.titleHighlight}</span>}
+                      </Heading>
+                    )}
 
-                      {slide.secondaryButtonLabel && (
-                        <Link
-                          href={slide.secondaryButtonLink || "/treatments"}
-                          className="inline-flex items-center rounded-md border border-[#D0C9BD] bg-[#FAF7F2]/80 backdrop-blur-xs px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-[#0E382B] transition-all hover:border-[#0E382B] hover:bg-[#F2ECE1]"
-                        >
-                          <span>{slide.secondaryButtonLabel}</span>
-                        </Link>
-                      )}
-                    </div>
-                  )}
-                </div>
+                    {slide.subtitle && (
+                      <p className="mt-3.5 sm:mt-4 text-[16px] sm:text-[17px] lg:text-[18px] font-medium leading-[1.6] text-[#4A5950] max-w-[520px]">
+                        {slide.subtitle}
+                      </p>
+                    )}
+
+                    {(slide.primaryButtonLabel || slide.secondaryButtonLabel) && (
+                      <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
+                        {slide.primaryButtonLabel &&
+                          (consultation ? (
+                            <button
+                              type="button"
+                              onClick={() => setIsModalOpen(true)}
+                              className="group inline-flex items-center gap-3 rounded-md bg-[#0A3527] px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534] cursor-pointer"
+                            >
+                              <span>{slide.primaryButtonLabel}</span>
+                              <ArrowRight className="h-4.5 w-4.5 sm:h-5 sm:w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                            </button>
+                          ) : (
+                            <Link
+                              href={slide.primaryButtonLink}
+                              className="group inline-flex items-center gap-3 rounded-md bg-[#0A3527] px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534]"
+                            >
+                              <span>{slide.primaryButtonLabel}</span>
+                              <ArrowRight className="h-4.5 w-4.5 sm:h-5 sm:w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                            </Link>
+                          ))}
+
+                        {slide.secondaryButtonLabel && (
+                          <Link
+                            href={slide.secondaryButtonLink || "/treatments"}
+                            className="inline-flex items-center rounded-md border border-[#D0C9BD] bg-[#FAF7F2]/80 backdrop-blur-xs px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-[#0E382B] transition-all hover:border-[#0E382B] hover:bg-[#F2ECE1]"
+                          >
+                            <span>{slide.secondaryButtonLabel}</span>
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           );
