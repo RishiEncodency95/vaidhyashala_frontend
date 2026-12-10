@@ -36,10 +36,10 @@ const LEAD_OTP_PROFILE = "CHAT_LEAD";
 
 const T = {
   en: {
-    name: "Salu",
+    name: "Vidya",
     subtitle: "Vaidhyashala Assistant",
     greetTitle: "Namaskar! 🙏",
-    greetLine: "I'm Salu, your Ayurveda care assistant.",
+    greetLine: "I'm Vidya, your Ayurveda care assistant.",
     followUp: "Contact details only for follow-up",
     askName: "May I know your name?",
     namePlaceholder: "Type your name...",
@@ -68,10 +68,10 @@ const T = {
     times: ["Any working-hour slot", "Morning (10 AM – 1 PM)", "Afternoon (1 PM – 4 PM)", "Evening (4 PM – 7 PM)"],
   },
   hi: {
-    name: "शालू",
+    name: "विद्या",
     subtitle: "वैद्यशाला सहायक",
     greetTitle: "नमस्कार! 🙏",
-    greetLine: "मैं शालू हूँ, आपकी आयुर्वेद सहायक।",
+    greetLine: "मैं विद्या हूँ, आपकी आयुर्वेद सहायक।",
     followUp: "संपर्क विवरण केवल फ़ॉलो-अप के लिए",
     askName: "क्या मैं आपका नाम जान सकता हूँ?",
     namePlaceholder: "अपना नाम लिखें...",

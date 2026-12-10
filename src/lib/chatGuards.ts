@@ -22,30 +22,38 @@ const squeeze = (value: string) =>
 const EXACT_WORDS = [
   // English
   "ass", "dick", "dik", "shit", "shitty", "bullshit", "fck", "wtf", "stfu", "idiot", "stupid", "dumbass", "jackass",
-  "porn", "nude", "nudes", "boobs", "pussy", "cock", "twat", "prick",
+  "porn", "nude", "nudes", "boobs", "pussy", "cock", "twat", "prick", "sex", "sexy", "sexual", "horny",
   // Hinglish
   "harami", "haramzada", "haramzadi", "kamina", "kamine", "kameena", "kameene", "kutta", "kutte", "kuttiya", "suar", "suwar",
   "gand", "gaand", "gandu", "gaandu", "lund", "lauda", "laude", "lavda", "lavde", "lawda", "lawde", "lodu", "loda", "lode", "lodey", "randi",
-  "randiya", "randwa", "chodu", "chut", "chinal", "bsdk", "bkl", "mkc", "mkb", "tharki",
+  "randiya", "randwa", "chodu", "chut", "chinal", "bsdk", "bkl", "mkc", "mkb", "tharki", "bc", "mc", "chudai", "chudwa",
+  "chudwana", "chodunga", "chodenge", "jhant", "jhaant", "kutti",
   "pagal", "ullu", "gadha", "gadhe", "bewakoof", "bewkoof", "kaminey", "bastord", "bastad",
   // Hindi
   "गांड", "गाँड", "गांडू", "लंड", "लौड़ा", "लोड़ा", "रंडी", "हरामी", "हरामज़ादा", "कमीना", "कमीने", "कुत्ता", "कुत्ते", "कुतिया",
-  "सुअर", "चूत", "छिनाल", "ठरकी", "लौड़े", "लोड़े", "लौडे", "लोडे", "लौड़ा", "लोडू", "लंडू", "बास्टर्ड", "फक",
+  "सुअर", "चूत", "छिनाल", "ठरकी", "सेक्स", "सेक्सी", "चुदाई", "झांट", "झाँट", "लौड़े", "लोड़े", "लौडे", "लोडे", "लौड़ा", "लोडू", "लंडू", "बास्टर्ड", "फक",
+  // English ones as they come written in Devanagari (a Hindi keyboard, or a voice call's words): "बुलशिट", "फकिंग"
+  // (not "शीट", a sheet, nor "बीच", between)
+  "बुलशिट", "बुलशीट", "शिट", "बस्टर्ड", "बास्टड", "बैस्टर्ड", "फ़क", "फकिंग", "फ़किंग", "फक्ड", "बिच", "बिचेस", "बास्टर्ड्स", "इडियट", "स्टूपिड", "स्टुपिड",
+  "एसहोल", "ऐसहोल", "असहोल", "डिकहेड", "स्लट", "रिटार्ड",
 ].map(squeeze);
 
 // Word beginnings that are always abusive ("fucking", "bitches", "chutiyapa", "bhosdike")
 const WORD_STARTS = [
   "fuck", "fuk", "motherf", "bitch", "bastard", "asshole", "cunt", "slut", "whore", "dickhead", "retard", "nigg",
-  "chutiy", "chutia", "chootiy", "madarch", "maderch", "madarj", "behench", "bhench", "benchod", "bhosd", "bhosad", "bosd", "bosad",
+  "chutiy", "chutia", "chootiy", "madarch", "maderch", "madarj", "mdrch", "behench", "behnch", "bahench", "bahanch", "bhench", "bhnch",
+  "benchod", "banchod", "bhosd", "bhosad", "bosd", "bosad", "bhadw", "bhadv",
   "jhaatu", "jhantu", "haramkh",
   "चूतिय", "चुतिय", "मादरच", "बहनच", "बहेनच", "भेनच", "भोसड", "भोसड़", "हरामख", "भड़व", "भडव", "चोद",
+  // "motherfucker" in Devanagari ("मदरफकर", "मादरफ़कर")
+  "मदरफ", "मादरफ",
 ].map(squeeze);
 
 const EXACT_SET = new Set(EXACT_WORDS);
 // Abuse made of ordinary words ("go to hell", "teri maa ki …", "bhen ke …"): matched as whole words in a row
 const PHRASES = [
   // English
-  "go to hell", "go 2 hell", "go hell", "burn in hell", "rot in hell", "screw you", "shut up bitch", "kill yourself", "son of a bitch",
+  "go to hell", "go 2 hell", "go hell", "get lost", "get the hell out", "fuck off", "piss off", "burn in hell", "rot in hell", "screw you", "shut up bitch", "kill yourself", "son of a bitch",
   // Hinglish: maa / behen gaali, "bhaad mein jaa"
   "teri maa ki", "teri ma ki", "teri maa ka", "teri ma ka", "teri maa ke", "teri ma ke", "tere maa ki", "teri mummy ki",
   "teri behen ki", "teri bahen ki", "teri behan ki", "teri bhen ki", "teri behen ka", "teri bhen ka",
@@ -60,6 +68,9 @@ const PHRASES = [
   "तेरी माँ की", "तेरी मां की", "तेरी माँ का", "तेरी मां का", "तेरी बहन की", "तेरी बहन का", "माँ की चूत", "मां की चूत",
   "बहन के लौड़े", "माँ के लौड़े", "भाड़ में जा", "भाड़ में जाओ", "भाड़ मे जा", "नरक में जा", "जहन्नुम में जा",
   "बहन की चूत", "बहेन की चूत", "भेन की चूत", "गांड मरवा", "गांड मार",
+  // English ones in Devanagari
+  "गो टू हेल", "गो टु हेल", "गो टू हैल", "गो टु हैल", "गो हेल", "गेट लॉस्ट", "गेट लोस्ट", "गेट लास्ट", "बर्न इन हेल", "फक यू", "फ़क यू", "फक यु", "फ़क यु",
+  "मदर फकर", "मदर फ़कर", "बुल शिट", "सन ऑफ अ बिच", "सन ऑफ़ अ बिच", "शट अप बिच", "स्क्रू यू", "किल योरसेल्फ",
 ];
 let phraseKeys: string[] | null = null; // squeezed like the text, made on first use (tokensOf is below)
 const hasBadPhrase = (tokens: string[]) => {
@@ -82,6 +93,33 @@ const isBadWord = (token: string) => {
   }
   return EXACT_SET.has(token) || WORD_STARTS.some((start) => token.startsWith(start));
 };
+
+/* Said aloud, the speech recognizer now and then writes an ordinary word as one of these: "Sikh" or "sects" as "sex",
+   "बीच" as "बिच", "Dixit" as "dick", "छूट" (a discount) as "chut", "load" as "lode", initials as "BC" — and a mild word
+   ("pagal", "stupid") may be about anything. In a voice call these never get the filter's warning (27 Nov 2026: a
+   tester asking about the Sikh community was warned, and the words weren't even shown): they go to Vidya, who warns
+   only when it really is aimed at her (her rule 5c). */
+const SPOKEN_LOOKALIKES = new Set(
+  [
+    "ass", "dick", "dik", "bc", "mc", "mkc", "mkb", "bkl", "gand", "gaand", "chut", "lund", "loda", "lode", "lodey", "lodu",
+    "kutta", "kutte", "kutti", "suar", "suwar", "pagal", "ullu", "gadha", "gadhe", "idiot", "stupid", "cock", "prick",
+    "बिच", "फक", "शिट", "इडियट", "स्टूपिड", "स्टुपिड",
+  ].map(squeeze)
+);
+/* "sex", "sexy" in a call: a warning, as typed — except beside a word about a faith or a community ("how about sex
+   community", "सेक्स धर्म के लोग"), where it was surely "Sikh" misheard */
+const SEX_WORDS = new Set(["sex", "sexy", "sexual", "सेक्स", "सेक्सी"].map(squeeze));
+const FAITH_NEAR =
+  /communit|religio|faith|samaj|samaaj|dharm|panth|guru|gurdwara|gurudwara|sardar|turban|punjab|people|\blog\b|सिख|समुदाय|समाज|धर्म|पंथ|गुरु|गुरुद्वार|सरदार|पंजाब|लोग/iu;
+
+/** isAbusive for words heard in a voice call: not a word that can be an ordinary one misheard (SPOKEN_LOOKALIKES, or
+    "sex" beside a faith or a community: "Sikh") */
+export function isAbusiveSpoken(text: string): boolean {
+  if (text.toLowerCase().split(/[^\p{L}]+/u).some((w) => UNSQUEEZED_WORDS.has(w))) return true;
+  const tokens = tokensOf(text);
+  const misheard = (token: string) => SPOKEN_LOOKALIKES.has(token) || (SEX_WORDS.has(token) && FAITH_NEAR.test(text));
+  return tokens.some((token) => !misheard(token) && isBadWord(token)) || hasBadPhrase(tokens);
+}
 
 /** True if the text contains an abusive word, also when spelled "f u c k", "f.u.c.k" or "f*ck". */
 export function isAbusive(text: string): boolean {

@@ -1,7 +1,7 @@
-/* A spoken call with the website chat's assistant (components/chatbot/Chatbot.tsx, Saumya; ported from the Design House chat).
+/* A spoken call with the website chat's assistant (components/chatbot/Chatbot.tsx, Vidya; ported from the Design House chat).
    Two kinds, with the same events for the chat window:
    - openPipelineCall: a WebSocket to the backend, which runs Deepgram (hears), OpenAI (thinks) and Sarvam (speaks, in
-     Saumya's Hindi voice). The mic goes out as 16 kHz PCM; her voice comes back as one MP3 per sentence.
+     Vidya's Hindi voice). The mic goes out as 16 kHz PCM; her voice comes back as one MP3 per sentence.
    - openCall: WebRTC to OpenAI's Realtime voice model. The backend opens the call, so no key is in the browser; after
      that sound goes straight between the browser and OpenAI, and events come over a data channel.
 
@@ -35,6 +35,15 @@ const AFTER_ASSISTANT_MS = 350; // the room still rings for a moment after it st
 const KEEP_OPEN_MS = 700; // the small pauses inside a sentence
 const LOOK_AHEAD_S = 0.16; // the sound waits this long, so the gate opens before the first word goes through
 const MAIN_VOICE_FORGET_PER_MS = 0.00001; // it fades (half in about a minute), for someone moving away or a new speaker
+/* Her voice as it plays (the pipeline call knows it): how much of it comes back to the mic is learned, and the echo
+   expected at each moment follows what she is saying then, instead of one average. With weak echo cancellation (laptop
+   speakers) the average either shut the visitor out while she spoke (they could never stop her) or let her own loud
+   syllables through as if they were the visitor. */
+const FAR_DECAY_PER_40MS = 0.55; // the room rings on a little after each syllable
+const OVER_ECHO_MARGIN_KNOWN = 1.6; // the echo expected from what she is saying is closer than an average: a smaller margin
+const FAR_MIN = 0.004; // quieter than this, she is between words
+const MOST_COUPLING = 1.2; // more than this coming back isn't her voice
+const ECHO_BAR_LIMIT_KNOWN = 0.2; // the bar can go this high when it follows her voice as it plays
 
 /** Decides from sound levels alone whether to let the mic's sound through. Separate from the mic, so it can be tested. */
 export const createVoiceGate = () => {
@@ -49,6 +58,12 @@ export const createVoiceGate = () => {
   let learnEcho = 0;
   let afterAssistant = 0;
   let mainVoiceShare = MAIN_VOICE_SHARE;
+  // Her echo level is already known (taken off hold): not learned again while she says her next line
+  let echoKnown = false;
+  // With her voice as it plays (`far`): how much of it comes back, and how loud it has just been (with the room's ring)
+  let coupling = 0;
+  let farEnv = 0;
+  let lastBar = 0;
 
   const room = () => Math.max(QUIETEST_ROOM, Math.min(...recentLevels));
 
@@ -59,15 +74,27 @@ export const createVoiceGate = () => {
     },
 
     setAssistantTalking(on: boolean) {
-      if (on && !assistantTalking) learnEcho = LEARN_ECHO_MS;
-      if (!on && assistantTalking) afterAssistant = AFTER_ASSISTANT_MS;
+      if (on && !assistantTalking && !echoKnown) learnEcho = LEARN_ECHO_MS;
+      if (!on && assistantTalking) {
+        afterAssistant = AFTER_ASSISTANT_MS;
+        echoKnown = false;
+      }
       assistantTalking = on;
     },
 
-    /** One short piece of sound: its level, and how long it lasted. Returns whether the gate is open. */
-    frame(level: number, ms: number) {
+    /* Taken off hold: she speaks at once, and the visitor may already be talking (or start at any moment). How loud her
+       voice comes back is known from earlier in the call, so it isn't learned again for this line: learning it then
+       would take their voice for her echo and shut them out, and she couldn't be interrupted. */
+    keepEcho() {
+      if (echo > 0) echoKnown = true;
+    },
+
+    /** One short piece of sound: its level, and how long it lasted (and `far`: how loud her voice is playing now, when
+        known). Returns whether the gate is open. */
+    frame(level: number, ms: number, far?: number) {
       recentLevels.push(level);
       if (recentLevels.length * ms > ROOM_WINDOW_MS) recentLevels.shift();
+      if (far !== undefined) farEnv = Math.max(far, farEnv * Math.pow(FAR_DECAY_PER_40MS, ms / 40));
       if (warmUp > 0) {
         warmUp -= ms;
         return false;
@@ -77,10 +104,22 @@ export const createVoiceGate = () => {
       if (afterAssistant > 0) afterAssistant -= ms;
       // How loud its voice comes back. Anything louder than the limit is a person, not the speakers.
       // Not while the gate is open: that is the visitor talking over it, and learning their voice as "echo" shut them out
-      if (assistantTalking && !open && level < ECHO_BAR_LIMIT) echo += (level - echo) * (level > echo ? 0.1 : 0.002);
+      if (assistantTalking && !open && !echoKnown && level < ECHO_BAR_LIMIT) echo += (level - echo) * (level > echo ? 0.1 : 0.002);
+      // Her voice as it plays known: how much of it comes back, learned at once when she starts and slowly after (rising
+      // slowly, so the visitor's voice over hers isn't learned as her echo)
+      if (far !== undefined && assistantTalking && !open && farEnv > FAR_MIN) {
+        const share = Math.min(MOST_COUPLING, level / farEnv);
+        coupling += (share - coupling) * (learnEcho > 0 ? 0.3 : share > coupling ? 0.02 : 0.05);
+      }
 
-      const echoBar = assistantHeard ? Math.min(ECHO_BAR_LIMIT, Math.max(OVER_THE_ASSISTANT, echo * OVER_ECHO_MARGIN)) : 0;
+      const echoBar = !assistantHeard
+        ? 0
+        : far !== undefined
+          ? // the echo expected now, from what she is saying now: low between her words, so the visitor gets through
+            Math.min(ECHO_BAR_LIMIT_KNOWN, Math.max(OVER_THE_ASSISTANT, coupling * farEnv * OVER_ECHO_MARGIN_KNOWN))
+          : Math.min(ECHO_BAR_LIMIT, Math.max(OVER_THE_ASSISTANT, echo * OVER_ECHO_MARGIN));
       const bar = Math.max(SPEECH_LEVEL, room() * NOISE_MARGIN, Math.min(MAIN_VOICE_BAR_LIMIT, mainVoice * mainVoiceShare), echoBar);
+      lastBar = bar;
 
       if (learnEcho > 0) {
         learnEcho -= ms;
@@ -103,6 +142,16 @@ export const createVoiceGate = () => {
       }
       mainVoice *= 1 - MAIN_VOICE_FORGET_PER_MS * ms;
       return open;
+    },
+
+    /** Whether a voice is coming through right now (not the gate staying open over a pause, or after a click) */
+    voicedNow() {
+      return open && voiced >= OPEN_AFTER_MS;
+    },
+
+    /** For the logs: the level a voice had to pass in the last piece of sound, and how much of her voice comes back */
+    diagnostics() {
+      return { bar: lastBar, coupling, echo };
     },
 
     /** How much to turn the sound up, so that a quiet mic still reaches the assistant clearly */
@@ -146,12 +195,18 @@ export interface Call {
   send: (event: object) => void;
   /** Pipeline call only: says this fixed line (the greeting) as it is, without asking the model */
   say?: (text: string) => void;
+  /** Pipeline call only: what she already said outside the call (the intro video): remembered, not said again */
+  said?: (text: string) => void;
   /** Back from hold: she picks up where they left off, without greeting again */
   resume: () => void;
+  /** The Hold button: on, she stops at once and nothing more of hers is heard until it is off (then `resume`) */
+  hold: (on: boolean) => void;
   setAssistantTalking: (on: boolean) => void;
   setMuted: (on: boolean) => void;
   /** Turns noise cancellation on or off during the call */
   setNoiseCancel: (on: boolean) => void;
+  /** How loud her voice plays (1 = as made; above 1 louder, the pipeline call only) */
+  setVolume?: (level: number) => void;
   stop: () => void;
 }
 
@@ -192,8 +247,16 @@ const addWorklet = async (ctx: AudioContext, code: string) => {
   }
 };
 
-/** The mic, through the voice gate: `gated` carries only the visitor's voice (silence otherwise) */
-const openMic = async (ctx: AudioContext, onLevel: (level: number) => void, noiseCancel: boolean) => {
+/** The mic, through the voice gate: `gated` carries only the visitor's voice (silence otherwise). `onVoice`: for each
+    piece of sound, whether their voice is coming through right now, how long the piece was and how loud. `herLevel`:
+    how loud her voice is playing right now (the pipeline call), so the gate expects her echo from it */
+const openMic = async (
+  ctx: AudioContext,
+  onLevel: (level: number) => void,
+  noiseCancel: boolean,
+  onVoice?: (voiced: boolean, ms: number, level: number) => void,
+  herLevel?: () => number
+) => {
   // The browser's own filters first: they remove the assistant's voice from the speakers, and steady noise. Not its
   // automatic volume: that lifts distant voices, and how loud a voice really is tells the gate who is at the mic.
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
@@ -220,8 +283,15 @@ const openMic = async (ctx: AudioContext, onLevel: (level: number) => void, nois
   gate.setStrict(noiseCancel);
   tap.port.onmessage = ({ data }: MessageEvent<{ level: number; ms: number }>) => {
     onLevel(muted ? 0 : data.level);
-    const open = gate.frame(data.level, data.ms);
-    gain.gain.setTargetAtTime(open && !muted ? gate.volume() : 0, ctx.currentTime, 0.015);
+    // Muted or on hold: the gate doesn't listen either, so someone talking in the room meanwhile (or the visitor on
+    // the phone to someone else) can't teach it a louder "visitor's voice" that would shut them out after Resume
+    if (muted) {
+      onVoice?.(false, data.ms, 0);
+      return;
+    }
+    const open = gate.frame(data.level, data.ms, herLevel?.());
+    gain.gain.setTargetAtTime(open ? gate.volume() : 0, ctx.currentTime, 0.015);
+    onVoice?.(gate.voicedNow(), data.ms, data.level);
   };
 
   return {
@@ -314,7 +384,18 @@ export async function openCall(events: CallEvents, options: { noiseCancel: boole
     };
     return {
       send,
-      resume: () => send({ type: "response.create", response: { instructions: BACK_FROM_HOLD } }),
+      // She carries on at once; her known echo level lets the visitor talk over her (see keepEcho)
+      resume: () => {
+        gate.keepEcho();
+        send({ type: "response.create", response: { instructions: BACK_FROM_HOLD } });
+      },
+      // A reply OpenAI starts anyway (from what they said just before Hold) isn't heard either
+      hold: (on) => {
+        speaker.muted = on;
+        if (!on) return;
+        send({ type: "response.cancel" });
+        send({ type: "output_audio_buffer.clear" });
+      },
       setAssistantTalking: gate.setAssistantTalking,
       setNoiseCancel: gate.setStrict,
       setMuted: mic.setMuted,
@@ -330,6 +411,10 @@ export async function openCall(events: CallEvents, options: { noiseCancel: boole
 
 // After her last sentence ends, wait this long for the next one before saying she has stopped talking
 const BETWEEN_SENTENCES_MS = 300;
+// Barge-in: their voice over hers this long holds her voice at once; quiet again this long, and with no word from the
+// server that they really spoke to her, she goes on from where she stopped
+const PAUSE_AFTER_MS = 100;
+const RESUME_AFTER_MS = 700;
 
 /** The pipeline call (Deepgram + OpenAI + Sarvam on the backend) over a WebSocket. Call it from a click. */
 export async function openPipelineCall(
@@ -350,10 +435,39 @@ export async function openPipelineCall(
   /* Her voice: each sentence (an MP3) is decoded and played straight after the one before */
   const voice = ctx.createGain();
   voice.connect(ctx.destination);
-  const sounding = new Set<AudioBufferSourceNode>();
+  // How loud it is playing at each moment, for the mic's gate (her echo is expected from it)
+  const herMeter = ctx.createAnalyser();
+  herMeter.fftSize = 2048;
+  voice.connect(herMeter);
+  const herSamples = new Float32Array(herMeter.fftSize);
+  const herLevel = () => {
+    herMeter.getFloatTimeDomainData(herSamples);
+    let sum = 0;
+    for (const x of herSamples) sum += x * x;
+    return Math.sqrt(sum / herSamples.length);
+  };
+  // What is playing or set to play: the sentence's sound, where it starts in it, and when (on the AudioContext's clock)
+  type Sound = { source: AudioBufferSourceNode; buffer: AudioBuffer; key: string; at: number; offset: number; shown?: ReturnType<typeof setTimeout> };
+  const sounding = new Set<Sound>();
+  /* Held (barge-in): the visitor started talking over her, so she stopped at once, where she was: what was left of each
+     sentence (`offset`: where it stopped; `begun`: its words already shown). The server then confirms it was really them
+     (pipeline.interrupt: all of it goes, see silence) or not ("हाँ", a cough): then she goes on from where she stopped. */
+  let paused: { buffer: AudioBuffer; key: string; offset: number; begun: boolean }[] | null = null;
+  // How long their voice has been coming through without a break, and how long it has been quiet since
+  let voicedFor = 0;
+  let quietFor = 0;
+  /* Her "जी, मैं सुन रही हूँ।" is said whole (pipeline.floor, 28 Nov 2026): till then their voice doesn't hold her — the
+     server answers what they said right after it */
+  let floorUntil = 0;
+  // For the server's log: the loudest the mic was while she talked, and the bar it had to pass then
+  let loudest = 0;
+  let barThen = 0;
   let playAt = 0;
   let decoding = Promise.resolve();
   let round = 0; // moves on when she is cut off, so sentences still decoding are dropped
+  /* On hold: no sound of hers is played, even sound already on its way (sent before the server knew of the hold, as on
+     19 Nov 2026 at 16:08, a reply to their words just before Hold); what came meanwhile goes when the hold ends */
+  let onHold = false;
   let talking = false;
   let quietTimer: ReturnType<typeof setTimeout> | undefined;
   const setTalking = (on: boolean, cleared = false) => {
@@ -361,6 +475,12 @@ export async function openPipelineCall(
     if (talking === on) return;
     talking = on;
     send({ type: "pipeline.playback", playing: on });
+    // She has stopped: how loud the mic got while she talked, and the bar a voice had to pass (the server logs it)
+    if (!on && loudest > 0) {
+      send({ type: "pipeline.levels", ...diagnosticsNow(), bar: Math.round(barThen * 1000) / 1000 });
+      loudest = 0;
+      barThen = 0;
+    }
     events.onEvent({ type: on ? "output_audio_buffer.started" : cleared ? "output_audio_buffer.cleared" : "output_audio_buffer.stopped" });
   };
   /* Her words in the chat follow her voice: the text of a sentence (a transcript delta with its `part`) is held until
@@ -383,7 +503,29 @@ export async function openPipelineCall(
     release();
   };
 
+  /** Plays a sentence's sound after what is playing, from `offset` seconds into it; its words show when it starts */
+  const startSound = (buffer: AudioBuffer, key: string, offset = 0, begun = false) => {
+    const mine = round;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(voice);
+    const at = Math.max(ctx.currentTime + 0.02, playAt);
+    source.start(at, offset);
+    playAt = at + buffer.duration - offset;
+    const sound: Sound = { source, buffer, key, at, offset };
+    sounding.add(sound);
+    if (!begun) sound.shown = setTimeout(() => mine === round && begin(key), Math.max(0, (at - ctx.currentTime) * 1000));
+    setTalking(true);
+    source.onended = () => {
+      sounding.delete(sound);
+      if (sounding.size || mine !== round || paused) return;
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => !sounding.size && !paused && setTalking(false), BETWEEN_SENTENCES_MS);
+    };
+  };
+
   const play = (data: ArrayBuffer, key: string) => {
+    if (onHold) return;
     const mine = round;
     decoding = decoding.then(async () => {
       let sound: AudioBuffer;
@@ -394,30 +536,74 @@ export async function openPipelineCall(
         return;
       }
       if (mine !== round || closed) return;
-      const source = ctx.createBufferSource();
-      source.buffer = sound;
-      source.connect(voice);
-      const at = Math.max(ctx.currentTime + 0.02, playAt);
-      source.start(at);
-      playAt = at + sound.duration;
-      sounding.add(source);
-      setTimeout(() => mine === round && begin(key), Math.max(0, (at - ctx.currentTime) * 1000));
-      setTalking(true);
-      source.onended = () => {
-        sounding.delete(source);
-        if (sounding.size || mine !== round) return;
-        clearTimeout(quietTimer);
-        quietTimer = setTimeout(() => !sounding.size && setTalking(false), BETWEEN_SENTENCES_MS);
-      };
+      // Held while the visitor talks: it waits with the rest
+      if (paused) paused.push({ buffer: sound, key, offset: 0, begun: false });
+      else startSound(sound, key);
     });
   };
+
+  // The gate's numbers now (rounded), for the server's log
+  const diagnosticsNow = () => {
+    const d = mic?.gate.diagnostics();
+    const round3 = (n = 0) => Math.round(n * 1000) / 1000;
+    return { bar: round3(d?.bar), coupling: round3(d?.coupling), loudest: round3(loudest) };
+  };
+
+  /* The visitor has started talking over her: she stops at once, keeping where she was (see paused). She is still
+     "talking" for the server meanwhile, so what they say is taken as talking over her. */
+  const pauseVoice = () => {
+    if (paused || !sounding.size || closed) return;
+    const now = ctx.currentTime;
+    paused = [...sounding]
+      .sort((a, b) => a.at - b.at)
+      .map((s) => ({ buffer: s.buffer, key: s.key, offset: s.offset + Math.max(0, now - s.at), begun: now >= s.at }))
+      .filter((p) => p.offset < p.buffer.duration - 0.02);
+    sounding.forEach((s) => {
+      s.source.onended = null;
+      clearTimeout(s.shown);
+      try {
+        s.source.stop();
+      } catch {
+        // not started yet
+      }
+    });
+    sounding.clear();
+    playAt = 0;
+    clearTimeout(quietTimer);
+    send({ type: "pipeline.held", ...diagnosticsNow() });
+  };
+  // It wasn't them talking to her after all (no interrupt came: "हाँ", a cough): she goes on from where she stopped
+  const resumeVoice = () => {
+    const pieces = paused;
+    paused = null;
+    if (!pieces || closed) return;
+    send({ type: "pipeline.held", resumed: true });
+    pieces.forEach((p) => startSound(p.buffer, p.key, p.offset, p.begun));
+    if (!pieces.length) setTalking(false);
+  };
+  /* Their voice (louder than hers coming back) while she talks: held once it has come through PAUSE_AFTER_MS without a
+     break (not for a click or a knock); quiet again for RESUME_AFTER_MS and the server didn't cut her off: she goes on */
+  const onVoice = (voiced: boolean, ms: number, level: number) => {
+    voicedFor = voiced ? voicedFor + ms : 0;
+    quietFor = voiced ? 0 : quietFor + ms;
+    if (talking && level > loudest) {
+      loudest = level;
+      barThen = mic?.gate.diagnostics().bar ?? 0;
+    }
+    if (voiced && talking && !paused && voicedFor >= PAUSE_AFTER_MS && Date.now() >= floorUntil) pauseVoice();
+    else if (!voiced && paused && quietFor >= RESUME_AFTER_MS) resumeVoice();
+  };
+
   // Cut off (the visitor talked over her, or the chat dropped what was heard): silent at once. What she hadn't said yet
   // isn't shown; the reply's end still goes through, so the chat keeps what she did say.
   const silence = () => {
     round += 1;
-    sounding.forEach((source) => {
+    paused = null;
+    sounding.forEach((s) => {
+      s.source.onended = null;
+      clearTimeout(s.shown);
       try {
-        source.stop();
+        s.source.stop();
       } catch {
         // not started yet
       }
@@ -443,7 +629,7 @@ export async function openPipelineCall(
   };
 
   try {
-    mic = await openMic(ctx, events.onLevel, options.noiseCancel);
+    mic = await openMic(ctx, events.onLevel, options.noiseCancel, onVoice, herLevel);
     await addWorklet(ctx, PCM);
     const pcm = new AudioWorkletNode(ctx, "mv-pcm");
     mic.gated.connect(pcm).connect(ctx.destination); // it outputs silence: the connection only keeps it running
@@ -478,11 +664,15 @@ export async function openPipelineCall(
       } catch {
         return; // not an event
       }
+      // What they said over her was no turn ("हाँ जी", "हम्म", her own echo): she goes on at once from where she stopped
+      // (only once they have gone quiet: if they are still talking, the quiet rule decides, see onVoice)
+      if (event.type === "conversation.item.input_audio_transcription.failed" && paused && quietFor >= 200) resumeVoice();
+      if (event.type === "pipeline.floor") floorUntil = Date.now() + (Number(event.ms) || 0);
       if (event.type === "pipeline.interrupt") silence();
       else if (event.type === "pipeline.part") {
         // No sound could be made for this sentence: its words are shown straight away
         if (event.audio) nextPart = partKey(event);
-        else begin(partKey(event));
+        else if (!onHold) begin(partKey(event));
       } else if (event.type.startsWith("response.")) {
         held.push(event);
         release();
@@ -501,9 +691,20 @@ export async function openPipelineCall(
         else send(event);
       },
       say: (text) => send({ type: "pipeline.say", text }),
-      resume: () => send({ type: "pipeline.resume" }),
+      said: (text) => send({ type: "pipeline.said", text }),
+      // She carries on at once; her known echo level lets the visitor talk over her (see keepEcho)
+      resume: () => {
+        gate.keepEcho();
+        send({ type: "pipeline.resume" });
+      },
+      hold: (on) => {
+        send({ type: "pipeline.hold", on });
+        silence();
+        onHold = on;
+      },
       setAssistantTalking: gate.setAssistantTalking,
       setNoiseCancel: gate.setStrict,
+      setVolume: (level) => voice.gain.setTargetAtTime(Math.min(2.5, Math.max(0.3, level)), ctx.currentTime, 0.08),
       setMuted: mic.setMuted,
       stop: () => {
         if (!closed) shutDown();

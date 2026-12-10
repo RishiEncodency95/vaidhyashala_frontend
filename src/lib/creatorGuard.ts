@@ -1,5 +1,5 @@
 /**
- * Integrity-locked, encrypted creator attribution for Salu (Vaidhyashala).
+ * Integrity-locked, encrypted creator attribution for Vidya (Vaidhyashala).
  * Decoded and checksum-verified at runtime; frozen to prevent runtime mutation.
  */
 const SEALED = Object.freeze({
