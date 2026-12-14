@@ -415,6 +415,11 @@ const BETWEEN_SENTENCES_MS = 300;
 // server that they really spoke to her, she goes on from where she stopped
 const PAUSE_AFTER_MS = 100;
 const RESUME_AFTER_MS = 700;
+/* The mic while it is their turn (she is quiet), for the server's log: how loud it got, the bar a voice had to pass and
+   how long their voice went through, every LISTEN_REPORT_MS for the call's first minute (14 Dec 2026: a visitor was
+   never heard, and nothing showed whether their voice reached the gate) */
+const LISTEN_REPORT_MS = 5000;
+const LISTEN_REPORTS = 12;
 
 /** The pipeline call (Deepgram + OpenAI + Sarvam on the backend) over a WebSocket. Call it from a click. */
 export async function openPipelineCall(
@@ -462,6 +467,11 @@ export async function openPipelineCall(
   // For the server's log: the loudest the mic was while she talked, and the bar it had to pass then
   let loudest = 0;
   let barThen = 0;
+  // …and while she is quiet (see LISTEN_REPORT_MS)
+  let listenLoudest = 0;
+  let listenBar = 0;
+  let listenVoicedMs = 0;
+  let listenReports = 0;
   let playAt = 0;
   let decoding = Promise.resolve();
   let round = 0; // moves on when she is cut off, so sentences still decoding are dropped
@@ -590,6 +600,13 @@ export async function openPipelineCall(
       loudest = level;
       barThen = mic?.gate.diagnostics().bar ?? 0;
     }
+    if (!talking) {
+      if (level > listenLoudest) {
+        listenLoudest = level;
+        listenBar = mic?.gate.diagnostics().bar ?? 0;
+      }
+      if (voiced) listenVoicedMs += ms;
+    }
     if (voiced && talking && !paused && voicedFor >= PAUSE_AFTER_MS && Date.now() >= floorUntil) pauseVoice();
     else if (!voiced && paused && quietFor >= RESUME_AFTER_MS) resumeVoice();
   };
@@ -652,6 +669,18 @@ export async function openPipelineCall(
     pcm.port.onmessage = ({ data }: MessageEvent<ArrayBuffer>) => {
       if (socket.readyState === WebSocket.OPEN) socket.send(data);
     };
+    const listenTimer = setInterval(() => {
+      if (closed || listenReports >= LISTEN_REPORTS) {
+        clearInterval(listenTimer);
+        return;
+      }
+      listenReports += 1;
+      const round3 = (n: number) => Math.round(n * 1000) / 1000;
+      send({ type: "pipeline.levels", listening: true, loudest: round3(listenLoudest), bar: round3(listenBar), voicedMs: Math.round(listenVoicedMs) });
+      listenLoudest = 0;
+      listenBar = 0;
+      listenVoicedMs = 0;
+    }, LISTEN_REPORT_MS);
     socket.onmessage = ({ data }) => {
       if (typeof data !== "string") {
         play(data as ArrayBuffer, nextPart);

@@ -121,6 +121,8 @@ const COPY = {
     introSkip: "Skip",
     // After asking their name, on the video call: she waits for it
     introListening: "Go ahead, I'm listening…",
+    // …but the call isn't through yet (a slow connection): nothing would be heard, so they wait
+    introConnecting: "One moment, connecting…",
     introSound: "Tap to hear her",
     introMute: "Mute her voice",
     introUnmute: "Turn her voice on",
@@ -209,6 +211,7 @@ const COPY = {
     openPage: "पेज खोलिए",
     introSkip: "आगे बढ़ें",
     introListening: "बोलिए, मैं सुन रही हूँ…",
+    introConnecting: "एक पल, जुड़ रही हूँ…",
     introSound: "आवाज़ सुनने के लिए दबाएँ",
     introMute: "आवाज़ बंद करें",
     introUnmute: "आवाज़ चालू करें",
@@ -324,21 +327,21 @@ const CHAT_BG = "/images/chatbot/vaidhyashala-bg.svg";
 const LOUDER = /(?:tez|tej|zor|jor|ऊँच|ऊंच|तेज़?|ज़ोर|जोर)\s*(?:se|से|awaaz|आवाज़?)?\s*(?:bol|बोल)|(?:aawaz|awaaz|awaz|aavaz|आवाज़?|volume|वॉल्यूम)\s*(?:thod[ai]\s*|थोड़[ाी]\s*)?(?:badha|badhao|badhaiye|tez|tej|unchi|बढ़ा|बढ़ाओ|बढ़ाइए|बढ़ाइये|तेज़?|ऊँची|ऊंची|up)|(?:sunai|सुनाई)\s*(?:nahi|nahin|नहीं)\s*(?:de|दे)|(?:kam|कम|dheemi|धीमी)\s*(?:sunai|सुनाई)|\b(?:louder|speak\s+(?:up|loud(?:ly|er)?)|can'?t\s+hear|cannot\s+hear|volume\s+up|turn\s+(?:it\s+)?up)\b/i;
 const SOFTER = /(?:aawaz|awaaz|awaz|आवाज़?|volume|वॉल्यूम)\s*(?:thod[ai]\s*|थोड़[ाी]\s*)?(?:kam|कम|dheemi|धीमी|down)|\b(?:too\s+loud|speak\s+(?:softly|softer|quietly)|lower\s+(?:your\s+)?voice|volume\s+down|turn\s+(?:it\s+)?down)\b/i;
 
-// Her video call when the chat opens (public/callbot.mp4, with its own voice): she thanks them and asks their name
-const INTRO_VIDEO = "/callbot.mp4";
+// Her video call when the chat opens (public/videos/ch.mp4, with its own voice): she thanks them and asks their name
+const INTRO_VIDEO = "/videos/ch.mp4";
 let introPlayed = false;
 // What she says in it, each word with the second she starts saying it: captions on the video, then in the chat
 const INTRO_WORDS: [string, number][] = [
-  ["मुझसे", 1.2], ["बात", 1.68], ["करने", 2.0], ["के", 2.24], ["लिए", 2.48], ["धन्यवाद।", 2.72],
-  ["आपको", 4.08], ["किस", 4.48], ["नाम", 4.8], ["से", 5.04], ["संबोधित", 5.2], ["करूँ?", 5.76],
+  ["मुझसे", 1.04], ["जुड़ने", 1.28], ["के", 1.76], ["लिए", 1.84], ["धन्यवाद।", 2.08],
+  ["क्या", 3.28], ["मैं", 3.44], ["आपका", 3.6], ["नाम", 3.92], ["जान", 4.16], ["सकती", 4.48], ["हूँ?", 4.72],
 ];
 const INTRO_TEXT = INTRO_WORDS.map(([word]) => word).join(" ");
 // How long the video is (the call's clock stops there)
-const INTRO_SECONDS = 7;
-/* After asking their name she stays on the video call, held on this moment (smiling, eyes open, hands folded: the
-   video's last frames are a blink), and listens; she goes back into her avatar only once she has heard their name
+const INTRO_SECONDS = 5.7;
+/* After asking their name she stays on the video call, held on this moment (smiling, lips closed, eyes open, just
+   after her question ends at 4.85 s), and listens; she goes back into her avatar only once she has heard their name
    (or they tap "आगे बढ़ें", or the call ends) */
-const INTRO_LISTEN_AT = 6.6;
+const INTRO_LISTEN_AT = 5;
 /** "0:07", "1:05" */
 const callClock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 // Her words by sentence, for the captions on the video (each sentence while she says it)
@@ -443,13 +446,14 @@ const asTalkTime = (ms: number) => {
 };
 const NAME_KEY = "mv_chat_name";
 const SALUTATION_KEY = "mv_chat_salutation"; // how the visitor confirmed they like to be addressed ("Vijay" → "Vijay ji")
+const LANG_KEY = "mv_chat_lang";
 const MUTED_KEY = "mv_chat_muted";
 const BLOCK_KEY = "mv_chat_block";
 // This browser, for admin → Chat Visitors: people on one Wi-Fi share an IP, so each browser is its own visitor there
 const BROWSER_KEY = "mv_chat_browser";
 const STRIKES_TO_BLOCK = 4; // abusive messages before the chat blocks itself (three warnings first: Vidya's manual)
-// The welcome video is a person's (Vidya): switched off here (no intro video for Vaidhyashala yet)
-const INTRO_ENABLED = false;
+// The welcome video is a person's (Vidya): plays when the chat first opens for a new visitor
+const INTRO_ENABLED = true;
 const BLOCK_MS = 24 * 60 * 60 * 1000;
 const MAX_NAME_ASKS = 3; // after this many tries the chat carries on without a name
 const CHAT_END_AFTER_GOODBYE_MS = 10000; // the chat ends this long after the goodbye, unless the visitor carries on
@@ -864,6 +868,24 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
   useEffect(() => {
     if (messages.some((m) => m.text?.trim())) talkedRef.current = true;
     lastTalkAtRef.current = Math.max(lastTalkAtRef.current, newestAt(messages));
+    // Remember the visitor's last detected language once they have chat history (used by ChatbotLauncher)
+    const userMsgs = messages.filter((m) => m.from === "user" && m.text?.trim());
+    if (userMsgs.length) {
+      let detected: Lang | null = null;
+      for (let i = userMsgs.length - 1; i >= 0; i--) {
+        detected = detectLang(userMsgs[i].text);
+        if (detected) break;
+      }
+      if (detected) {
+        if (detected !== langRef.current) {
+          langRef.current = detected;
+          setLang(detected);
+        }
+        store(LANG_KEY, detected);
+      } else if (!stored(LANG_KEY)) {
+        store(LANG_KEY, langRef.current);
+      }
+    }
   }, [messages]);
   // They have come back to it after a break (RETURN_AFTER_MS), now: she welcomes them back first (her line then moves
   // the conversation on, so it is said once)
@@ -933,6 +955,8 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
   const [noiseOn, setNoiseOn] = useState(() => stored(NOISE_KEY) !== "0");
   const callRef = useRef<Call | null>(null);
   const micRingRef = useRef<HTMLSpanElement>(null);
+  // The dot by "बोलिए, मैं सुन रही हूँ…" on her video: it grows with the mic, so they see they are being heard
+  const introDotRef = useRef<HTMLSpanElement>(null);
   const heardRef = useRef(new Map<string, string>());
   const botTextRef = useRef(new Map<string, string>());
   const lastActivityRef = useRef(0);
@@ -1833,6 +1857,8 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
       onLevel: (level: number) => {
         const ring = micRingRef.current;
         if (ring) ring.style.transform = `scale(${1 + Math.min(level * 14, 0.7)})`;
+        const dot = introDotRef.current;
+        if (dot) dot.style.transform = `scale(${1 + Math.min(level * 40, 1.6)})`;
       },
       onClosed: () => endCallRef.current(COPY[langRef.current].callDropped),
     };
@@ -2240,6 +2266,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
         // The team deleted this chat: this browser forgets it and the name given in it (a new visitor from here on)
         if (session?.forget) {
           remember(newSessionId(), "");
+          store(LANG_KEY, "");
           return null;
         }
         if (session?.found && session.messages.length && !talkedRef.current) {
@@ -2571,7 +2598,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
     begin();
   };
 
-  /* She has asked their name ("आपको किस नाम से संबोधित करूँ?"): the video stays, held on her smile, and the call starts
+  /* She has asked their name ("क्या मैं आपका नाम जान सकती हूँ?"): the video stays, held on her smile, and the call starts
      and listens. She goes back into her avatar once she has heard their name (runCallTools), not before — even if this
      browser remembers a name from before (someone else may be at it now; she asked, so their answer counts). Only if
      there can be no call here (no mic, the team has the chat…) does she go back at once, so they can type. */
@@ -3178,7 +3205,6 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                 <video
                   ref={introVideoRef}
                   src={INTRO_VIDEO}
-                  poster="/images/chatbot/saumya-launcher-still.webp"
                   playsInline
                   preload="auto"
                   muted
@@ -3248,11 +3274,13 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                         </p>
                       )
                     )}
-                    {/* Waiting for their name: listening, and their words as they say them */}
+                    {/* Waiting for their name: listening, and their words as they say them. Only once the call is
+                        through: till then (14 Dec 2026: on a slow connection it took 38 s) "बोलिए" would be untrue and
+                        a name said meanwhile is lost, so they are asked to wait a moment */}
                     {intro === "listening" && (
                       <p className="mb-3 flex items-center justify-center gap-2 text-center text-[13px] leading-[1.45] font-medium text-white/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                        <span aria-hidden className="mv-live h-2 w-2 shrink-0 rounded-full bg-[#34d399]" />
-                        <span className="line-clamp-2 min-w-0">{listenHeard ? `“${listenHeard}”` : t.introListening}</span>
+                        <span ref={introDotRef} aria-hidden className={`mv-live h-2 w-2 shrink-0 rounded-full transition-transform duration-75 ${callState === "on" ? "bg-[#34d399]" : "bg-[#fbbf24]"}`} />
+                        <span className="line-clamp-2 min-w-0">{listenHeard ? `“${listenHeard}”` : callState === "on" ? t.introListening : t.introConnecting}</span>
                       </p>
                     )}
                     <div className="flex items-center justify-center gap-3">

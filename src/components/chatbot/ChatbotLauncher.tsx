@@ -6,55 +6,88 @@ import { usePathname } from "next/navigation";
 
 import { chatFont } from "./chatFont";
 import type { OpenMode } from "./Chatbot";
-import { startAvatar, type RealAvatar } from "./saumyaRealAvatar";
 import "./SaumyaAvatar.css";
 
 // The chat window and everything behind it: only needed once the page is idle, or Vidya is clicked
 const Chatbot = dynamic(() => import("./Chatbot"), { ssr: false });
 
-/* Vidya in the corner: her video (public/videobot.mp4, its backdrop taken out: videobot-alpha.webm, VP9 with
-   transparency), saying who she is and asking the visitor to talk to her, with her words as subtitles and a "Chat here"
-   button under her. Safari can't show a see-through WebM, so there she stands in a small card (videobot-card.mp4).
-   She speaks once per page load, whole and with her voice: at once if the browser lets the page play sound, else from
-   the visitor's first tap or key anywhere (until then she stands smiling — her first second, looped). Not again after:
-   once she has spoken (or the chat has been opened) the drawn Vidya takes her place (SaluButton below, from the
-   designer's page public/moksha-ai-assistant-real.html), also on the next pages.
-   The designer's GIF is in public/images/chatbot/saumya-launcher.webp, the 3D "Moksha Aunty" in moksha-aunty-avatar/. */
-const VIDEO_ALPHA = "/videobot-alpha.webm";
-const VIDEO_CARD = "/videobot-card.mp4";
-const POSTER = "/videobot-poster.webp";
+/* Vidya in the corner: her video (public/videos/hh.mp4, or he.mp4 for a visitor who chats in English; their backdrop
+   taken out: hh.webm and he.webm, VP9 with transparency), saying who she is and asking the visitor to talk to her,
+   with her words as subtitles and a "Chat here" button under her. Safari can't show a see-through WebM, so there she
+   stands in a small card (the .mp4). She speaks once per page load, all of it: with her voice if the browser lets the
+   page play sound, else muted (her words still shown) and again, heard, from the visitor's first tap or key anywhere.
+   After her words she stands still in namaste, as on MokshaVoyage, also on the next pages. */
+const LANG_KEY = "mv_chat_lang";
 
-/* What she says, each word with the second she starts it, a line at a time. She speaks Hindi; the subtitles show it in
-   English letters (Hinglish), word for word, so each word still lights up as she says it. */
-const LINES: { end: number; words: [string, number][] }[] = [
-  { end: 3.28, words: [["Namaste,", 1.52], ["main", 2.2], ["Vidya", 2.7]] },
-  { end: 5.44, words: [["aapki", 3.52], ["Ayurveda", 4.16], ["Saathi", 4.7], ["hoon.", 5.28]] },
-  { end: 8.32, words: [["Consultation", 5.44], ["ya", 6.08], ["Panchakarma", 6.48], ["ki", 7.04], ["jaankari", 7.28], ["ke", 7.68], ["liye", 7.84]] },
-  { end: 11.04, words: [["aap", 8.32], ["chahein", 8.64], ["to", 8.96], ["mujhse", 9.2], ["bhi", 9.44], ["baat", 9.68], ["kar", 9.92], ["sakte", 10.08], ["hain.", 10.32]] },
-  { end: 14, words: [["Neeche", 11.04], ["diye", 11.36], ["button", 11.6], ["par", 11.92], ["click", 12.16], ["karein", 12.4], ["aur", 12.64], ["mujhse", 12.88], ["baat", 13.12], ["karein.", 13.36]] },
-];
-// Before she speaks: the first second, smiling, looped
-const IDLE_END = 1.35;
-// After: the video held on her namaste (hands folded, lips closed, smiling) until the drawn Vidya takes her place
-const NAMASTE_AT = 2.33;
+const hasEnglishHistory = () => {
+  try {
+    return localStorage.getItem(LANG_KEY) === "en";
+  } catch {
+    return false;
+  }
+};
+
+type Line = { end: number; words: [string, number][] };
+type Take = { src: string; lang: string; listen: string; namasteAt: number; lines: Line[] };
+
+/* What she says (in these recordings she calls herself Siya Anand), each word with the second she starts it, a line at
+   a time. The Hindi one is shown in English letters (Hinglish), word for word, so each word still lights up as she
+   says it. namasteAt: the moment she stands in namaste, hands folded, lips closed and smiling (just before she
+   begins), where the video is held after her words. */
+const HINDI: Take = {
+  src: "/videos/hh.mp4",
+  lang: "hi-Latn",
+  listen: "🔊 आवाज़ सुनें",
+  namasteAt: 1.9,
+  lines: [
+    { end: 4.49, words: [["Namaskar,", 2], ["main", 3.11], ["Siya", 3.28], ["Anand", 3.6], ["hoon.", 4]] },
+    { end: 7.82, words: [["Vaidhyashala", 4.49], ["mein", 5.2], ["aapka", 5.44], ["hardik", 5.76], ["swagat", 6.16], ["hai.", 6.64]] },
+    { end: 9.76, words: [["Aapko", 7.82], ["Ayurvedic", 8.16], ["doctor", 8.72], ["se", 9.12], ["paramarsh", 9.36]] },
+    { end: 11.71, words: [["ke", 9.76], ["liye", 10], ["appointment", 10.16], ["lena", 10.72], ["ho,", 10.96]] },
+    { end: 14.24, words: [["Panchakarma", 11.71], ["ya", 12.57], ["hamare", 12.72], ["Ayurvedic", 13.12], ["products", 13.76]] },
+    { end: 16.2, words: [["ke", 14.24], ["baare", 14.48], ["mein", 14.64], ["jaanna", 14.8], ["ho", 15.12]] },
+    { end: 19.29, words: [["ya", 16.2], ["clinic", 16.39], ["aane", 16.8], ["se", 17.04], ["pehle", 17.27], ["koi", 17.59], ["sawaal", 18], ["poochhna", 18.32], ["ho,", 18.71]] },
+    { end: 21.37, words: [["mujhe", 19.29], ["aapki", 19.59], ["madad", 19.84], ["karke", 20.16], ["khushi", 20.39], ["hogi.", 20.8]] },
+    { end: 22.76, words: [["Aaiye", 21.37], ["baat", 21.76], ["karte", 22.07], ["hain.", 22.32]] },
+    { end: 26, words: [["Neeche", 22.76], ["diye", 23.04], ["gaye", 23.27], ["chat", 23.52], ["button", 23.76], ["par", 23.99], ["click", 24.23], ["kijiye.", 24.48]] },
+  ],
+};
+const ENGLISH: Take = {
+  src: "/videos/he.mp4",
+  lang: "en",
+  listen: "🔊 Listen",
+  namasteAt: 2.13,
+  lines: [
+    { end: 5.78, words: [["Namaskar.", 3.32], ["I'm", 4.34], ["Siya", 4.56], ["Anand.", 4.96]] },
+    { end: 9.4, words: [["It's", 5.78], ["a", 6], ["pleasure", 6.08], ["to", 6.4], ["welcome", 6.56], ["you", 6.88], ["to", 7.04], ["Vaidhyashala.", 7.28]] },
+    { end: 11.64, words: [["Whether", 9.4], ["you'd", 9.68], ["like", 9.92], ["to", 10.08], ["book", 10.24], ["a", 10.4], ["consultation", 10.56]] },
+    { end: 13.65, words: [["with", 11.64], ["an", 11.76], ["Ayurvedic", 11.92], ["doctor,", 12.56]] },
+    { end: 15.47, words: [["learn", 13.65], ["about", 13.96], ["Panchakarma", 14.21]] },
+    { end: 17.4, words: [["or", 15.47], ["our", 15.64], ["Ayurvedic", 15.88], ["products,", 16.45]] },
+    { end: 19.87, words: [["or", 17.4], ["ask", 17.64], ["a", 17.96], ["question", 18.12], ["before", 18.45], ["your", 18.77], ["visit,", 19]] },
+    { end: 21.62, words: [["I'd", 19.87], ["be", 20.12], ["happy", 20.2], ["to", 20.52], ["help.", 20.68]] },
+    { end: 22.77, words: [["Whenever", 21.62], ["you're", 21.96], ["ready,", 22.29]] },
+    { end: 26, words: [["just", 22.77], ["click", 22.93], ["Chat", 23.24], ["here", 23.64], ["below.", 23.88]] },
+  ],
+};
+// The same two with her backdrop taken out
+const seeThroughOf = (src: string) => src.replace(/\.mp4$/, ".webm?v=3");
 
 /** The video held on her namaste, silent */
-const holdNamaste = (video: HTMLVideoElement) => {
+const holdNamaste = (video: HTMLVideoElement, at: number) => {
   video.pause();
   video.muted = true;
-  video.currentTime = NAMASTE_AT;
+  video.currentTime = at;
 };
 const GESTURES = ["pointerdown", "keydown", "touchend"] as const;
 
 // She speaks once per page load (with her voice, once the browser allows it)
 let spoken = false;
-// Her video is over (said, or the chat was opened): from then on, the drawn Vidya stands here
-let videoOver = false;
 
 /** Music and the like pause while she talks (components/layout/MusicToggle) */
 const announceVoice = (speaking: boolean) => window.dispatchEvent(new CustomEvent("vaidhyashala:voice", { detail: { speaking } }));
 
-/** Safari (and every iPhone browser) can't show a WebM with transparency */
+/** Safari (and every iPhone browser) can't show a WebM with transparency: there she stands in a small card */
 const seeThroughVideo = () => {
   const ua = navigator.userAgent;
   const apple = /iP(hone|ad|od)/.test(ua) || (/^((?!chrome|chromium|android|edg|crios|fxios).)*safari/i.test(ua) && !/chrome/i.test(ua));
@@ -63,25 +96,23 @@ const seeThroughVideo = () => {
 
 function VideoBot({
   hidden,
-  leaving,
   onOpen,
   onDismiss,
-  onDone,
 }: {
   hidden: boolean;
-  // Handing over to the drawn Vidya: she fades and shrinks a little into her (see .vb-leaving)
-  leaving: boolean;
   onOpen: (mode: OpenMode) => void;
   onDismiss: () => void;
-  onDone: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
+  // Which of her two videos (Hindi, or English for a visitor who chats in English)
+  const [take, setTake] = useState<Take>(HINDI);
+  const [videoSrc, setVideoSrc] = useState(HINDI.src);
   const [card, setCard] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [rising, setRising] = useState(false);
-  // "idle": smiling (the first second, looped); "speaking"; "done": she has said it, and stands in namaste
+  // "idle": not started yet; "speaking"; "done": she has said it (or the chat was opened), and stands in namaste
   const [phase, setPhase] = useState<"idle" | "speaking" | "done">("idle");
   const phaseRef = useRef<"idle" | "speaking" | "done">("idle");
   // Speaking without sound (the browser held it back): a tap anywhere starts her again, heard
@@ -102,7 +133,11 @@ function VideoBot({
   // Her video: asked for once the page is idle
   useEffect(() => {
     const start = () => {
-      setCard(!seeThroughVideo());
+      const chosen = hasEnglishHistory() ? ENGLISH : HINDI;
+      const opaque = !seeThroughVideo();
+      setTake(chosen);
+      setCard(opaque);
+      setVideoSrc(opaque ? chosen.src : seeThroughOf(chosen.src));
       setLoad(true);
     };
     const idle = "requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 2500 }) : 0;
@@ -116,16 +151,16 @@ function VideoBot({
   /** She stands with her hands folded (namaste), silent and still */
   const rest = () => {
     setPhaseBoth("done");
-    if (videoRef.current) holdNamaste(videoRef.current);
+    if (videoRef.current) holdNamaste(videoRef.current, take.namasteAt);
   };
 
-  /** She says her lines from the start, with her voice; if the browser won't play sound yet, she waits smiling for a tap */
+  /** She says her lines from the start, with her voice; if the browser won't play sound yet, the whole video plays muted
+      and a tap starts it again, heard */
   const speak = () => {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = 0;
-    // Muted: the recorded voice is Vaidhyashala's presenter, so only her lips and the Vaidhyashala subtitles play
-    video.muted = true;
+    video.muted = false;
     setPhaseBoth("speaking");
     setSilent(false);
     voice(true);
@@ -134,9 +169,8 @@ function VideoBot({
         spoken = true;
       },
       () => {
-        // Sound not allowed yet: she stands smiling (muted) until the visitor taps
+        // Sound not allowed yet: all of it, muted, until the visitor taps
         voice(false);
-        setPhaseBoth("idle");
         setSilent(true);
         video.muted = true;
         video.currentTime = 0;
@@ -153,12 +187,8 @@ function VideoBot({
     const video = videoRef.current;
     if (!video) return;
     if (!spoken && !hidden) speak();
-    // Already heard on an earlier page: her namaste
-    else if (spoken) rest();
-    else {
-      video.muted = true;
-      void video.play().catch(() => undefined);
-    }
+    // Already heard on an earlier page (or the chat is open): her namaste
+    else rest();
   };
 
   // She speaks from the visitor's first tap or key anywhere (when the browser held her voice back)
@@ -178,12 +208,10 @@ function VideoBot({
   const open = (mode: OpenMode) => {
     videoRef.current?.pause();
     voice(false);
+    spoken = true;
     setPhaseBoth("done");
     setSilent(false);
     onOpen(mode);
-    // Back from the chat, the drawn Vidya is there
-    videoOver = true;
-    onDone();
   };
 
   // While the chat is open she waits; back from it, she stands in namaste
@@ -197,43 +225,38 @@ function VideoBot({
       voice(false);
     } else if (wasHiddenRef.current) {
       wasHiddenRef.current = false;
-      holdNamaste(video);
+      rest();
     }
   }, [hidden, ready]);
 
   useEffect(() => () => voice(false), []);
 
   const onTime = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (phaseRef.current === "speaking") setTime(video.currentTime);
-    // Waiting to speak: the smiling first second, over and over (after, she holds her namaste)
-    else if (phaseRef.current === "idle" && video.currentTime >= IDLE_END) video.currentTime = 0.05;
+    if (phaseRef.current === "speaking" && videoRef.current) setTime(videoRef.current.currentTime);
   };
 
-  // Said all of it: the drawn Vidya takes her place
+  // Said all of it: she stands still in namaste (if it played muted, a tap still has her say it aloud, once)
   const onEnded = () => {
     voice(false);
-    setSilent(false);
     rest();
-    videoOver = true;
-    onDone();
   };
 
-  const line = phase === "speaking" ? LINES.find((l) => time < l.end && time >= l.words[0][1] - 0.15) : undefined;
+  const line = phase === "speaking" ? take.lines.find((l) => time < l.end && time >= l.words[0][1] - 0.15) : undefined;
 
   return (
     // Phones: above the bottom tab bar. Tablets and up: in the corner, left of the social buttons on the right edge.
     <div
-      className={`sv-bot vb-bot ${ready ? "vb-ready" : ""} ${failed ? "mv-failed" : ""} ${rising && !leaving ? "vb-intro" : ""} ${leaving ? "vb-leaving" : ""} ${phase === "done" ? "vb-rest" : ""} ${hidden ? "sv-hidden" : ""} ${card ? "vb-card" : ""} ${chatFont.className} right-1 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[45] md:right-2 md:bottom-0`}
+      className={`sv-bot vb-bot ${ready ? "vb-ready" : ""} ${failed ? "mv-failed" : ""} ${rising ? "vb-intro" : ""} ${phase === "done" ? "vb-rest" : ""} ${hidden ? "sv-hidden" : ""} ${card ? "vb-card" : ""} ${chatFont.className} right-1 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[45] md:right-2 md:bottom-0`}
       aria-hidden={hidden || undefined}
     >
       <button type="button" className="vb-stage" onClick={() => open("auto")} tabIndex={hidden ? -1 : 0} aria-label="Talk to Vidya">
         {load && (
           <video
+            key={videoSrc}
             ref={videoRef}
             className="vb-video"
-            poster={POSTER}
+            // (on the video itself, not a <source>: so a file that can't be had fires onError here)
+            src={videoSrc}
             playsInline
             muted
             preload="auto"
@@ -242,11 +265,14 @@ function VideoBot({
             onEnded={onEnded}
             onError={() => {
               console.warn("[Vidya] launcher video unavailable");
-              setFailed(true);
+              // The see-through one can't be played: her ordinary video, in the small card, from the start
+              if (!card) {
+                setReady(false);
+                setCard(true);
+                setVideoSrc(take.src);
+              } else setFailed(true);
             }}
-          >
-            <source src={card ? VIDEO_CARD : VIDEO_ALPHA} type={card ? "video/mp4" : "video/webm"} />
-          </video>
+          />
         )}
       </button>
 
@@ -259,15 +285,15 @@ function VideoBot({
       )}
 
       {/* Her voice held back by the browser: a tap anywhere (or here) and she says it all, heard */}
-      {silent && phase === "idle" && ready && (
+      {silent && ready && (
         <button type="button" className="vb-sound" onClick={() => speak()} tabIndex={hidden ? -1 : 0}>
-          🔊 आवाज़ सुनें
+          {take.listen}
         </button>
       )}
 
       {/* What she is saying */}
       {line && (
-        <p className="vb-sub" lang="hi-Latn" key={line.end}>
+        <p className="vb-sub" lang={take.lang} key={line.end}>
           {line.words.map(([word, at]) => (
             <span key={at} className={time >= at ? "vb-said" : undefined}>
               {word}{" "}
@@ -292,116 +318,6 @@ function VideoBot({
   );
 }
 
-// The drawn Vidya's namaste plays once per page load
-let drawnIntroPlayed = false;
-// How long the video and the drawn Vidya cross-fade (as .vb-leaving / .mv-arriving in SaluAvatar.css)
-const HANDOVER_MS = 900;
-// Her drawing (its layers): fetched while the video plays, so she is ready the moment it ends
-const AVATAR_SVG = "/moksha-chatbot/saumya-real.svg";
-
-/* The drawn Vidya (the designer's page, public/moksha-ai-assistant-real.html) after the video: she rises with a
-   namaste, blinks, glances around and turns her head a little towards the pointer; a click opens the chat. If she
-   can't load, an ॐ badge stands in. */
-function SaluButton({
-  onClick,
-  hidden,
-  waiting = false,
-  arriving = false,
-}: {
-  onClick: () => void;
-  hidden: boolean;
-  // While the video plays: drawn and ready, but not shown (so nothing has to load when it ends)
-  waiting?: boolean;
-  // Taking the video's place: she grows into it (see .mv-arriving) and folds her hands, as the video's Vidya did
-  arriving?: boolean;
-}) {
-  const rootRef = useRef<HTMLButtonElement>(null);
-  const waitingRef = useRef(waiting);
-  // Shown after waiting behind the video: her first appearance is a namaste, not the usual nod
-  const cameFromVideoRef = useRef(waiting);
-  const figRef = useRef<HTMLSpanElement>(null);
-  const avatarRef = useRef<RealAvatar | null>(null);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [rising, setRising] = useState(false);
-
-  // Her drawing, brought to life; freed when she goes
-  useEffect(() => {
-    let cancelled = false;
-    let avatar: RealAvatar | null = null;
-    const start = async () => {
-      try {
-        const res = await fetch(AVATAR_SVG);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const svg = await res.text();
-        if (cancelled || !figRef.current || !rootRef.current) return;
-        figRef.current.innerHTML = svg;
-        const fig = figRef.current.querySelector("svg");
-        if (!fig) throw new Error("not an SVG");
-        avatar = startAvatar(rootRef.current, fig);
-        avatarRef.current = avatar;
-        setReady(true);
-        // She rises with a namaste, once per page load (behind the video she waits: her namaste comes when she appears)
-        if (!drawnIntroPlayed && !waitingRef.current) {
-          drawnIntroPlayed = true;
-          setRising(true);
-          void avatar.namaste();
-        }
-      } catch (error) {
-        console.warn("[Vidya] avatar unavailable:", error);
-        if (!cancelled) setFailed(true);
-      }
-    };
-    // Behind the video: fetched a little later, once the page has settled
-    const timer = setTimeout(() => void start(), waitingRef.current ? 2500 : 0);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      avatar?.destroy();
-      avatarRef.current = null;
-    };
-  }, []);
-
-  // While the chat is open (or the video still plays) she is hidden and still; back again with a nod — or, the first
-  // time after the video, with a namaste
-  useEffect(() => {
-    waitingRef.current = waiting;
-    const avatar = avatarRef.current;
-    if (!avatar) return;
-    const off = hidden || waiting;
-    avatar.setPaused(off);
-    if (off) return;
-    if (cameFromVideoRef.current) {
-      cameFromVideoRef.current = false;
-      drawnIntroPlayed = true;
-      void avatar.namaste();
-    } else avatar.nod();
-  }, [hidden, waiting, ready]);
-
-  return (
-    // Phones: above the bottom tab bar. Tablets and up: in the corner, left of the social buttons on the right edge.
-    <button
-      ref={rootRef}
-      type="button"
-      onClick={() => {
-        avatarRef.current?.nod();
-        onClick();
-      }}
-      tabIndex={hidden || waiting ? -1 : 0}
-      aria-hidden={hidden || waiting || undefined}
-      className={`sv-bot mv-bot ${ready ? "mv-ready" : ""} ${failed ? "mv-failed" : ""} ${rising ? "mv-intro" : ""} ${arriving ? "mv-arriving" : ""} ${hidden || waiting ? "sv-hidden" : ""} ${chatFont.className} right-1 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[45] md:right-2 md:bottom-0`}
-      aria-label="Open chat with Vidya"
-    >
-      <span className="mv-stage" aria-hidden>
-        <span ref={figRef} className="mv-tilt" />
-      </span>
-      <span className="mv-fallback" aria-hidden>
-        ॐ
-      </span>
-    </button>
-  );
-}
-
 /* Vidya (bottom right) opens the chat. She is sent with the page, so she doesn't wait for the chat's code; that
    loads afterwards, when the page is idle, without the visitor noticing. She stays on the page (hidden) while the chat
    is open, so her video isn't loaded again each time. Her ✕ takes her (and the chat) off the page until it is
@@ -419,13 +335,6 @@ export function ChatbotLauncher() {
   // From the admin's Chatbot Manager: no chat at all when it is switched off (its launcher text isn't shown any more)
   const [settings, setSettings] = useState({ enabled: true, label: "" });
   const openChat = useRef<((mode?: OpenMode) => void) | null>(null);
-  /* "video": her video (the drawn Vidya waits behind it, already drawn); "handover": the video fades into her (both
-     on screen for a moment, so it reads as one Vidya); "drawn": only her. Said on an earlier page: "drawn" at once. */
-  const [stage, setStage] = useState<"video" | "handover" | "drawn">(() => (videoOver ? "drawn" : "video"));
-  const handOver = () => {
-    setStage((now) => (now === "video" ? "handover" : now));
-    window.setTimeout(() => setStage("drawn"), HANDOVER_MS);
-  };
 
   useEffect(() => {
     const load = () => setLoadChat(true);
@@ -455,38 +364,7 @@ export function ChatbotLauncher() {
 
   return (
     <>
-      {stage !== "drawn" && (
-        <VideoBot hidden={isOpen} leaving={stage === "handover"} onOpen={onOpen} onDismiss={() => setDismissed(true)} onDone={handOver} />
-      )}
-      <SaluButton onClick={() => onOpen("auto")} hidden={isOpen} waiting={stage === "video"} arriving={stage === "handover"} />
-      {stage !== "video" && (
-        <>
-          {/* "Chat here" stays under her, as under the video */}
-          {!isOpen && (
-            <div className="mv-actions right-1 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[46] md:right-2 md:bottom-0">
-              <button type="button" className={`vb-btn vb-talk ${chatFont.className}`} onClick={() => onOpen("auto")}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z" />
-                </svg>
-                Chat here
-              </button>
-            </div>
-          )}
-          {!isOpen && (
-            <button
-              type="button"
-              onClick={() => setDismissed(true)}
-              aria-label="Hide Vidya (she comes back when the page is reloaded)"
-              title="Hide"
-              className="sv-close right-1 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-[46] md:right-2 md:bottom-0"
-            >
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M3 3l6 6M9 3l-6 6" />
-              </svg>
-            </button>
-          )}
-        </>
-      )}
+      <VideoBot hidden={isOpen} onOpen={onOpen} onDismiss={() => setDismissed(true)} />
       {loadChat && <Chatbot isOpen={isOpen} setIsOpen={setOpen} openRef={openChat} openAtOnce={clickedEarly} onConfig={setSettings} />}
     </>
   );
