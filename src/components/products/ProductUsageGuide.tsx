@@ -161,7 +161,7 @@ export default function ProductUsageGuide({
   // Specifications
   const netQty =
     netQuantityProp.trim() ||
-    (packOptions && packOptions !== "Confirm with the clinic" ? packOptions : "") ||
+    (packOptions && !/confirm with/i.test(packOptions) ? packOptions : "") ||
     netQuantity(productInfo) ||
     extras.netQuantity ||
     "As per pack";

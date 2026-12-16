@@ -4,29 +4,30 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { fetchProducts } from "@/lib/catalog";
-import { slugify } from "@/lib/builtinProducts";
+import { builtinCategoryNames } from "@/lib/builtinProducts";
 import { poppins } from "@/lib/fonts";
+import ProductPhoto from "@/components/products/ProductPhoto";
+import { allProducts, fromApi, type Product } from "@/components/products/ProductCatalog";
 
-export interface ExploreItem {
-  title: string;
-  tag: string;
-  /** Two lines of the short description under the title */
-  lines: [string, string];
-  image: string;
-  tagIcon: string;
+/** The tag icons of the design, one per category (in the catalogue's category order) */
+const TAG_ICONS = ["/explore-v2/tag1.png", "/explore-v2/tag2.png", "/explore-v2/tag3.png", "/explore-v2/tag4.png", "/explore-v2/tag5.png"];
+const tagIconFor = (category: string) => {
+  const i = builtinCategoryNames.findIndex((n) => n.toLowerCase() === category.toLowerCase());
+  return TAG_ICONS[Math.max(i, 0) % TAG_ICONS.length];
+};
+
+/** The website's products: the admin's list once it loads, the built-in one until then (or if it is empty) */
+function useCatalogProducts(): Product[] {
+  const [live, setLive] = useState<Product[] | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchProducts(controller.signal).then((items) => {
+      if (!controller.signal.aborted && items?.length) setLive(items.map(fromApi));
+    });
+    return () => controller.abort();
+  }, []);
+  return live ?? allProducts;
 }
-
-/**
- * Cards from the design. These products are not in the catalog yet: each card links to the
- * product's own page once a product with the same title exists, and to the product list until then.
- */
-export const EXPLORE_ITEMS: ExploreItem[] = [
-  { title: "Aloe Vera Juice", tag: "Immunity & Detox", lines: ["Supports Digestion, Detox &", "Healthy Skin."], image: "/explore-v2/prod1.png", tagIcon: "/explore-v2/tag1.png" },
-  { title: "Ashwagandha Powder", tag: "Immunity & Vitality", lines: ["Helps Reduce Stress &", "Builds Stamina."], image: "/explore-v2/prod2.png", tagIcon: "/explore-v2/tag2.png" },
-  { title: "Chyawanprash", tag: "Daily Wellness", lines: ["A Classical Ayurveda Rasayan", "for Overall Wellness."], image: "/explore-v2/prod3.png", tagIcon: "/explore-v2/tag3.png" },
-  { title: "Tulsi Drops", tag: "Respiratory Care", lines: ["Supports Respiratory Health", "& Immunity."], image: "/explore-v2/prod4.png", tagIcon: "/explore-v2/tag4.png" },
-  { title: "JointEase Tablets", tag: "Joint & Bone Care", lines: ["Supports Joint Flexibility", "& Mobility."], image: "/explore-v2/prod5.png", tagIcon: "/explore-v2/tag5.png" },
-];
 
 /* Design grid: the card row spans 1416 units, mapped onto the page container. */
 const u = (n: number) => `calc(var(--eu) * ${n})`;
@@ -44,26 +45,31 @@ const CARD_W = 271;
 
 /* eslint-disable @next/next/no-img-element -- fixed-size design crops */
 
-function useCatalogLinks() {
-  const [slugs, setSlugs] = useState<Record<string, string>>({});
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchProducts(controller.signal).then((items) => {
-      if (controller.signal.aborted || !items) return;
-      setSlugs(Object.fromEntries(items.map((p) => [p.title.trim().toLowerCase(), p.slug || slugify(p.title)])));
-    });
-    return () => controller.abort();
-  }, []);
-  return (title: string) => {
-    const slug = slugs[title.trim().toLowerCase()];
-    return slug ? `/products/${slug}` : "/products";
-  };
-}
-
-export default function ProductExplore({ items = EXPLORE_ITEMS, currentTitle = "" }: { items?: ExploreItem[]; currentTitle?: string }) {
-  const hrefFor = useCatalogLinks();
-  const cards = items.filter((i) => i.title.toLowerCase() !== currentTitle.toLowerCase()).slice(0, 5);
+/** Five other products of the catalogue: the current product's category first, then the rest in catalogue order */
+export default function ProductExplore({
+  currentTitle = "",
+  currentSlug = "",
+  currentCategory = "",
+}: {
+  currentTitle?: string;
+  currentSlug?: string;
+  currentCategory?: string;
+}) {
+  const products = useCatalogProducts();
+  const others = products.filter((p) => p.slug !== currentSlug && p.title.toLowerCase() !== currentTitle.trim().toLowerCase());
+  const sameCategory = (p: Product) => !!currentCategory && p.category.toLowerCase() === currentCategory.toLowerCase();
+  const cards = [...others.filter(sameCategory), ...others.filter((p) => !sameCategory(p))].slice(0, 5).map((p) => ({
+    key: p.id,
+    title: p.title,
+    tag: p.category,
+    tagIcon: tagIconFor(p.category),
+    text: p.description,
+    image: p.imageSrc,
+    href: `/products/${p.slug}`,
+  }));
   if (!cards.length) return null;
+  /** Two lines at most, ending in "…" when longer */
+  const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: lines, overflow: "hidden" });
 
   const viewBtn: CSSProperties = {
     background: "linear-gradient(90deg,#6AA721 0%,#55901A 50%,#3D6F0A 100%)",
@@ -91,10 +97,9 @@ export default function ProductExplore({ items = EXPLORE_ITEMS, currentTitle = "
 
             {cards.map((c, i) => {
               const x = CARD_X[i];
-              const cx = CARD_W / 2;
               return (
                 <article
-                  key={c.title}
+                  key={c.key}
                   style={at(x, 140, {
                     width: u(CARD_W),
                     height: u(324),
@@ -105,44 +110,44 @@ export default function ProductExplore({ items = EXPLORE_ITEMS, currentTitle = "
                 >
                   <span
                     className="font-medium"
+                    title={c.tag}
                     style={at(13, 11, {
-                      height: u(24),
+                      minHeight: u(24),
+                      maxWidth: u(CARD_W - 26),
                       display: "flex",
                       alignItems: "center",
                       gap: u(5),
-                      paddingLeft: u(10),
-                      paddingRight: u(12),
+                      padding: `${u(3)} ${u(12)} ${u(3)} ${u(10)}`,
                       borderRadius: u(12),
                       background: "#E8F1D6",
                       fontSize: u(11.8),
+                      lineHeight: u(14),
                       color: "#1B4D12",
-                      whiteSpace: "nowrap",
+                      zIndex: 1,
                     })}
                   >
-                    <img src={c.tagIcon} alt="" className="mix-blend-multiply" style={{ width: u(16), height: u(16) }} />
+                    <img src={c.tagIcon} alt="" className="mix-blend-multiply" style={{ width: u(16), height: u(16), flexShrink: 0 }} />
+                    {/* a long category name takes a second line rather than being cut */}
                     <span>{c.tag}</span>
                   </span>
-                  <img
-                    src={c.image}
-                    alt={c.title}
-                    className="mix-blend-multiply"
-                    style={at(12, 38, {
-                      width: u(247),
-                      height: u(155),
-                      maskImage: "radial-gradient(ellipse 60% 62% at 50% 50%, #000 78%, transparent 100%)",
-                      WebkitMaskImage: "radial-gradient(ellipse 60% 62% at 50% 50%, #000 78%, transparent 100%)",
-                    })}
-                  />
-                  <h3 className="font-semibold" style={cline(cx, 206, 18, { color: INK, margin: 0, fontSize: u(16), letterSpacing: "-0.01em" })}>{c.title}</h3>
-                  <div style={at(12, 226, { width: u(CARD_W - 24), textAlign: "center" })}>
-                    <p className="font-medium" style={{ fontSize: u(12.5), lineHeight: u(17.5), color: "#4A4A4A", margin: 0 }}>
-                      {c.lines[0]}
-                      <br />
-                      {c.lines[1]}
+                  {/* The product's photo in the picture's place, whole (a tall bottle over a blurred copy of itself) */}
+                  <div style={at(12, 42, { width: u(CARD_W - 24), height: u(142), overflow: "hidden", borderRadius: u(12) })}>
+                    <ProductPhoto src={c.image} alt={c.title} sizes="260px" frameRatio={(CARD_W - 24) / 142} />
+                  </div>
+                  {/* Name: up to two lines, centred on the design's title line */}
+                  <div style={at(12, 187, { width: u(CARD_W - 24), height: u(42), display: "flex", alignItems: "center", justifyContent: "center" })}>
+                    {/* a very long name a little smaller, so all of it fits the two lines */}
+                    <h3 className="font-semibold" style={{ ...clamp(2), color: INK, margin: 0, fontSize: u(c.title.length > 44 ? 14 : 16), lineHeight: u(20), letterSpacing: "-0.01em", textAlign: "center" }}>
+                      {c.title}
+                    </h3>
+                  </div>
+                  <div style={at(12, 232, { width: u(CARD_W - 24), textAlign: "center" })}>
+                    <p className="font-medium" style={{ ...clamp(2), fontSize: u(12.5), lineHeight: u(17.5), color: "#4A4A4A", margin: 0 }}>
+                      {c.text}
                     </p>
                   </div>
                   <Link
-                    href={hrefFor(c.title)}
+                    href={c.href}
                     className="group font-medium text-white transition-[filter] hover:brightness-110"
                     style={at(53, 274, {
                       ...viewBtn,
@@ -174,19 +179,18 @@ export default function ProductExplore({ items = EXPLORE_ITEMS, currentTitle = "
         <p className="mt-1 text-center text-[13.5px] font-medium text-[#444] sm:text-[14.5px]">Discover wellness products that complement your healing journey.</p>
         <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-3 [scrollbar-width:none]">
           {cards.map((c) => (
-            <article key={c.title} className="flex w-[240px] shrink-0 snap-start flex-col items-center rounded-[18px] bg-[linear-gradient(180deg,#FCFBF5,#FAF7ED)] p-3.5 text-center shadow-[0_4px_12px_rgba(60,70,40,0.1)]">
-              <span className="flex items-center gap-1.5 self-start rounded-full bg-[#E8F1D6] py-0.5 pl-2 pr-2.5 text-[11.5px] font-medium text-[#1B4D12]">
-                <img src={c.tagIcon} alt="" className="h-[16px] w-[16px] mix-blend-multiply" />
-                {c.tag}
+            <article key={c.key} className="flex w-[240px] shrink-0 snap-start flex-col items-center rounded-[18px] bg-[linear-gradient(180deg,#FCFBF5,#FAF7ED)] p-3.5 text-center shadow-[0_4px_12px_rgba(60,70,40,0.1)]">
+              <span title={c.tag} className="flex max-w-full items-center gap-1.5 self-start rounded-[12px] bg-[#E8F1D6] py-0.5 pl-2 pr-2.5 text-left text-[11.5px] font-medium leading-[1.3] text-[#1B4D12]">
+                <img src={c.tagIcon} alt="" className="h-[16px] w-[16px] shrink-0 mix-blend-multiply" />
+                <span>{c.tag}</span>
               </span>
-              <img src={c.image} alt={c.title} className="mt-1 h-[145px] w-auto mix-blend-multiply" />
-              <h3 className="mt-1 text-[16px] font-semibold tracking-[-0.01em]" style={{ color: INK }}>{c.title}</h3>
-              <p className="mt-1 text-[12.5px] font-medium leading-[1.35] text-[#4A4A4A]">
-                {c.lines[0]}
-                <br />
-                {c.lines[1]}
-              </p>
-              <Link href={hrefFor(c.title)} className="mt-3 flex h-[34px] w-[155px] items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-white shadow-sm" style={viewBtn}>
+              <div className="relative mt-1.5 h-[145px] w-full overflow-hidden rounded-[12px]">
+                <ProductPhoto src={c.image} alt={c.title} sizes="212px" frameRatio={212 / 145} />
+              </div>
+              <h3 className="mt-1.5 line-clamp-3 text-[16px] font-semibold leading-[1.25] tracking-[-0.01em]" style={{ color: INK }}>{c.title}</h3>
+              <p className="mt-1 line-clamp-2 text-[12.5px] font-medium leading-[1.35] text-[#4A4A4A]">{c.text}</p>
+              <div className="flex-1" />
+              <Link href={c.href} className="mt-3 flex h-[34px] w-[155px] items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-white shadow-sm" style={viewBtn}>
                 View Product <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} />
               </Link>
             </article>

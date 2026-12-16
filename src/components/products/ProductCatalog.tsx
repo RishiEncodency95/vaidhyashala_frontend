@@ -52,24 +52,31 @@ export interface Product {
 
 const GUIDANCE_IMAGE = "/product/vaidhyashala_product_page_images/14_product_guidance_consultation.webp";
 
-export const allProducts: Product[] = builtinProducts.map((p) => ({
-  id: p.id,
-  slug: slugify(p.title),
-  title: p.title,
-  categoryTag: p.category.toUpperCase(),
-  category: p.category,
-  description: p.description,
-  searchText: p.description,
-  imageSrc: p.image,
-}));
-
 const categoryNames = builtinCategoryNames;
 
-/** Admin product -> card. A product without an uploaded image keeps the website's own picture for it */
-export const fromApi = (p: ApiProduct): Product => {
-  const name = p.category?.name ?? "";
-  const bundled = allProducts.find((s) => s.title.toLowerCase() === p.title.trim().toLowerCase());
-  const imageSrc = assetUrl(p.image) || bundled?.imageSrc || GUIDANCE_IMAGE;
+/** Fields of a product the website ships with, used where the admin's copy leaves one empty */
+const DEFAULTABLE = [
+  "shortDescription", "description", "productType", "packOptions", "availability", "productInfo", "directions",
+  "usageNotes", "image", "imageAlt", "galleryImage1", "galleryImage2", "galleryImage3", "howToStep1", "howToStep2",
+  "howToStep3", "keyIngredients", "precautions", "netQuantity", "formulationType", "manufacturer", "shelfLife",
+  "batchExpiry", "countryOfOrigin",
+] as const;
+
+/** The website's own copy of a product, matched by slug or title */
+const builtinFor = (p: ApiProduct) => {
+  const title = p.title.trim().toLowerCase();
+  return builtinProducts.find((b) => (p.slug && b.slug === p.slug) || b.title.toLowerCase() === title);
+};
+
+/** Admin product -> card. What the admin filled in wins; an empty field shows the website's own text or picture for it */
+export const fromApi = (raw: ApiProduct): Product => {
+  const bundled = builtinFor(raw);
+  const p: ApiProduct = { ...raw };
+  if (bundled) {
+    for (const key of DEFAULTABLE) if (!p[key]?.trim()) p[key] = bundled[key];
+  }
+  const name = p.category?.name || bundled?.category || "";
+  const imageSrc = assetUrl(p.image) || GUIDANCE_IMAGE;
   const text = p.shortDescription || p.description || "";
   // Main image, then the popup images the admin added (each picture once)
   const gallery = Array.from(new Set([imageSrc, assetUrl(p.galleryImage1), assetUrl(p.galleryImage2), assetUrl(p.galleryImage3)].filter(Boolean)));
@@ -110,6 +117,11 @@ export const fromApi = (p: ApiProduct): Product => {
     },
   };
 };
+
+/** The products the website ships with, shown until the admin's list loads (or when it is empty or unreachable) */
+export const allProducts: Product[] = builtinProducts.map((b) =>
+  fromApi({ ...b, _id: `builtin-${b.slug}`, category: { name: b.category, slug: slugify(b.category) } }),
+);
 
 export default function ProductCatalog() {
   const { catalog, categoryFilter } = useProductsPage();
@@ -236,7 +248,7 @@ export default function ProductCatalog() {
               </h3>
 
               {/* Description (exact 2 lines) */}
-              <p className="mt-1.5 text-[13px] sm:text-[13.5px] font-medium text-[#4A5950] leading-[1.5]">
+              <p className="mt-1.5 line-clamp-2 text-[13px] sm:text-[13.5px] font-medium text-[#4A5950] leading-[1.5]">
                 {product.description}
               </p>
 

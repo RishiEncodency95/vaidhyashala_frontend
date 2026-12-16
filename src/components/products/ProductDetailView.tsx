@@ -43,7 +43,7 @@ import ProductUsageGuide from "@/components/products/ProductUsageGuide";
 import ProductTestimonials from "@/components/products/ProductTestimonials";
 import ProductExplore from "@/components/products/ProductExplore";
 import { poppins } from "@/lib/fonts";
-import { firstSentence, ingredients, netQuantity, productExtras, type BenefitIcon } from "@/lib/productExtras";
+import { firstSentence, ingredients, netQuantity, productBenefits, productExtras, type BenefitIcon } from "@/lib/productExtras";
 
 export interface ProductDetailViewProps {
   product?: {
@@ -147,11 +147,14 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
   const isTriphala = title.toLowerCase().includes("triphala");
   const extras = productExtras(title);
+  // Badges under the title and the Benefits tab: this product's own highlights
+  const benefits = productBenefits(title, productInfo, description);
   const tagline = product?.shortDescription || (isTriphala ? extras.tagline : "") || firstSentence(description);
   const about = description || extras.about;
   const qtyLabel =
     product?.netQuantity?.trim() ||
-    (product?.packOptions && product.packOptions !== "Confirm with the clinic" ? product.packOptions : "") ||
+    // "Confirm with the clinic" / "Pack size: Confirm with our team" are not a quantity
+    (product?.packOptions && !/confirm with/i.test(product.packOptions) ? product.packOptions : "") ||
     netQuantity(productInfo) ||
     extras.netQuantity ||
     "";
@@ -446,12 +449,12 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 </div>
               )}
 
-              {/* Benefit badges */}
-              <div className="grid h-[72px] grid-cols-3 rounded-[16px] border border-[#EEEEED] bg-[#F8F8F3] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-                {extras.benefits.map((b, i) => (
-                  <div key={b.label} className={`flex flex-col items-center justify-center gap-[3px] ${i ? "border-l border-[#E2E2DE]" : ""} my-[4px]`}>
+              {/* Benefit badges (on a narrow phone a label that does not fit its third wraps to a second line) */}
+              <div className="grid min-h-[72px] grid-cols-3 rounded-[16px] border border-[#EEEEED] bg-[#F8F8F3] shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:h-[72px]">
+                {benefits.badges.map((b, i) => (
+                  <div key={b.label} className={`flex min-w-0 flex-col items-center justify-center gap-[3px] px-[4px] sm:px-0 ${i ? "border-l border-[#E2E2DE]" : ""} my-[4px]`}>
                     <BenefitGlyph icon={b.icon} />
-                    <span className="whitespace-nowrap text-center text-[12.5px] sm:text-[13px] font-semibold leading-[17px] text-[#1E2022]">{b.label}</span>
+                    <span className="text-center text-[12.5px] sm:text-[13px] font-semibold leading-[15px] sm:whitespace-nowrap sm:leading-[17px] text-[#1E2022]">{b.label}</span>
                   </div>
                 ))}
               </div>
@@ -677,7 +680,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
               {tab === "benefits" && (
                 <ul className="grid gap-3 sm:grid-cols-3">
-                  {extras.benefits.map((b) => (
+                  {benefits.list.map((b) => (
                     <li key={b.label} className="flex items-center gap-3 rounded-[12px] border border-[#EEEEED] bg-[#F8F8F3] p-3">
                       <BenefitGlyph icon={b.icon} />
                       <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#1E2022]">{b.label}</span>
@@ -777,7 +780,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
       {/* ============ Row 5: explore more products ============ */}
       <div className="pt-[14px] pb-[12px]">
-        <ProductExplore currentTitle={title} />
+        <ProductExplore currentTitle={title} currentSlug={product?.slug} currentCategory={category} />
       </div>
 
       <PlanConsultationModal isOpen={consultOpen} onClose={() => setConsultOpen(false)} />

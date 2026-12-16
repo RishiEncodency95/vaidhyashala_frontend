@@ -8,7 +8,7 @@ import { builtinProducts, slugify } from "@/lib/builtinProducts";
     Products added later are rendered on their first visit. */
 export async function generateStaticParams() {
   const items = await fetchProducts();
-  const slugs = items?.length ? items.map((p) => p.slug || slugify(p.title)) : builtinProducts.map((p) => slugify(p.title));
+  const slugs = items?.length ? items.map((p) => p.slug || slugify(p.title)) : builtinProducts.map((p) => p.slug);
   return Array.from(new Set(slugs.filter(Boolean))).map((slug) => ({ slug }));
 }
 
