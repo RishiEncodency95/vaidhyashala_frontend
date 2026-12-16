@@ -168,9 +168,12 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   const hasDiscount = hasPrice && mrp > price;
   const savings = hasDiscount ? mrp - price : 0;
   const percentOff = hasDiscount ? Math.round((savings / mrp) * 100) : 0;
+  // Ordering needs the product saved in the admin (a database id): the checkout charges the price kept there.
+  // The website's own copy, shown while the admin has no products, shows its price without the cart.
+  const orderable = hasPrice && /^[a-f\d]{24}$/i.test(product?.id ?? "");
 
   const addToCart = () => {
-    if (!hasPrice || !product?.id) return false;
+    if (!orderable || !product?.id) return false;
     add({ id: product.id, slug: product.slug || "", title, image: galleryImages[0], price, mrp: hasDiscount ? mrp : price, subtitle: extras.guideSubtitle || badge, size: qtyLabel }, qty);
     return true;
   };
@@ -506,7 +509,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 <button
                   type="button"
                   onClick={onAdd}
-                  disabled={!hasPrice}
+                  disabled={!orderable}
                   className="inline-flex h-[36px] w-[130px] items-center justify-center gap-[7px] rounded-[8px] border border-[#0A4A1F] bg-white text-[13px] font-medium text-[#0A4A1F] shadow-sm transition-all hover:bg-[#F3F8F2] disabled:opacity-50"
                 >
                   {justAdded ? <Check className="h-[15px] w-[15px] text-[#0A4A1F]" /> : <ShoppingCart className="h-[15px] w-[15px] text-[#0A4A1F]" strokeWidth={1.9} />}
@@ -515,7 +518,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 <button
                   type="button"
                   onClick={onBuy}
-                  disabled={!hasPrice}
+                  disabled={!orderable}
                   className="inline-flex h-[36px] min-w-[140px] flex-1 items-center justify-center gap-[7px] rounded-[8px] text-[13.5px] font-medium text-[#0A1F0A] shadow-[0_2px_8px_rgba(235,169,0,0.3)] transition-all hover:brightness-105 disabled:opacity-50"
                   style={{ background: GOLD_BTN }}
                 >

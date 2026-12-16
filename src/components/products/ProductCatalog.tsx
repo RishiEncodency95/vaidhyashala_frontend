@@ -76,6 +76,9 @@ export const fromApi = (raw: ApiProduct): Product => {
     for (const key of DEFAULTABLE) if (!p[key]?.trim()) p[key] = bundled[key];
   }
   const name = p.category?.name || bundled?.category || "";
+  // Price and M.R.P.: the admin's when set, otherwise the website's own (the herbal juices: ₹699). The checkout charges it the same way
+  const price = Number(p.price) > 0 ? Number(p.price) : bundled?.price ?? 0;
+  const mrp = Number(p.mrp) > 0 ? Number(p.mrp) : bundled?.mrp ?? 0;
   const imageSrc = assetUrl(p.image) || GUIDANCE_IMAGE;
   const text = p.shortDescription || p.description || "";
   // Main image, then the popup images the admin added (each picture once)
@@ -95,8 +98,8 @@ export const fromApi = (raw: ApiProduct): Product => {
       productType: p.productType,
       packOptions: p.packOptions,
       availability: p.availability,
-      price: p.price,
-      mrp: p.mrp,
+      price,
+      mrp,
       productInfo: p.productInfo,
       directions: p.directions,
       usageNotes: p.usageNotes,
