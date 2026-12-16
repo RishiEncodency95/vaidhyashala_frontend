@@ -1,5 +1,6 @@
 "use client";
 
+import ProductPhoto from "@/components/products/ProductPhoto";
 import React, { useState, useMemo, useEffect } from "react";
 import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import { useProductsPage } from "@/lib/content/products";
@@ -215,12 +216,12 @@ export default function ProductCatalog() {
             >
               {/* Product Image Frame */}
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E6DFD1] bg-[#F3EDE2] shadow-2xs">
-                <CmsImage
-                  fill
+                <ProductPhoto
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   src={product.imageSrc}
                   alt={product.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  frameRatio={4 / 3}
+                  className="transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 

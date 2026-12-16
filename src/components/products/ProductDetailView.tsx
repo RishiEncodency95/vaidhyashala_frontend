@@ -1,5 +1,6 @@
 "use client";
 
+import ProductPhoto from "@/components/products/ProductPhoto";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -401,13 +402,12 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                     />
                   )
                 ) : (
-                  <CmsImage
-                    fill
+                  <ProductPhoto
                     priority
                     sizes="(min-width: 640px) 384px, 100vw"
                     src={galleryImages[activeImageIndex] ?? galleryImages[0]}
                     alt={imageAlt}
-                    className="object-cover object-center"
+                    frameRatio={384 / 385}
                   />
                 )}
               </div>
@@ -659,7 +659,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               })}
             </div>
 
-            <div className="relative min-h-[0px] px-[16px] pb-[12px] pt-[10px]">
+            {/* Scrolls inside, so everything down to the end of this section fits one screen under the navbar (wide screens:
+                the space left there; narrower ones, where the rows stack, a fixed height) */}
+            <div className="relative min-h-[0px] max-h-[280px] overflow-y-auto px-[16px] pb-[12px] pt-[10px] [scrollbar-color:#C9D8C4_transparent] [scrollbar-width:thin] min-[1360px]:max-h-[max(56px,calc(100svh-604px))]">
               {tab === "about" && (
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                   <div className="max-w-[620px]">

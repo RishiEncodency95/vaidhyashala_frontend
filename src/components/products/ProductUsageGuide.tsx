@@ -215,8 +215,6 @@ export default function ProductUsageGuide({
     { l: 556, t: 360, w: 94, h: 50 },
     { l: 752, t: 352, w: 86, h: 58 },
   ];
-  const precIconY = [243, 296, 350, 400];
-  const precTextY = [237, 287, 350, 391];
   const specY = [514, 537, 560, 583, 606, 629, 652, 674];
 
   return (
@@ -317,27 +315,44 @@ export default function ProductUsageGuide({
           {/* Precautions */}
           <Card left={910} top={205} width={520} height={250} />
           <Tab left={908} top={175} width={262} height={37} size={18} textLeft={998} label="Precautions" icon={<TriangleAlert style={{ width: u(26), height: u(24) }} strokeWidth={2} />} />
-          {precautions.slice(0, 4).map((t, i) => (
-            <div key={t}>
-              <img src={`/product-v2/prec${i + 1}.png`} alt="" style={at(950, precIconY[i] - 22, { width: u(44), height: u(42) })} />
-              <p className="font-medium" style={at(1015, precTextY[i] - 10, { width: u(380), fontSize: u(13.5), lineHeight: u(19), color: "#222", margin: 0, paddingTop: u(2) })}>{t}</p>
-              {i < Math.min(precautions.length, 4) - 1 && <span aria-hidden style={at(1020, [272, 323, 375][i], { width: u(390), height: u(1), background: "#EDEDED" })} />}
-            </div>
-          ))}
+          {/* All of them, in the card: what doesn't fit scrolls (the design's four fill it exactly) */}
+          <div className="[scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]" style={at(925, 220, { width: u(495), height: u(228), overflowY: "auto" })}>
+            {precautions.map((t, i) => (
+              <div key={t} style={{ display: "flex", alignItems: "center", gap: u(21), minHeight: u(52), paddingLeft: u(25) }}>
+                <img src={`/product-v2/prec${(i % 4) + 1}.png`} alt="" style={{ width: u(44), height: u(42), flexShrink: 0 }} />
+                <p
+                  className="font-medium"
+                  style={{
+                    width: u(390),
+                    fontSize: u(13.5),
+                    lineHeight: u(19),
+                    color: "#222",
+                    margin: 0,
+                    padding: `${u(8)} 0`,
+                    borderTop: i > 0 ? `${u(1)} solid #EDEDED` : undefined,
+                  }}
+                >
+                  {t}
+                </p>
+              </div>
+            ))}
+          </div>
 
           {/* Specifications */}
           <Card left={310} top={487} width={1118} height={204} />
           <Tab left={307} top={465} width={379} height={37} size={19} textLeft={388} label="Product Specifications" icon={<ClipboardList style={{ width: u(24), height: u(24) }} strokeWidth={1.8} />} />
-          <dl style={{ margin: 0 }}>
+          {/* Every row, in the card: past the design's eight it scrolls */}
+          <dl className="[scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]" style={at(315, specY[0] - 10.5, { width: u(1109), height: u(183), margin: 0, overflowY: "auto" })}>
             {specs.map(([k, v], i) => (
               <div
                 key={k}
-                style={at(315, specY[i] - 10.5, {
-                  width: u(1109),
+                style={{
+                  position: "relative",
                   height: u(21),
+                  marginBottom: i < specs.length - 1 ? u(2) : 0,
                   background: i % 2 === 1 ? ALT_ROW : "transparent",
                   borderRadius: u(4),
-                })}
+                }}
               >
                 <dt
                   className="font-medium"
@@ -420,7 +435,7 @@ export default function ProductUsageGuide({
             )}
           </MobileCard>
           <MobileCard title="Precautions" icon={<TriangleAlert className="h-5 w-5" />}>
-            <ul className="space-y-2">
+            <ul className="max-h-[200px] space-y-2 overflow-y-auto [scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]">
               {precautions.map((t, i) => (
                 <li key={t} className="flex items-center gap-3 text-[13px] font-medium text-[#222]">
                   <img src={`/product-v2/prec${(i % 4) + 1}.png`} alt="" className="h-[36px] w-[38px] shrink-0" />
@@ -449,7 +464,7 @@ export default function ProductUsageGuide({
             </MobileCard>
           )}
           <MobileCard title="Product Specifications" icon={<ClipboardList className="h-5 w-5" />} wide>
-            <dl className="space-y-1.5 text-[13.5px] font-medium text-[#222]">
+            <dl className="max-h-[300px] space-y-1.5 overflow-y-auto text-[13.5px] font-medium text-[#222] [scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]">
               {specs.map(([k, v], i) => (
                 <div
                   key={k}

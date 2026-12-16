@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import ProductDetailPage from "@/components/products/ProductDetailPage";
 import { fetchProducts } from "@/lib/catalog";
@@ -13,7 +14,19 @@ export async function generateStaticParams() {
 
 export const metadata: Metadata = { title: "Ayurvedic Products | The Vaidhyashala" };
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+type Params = Promise<{ slug: string }>;
+
+/* The slug is read inside a <Suspense> boundary, so the page's shell is shown at once on a navigation while the URL's
+   slug (unknown for a product added after the build) resolves (Next.js instant navigation) */
+export default function Page({ params }: { params: Params }) {
+  return (
+    <Suspense fallback={<div className="min-h-[60vh] bg-white" />}>
+      <ProductForSlug params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductForSlug({ params }: { params: Params }) {
   const { slug } = await params;
   return <ProductDetailPage slug={slug} />;
 }
