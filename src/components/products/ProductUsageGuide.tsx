@@ -223,9 +223,12 @@ export default function ProductUsageGuide({
       <div className="hidden xl:block" style={{ containerType: "inline-size", width: "100%", margin: "0 auto" }}>
         <div className="relative" style={{ "--gu": "calc(100cqw / 1430)", height: u(700), marginTop: u(-14), color: INK } as CSSProperties}>
           {/* Heading */}
-          <span aria-hidden style={at(545, 42, { width: u(77), height: u(2), background: "#4B754D" })} />
-          <span aria-hidden style={at(864, 42, { width: u(68), height: u(2), background: "#4B754D" })} />
-          <p className="font-semibold" style={cline(743, 43, 34, { color: INK, letterSpacing: "-0.01em", margin: 0 })}>{title}</p>
+          {/* The name between two short lines, in one row: a long name pushes the lines out instead of running under them */}
+          <div style={cline(743, 43, 34, { display: "flex", alignItems: "center", gap: u(14), color: INK, letterSpacing: "-0.01em" })}>
+            <span aria-hidden style={{ width: u(77), height: u(2), background: "#4B754D", flexShrink: 0, position: "relative", top: u(-2) }} />
+            <p className="font-semibold" style={{ margin: 0 }}>{title}</p>
+            <span aria-hidden style={{ width: u(68), height: u(2), background: "#4B754D", flexShrink: 0, position: "relative", top: u(-2) }} />
+          </div>
           {subtitle && (
             <>
               <span aria-hidden style={at(617, 73, { width: u(251), height: u(25), background: "#E3F3D2", borderRadius: u(13) })} />
