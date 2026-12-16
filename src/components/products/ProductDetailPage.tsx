@@ -102,6 +102,11 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
           shelfLife: product.detail?.shelfLife,
           batchExpiry: product.detail?.batchExpiry,
           countryOfOrigin: product.detail?.countryOfOrigin,
+          benefits: product.detail?.benefits,
+          rating: product.detail?.rating,
+          reviewCount: product.detail?.reviewCount,
+          happyCustomers: product.detail?.happyCustomers,
+          aboutImage: product.detail?.aboutImage,
         }}
       />
     </div>

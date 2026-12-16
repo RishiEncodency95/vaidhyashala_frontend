@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { ChevronRight, ClipboardList, Soup, Sprout, TriangleAlert } from "lucide-react";
+import { useProductPageTexts } from "@/lib/content/products";
 import { DEFAULT_PRECAUTIONS, extractFromInfo, ingredients, netQuantity, productExtras, splitIngredient } from "@/lib/productExtras";
 
 export interface ProductUsageGuideProps {
@@ -131,6 +132,8 @@ export default function ProductUsageGuide({
 }: ProductUsageGuideProps) {
   const isTriphala = title.toLowerCase().includes("triphala");
   const extras = productExtras(title);
+  // Heading and picture shared by every product page (Admin → Pages & CMS → Products → Product Page)
+  const texts = useProductPageTexts();
   const subtitle = category || productType || extras.guideSubtitle || "Classical Ayurvedic Formulation";
 
   // Steps
@@ -236,13 +239,13 @@ export default function ProductUsageGuide({
             </>
           )}
           <h2 id="usage-guide-title" className="font-semibold" style={cline(744, 129, 32, { color: INK, letterSpacing: "-0.01em", margin: 0 })}>
-            Product Specifications &amp; Usage Guide
+            {texts.guideHeading}
           </h2>
           <span aria-hidden style={at(683, 158, { width: u(122), height: u(4), background: "#FBC408", borderRadius: u(2) })} />
 
           {/* Imagery */}
           <img
-            src="/product-v2/guide-woman.png"
+            src={texts.guideImage}
             alt=""
             className="mix-blend-multiply"
             style={at(0, 100, {
@@ -417,7 +420,7 @@ export default function ProductUsageGuide({
         <div className="text-center">
           <p className="text-[26px] font-semibold leading-tight">{title}</p>
           {subtitle && <span className="mt-2 inline-block rounded-full bg-[#E3F3D2] px-4 py-0.5 text-[14px] font-semibold text-[#1B4D12]">{subtitle}</span>}
-          <h2 className="mt-2 text-[22px] font-semibold leading-tight">Product Specifications &amp; Usage Guide</h2>
+          <h2 className="mt-2 text-[22px] font-semibold leading-tight">{texts.guideHeading}</h2>
           <span className="mx-auto mt-2 block h-[4px] w-[100px] rounded bg-[#FBC408]" />
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-2">

@@ -43,7 +43,8 @@ import ProductUsageGuide from "@/components/products/ProductUsageGuide";
 import ProductTestimonials from "@/components/products/ProductTestimonials";
 import ProductExplore from "@/components/products/ProductExplore";
 import { poppins } from "@/lib/fonts";
-import { firstSentence, ingredients, netQuantity, productBenefits, productExtras, type BenefitIcon } from "@/lib/productExtras";
+import { adminBenefits, firstSentence, ingredients, netQuantity, productBenefits, productExtras, type BenefitIcon } from "@/lib/productExtras";
+import { linesOf, useProductPageTexts } from "@/lib/content/products";
 
 export interface ProductDetailViewProps {
   product?: {
@@ -79,8 +80,18 @@ export interface ProductDetailViewProps {
     shelfLife?: string;
     batchExpiry?: string;
     countryOfOrigin?: string;
+    /** One per line: badges under the title (first three) and the Benefits tab */
+    benefits?: string;
+    rating?: number;
+    reviewCount?: number;
+    happyCustomers?: string;
+    aboutImage?: string;
   };
 }
+
+/* Icons of the shared lists, in order (Admin → Pages & CMS → Products → Product Page) */
+const FEATURE_ICONS = [Truck, ShieldCheck, CreditCard, RefreshCw];
+const TRUST_ICONS = [Leaf, Award, Headset];
 
 /** The YouTube video id of a youtube.com / youtu.be link, or "" */
 const youTubeId = (url: string) =>
@@ -147,10 +158,22 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
   const isTriphala = title.toLowerCase().includes("triphala");
   const extras = productExtras(title);
-  // Badges under the title and the Benefits tab: this product's own highlights
-  const benefits = productBenefits(title, productInfo, description);
+  // Texts shared by every product page (Admin → Pages & CMS → Products → Product Page)
+  const texts = useProductPageTexts();
+  // Badges under the title and the Benefits tab: the admin's list, else this product's own highlights
+  const benefits = adminBenefits(product?.benefits) ?? productBenefits(title, productInfo, description);
   const tagline = product?.shortDescription || (isTriphala ? extras.tagline : "") || firstSentence(description);
   const about = description || extras.about;
+  const aboutImage = product?.aboutImage || extras.aboutImage || "";
+  // Rating row under the title: only when the admin has set a rating
+  const rating = Number(product?.rating) || extras.rating || 0;
+  const reviewCount = Number(product?.reviewCount) || extras.reviewCount || 0;
+  const happyCustomers = product?.happyCustomers?.trim() || extras.happyCustomers || "";
+  const features = linesOf(texts.featureBullets).map((line) => {
+    const [a, ...rest] = line.split("|");
+    return { a: a.trim(), b: rest.join("|").trim() };
+  });
+  const phoneHref = `tel:${texts.phone.replace(/[^\d+]/g, "")}`;
   const qtyLabel =
     product?.netQuantity?.trim() ||
     // "Confirm with the clinic" / "Pack size: Confirm with our team" are not a quantity
@@ -205,7 +228,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       setPinMsg({ ok: false, text: "Please enter a valid 6-digit PIN code." });
       return;
     }
-    setPinMsg({ ok: true, text: `Thanks! Our team will confirm delivery to ${pin} with your order.` });
+    setPinMsg({ ok: true, text: texts.deliveryMessage.replace(/\{pin\}/g, pin) });
   };
 
   const scrollThumbs = (dir: 1 | -1) => {
@@ -215,7 +238,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   };
 
   const tabLabel = (key: TabKey, label: string) =>
-    key === "reviews" && extras.reviewCount ? `${label} (${extras.reviewCount})` : label;
+    key === "reviews" && reviewCount ? `${label} (${reviewCount})` : label;
 
   return (
     <div className={`${poppins.className} relative w-full bg-white text-[#252729]`}>
@@ -434,21 +457,29 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 {tagline && <p className="mt-[3px] max-w-[420px] text-[13.5px] font-medium leading-[20px] text-[#444]">{tagline}</p>}
               </div>
 
-              {extras.rating && (
+              {rating > 0 && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] font-medium text-[#555]">
-                  <span className="flex gap-[2px]" aria-label={`${extras.rating} out of 5`}>
+                  <span className="flex gap-[2px]" aria-label={`${rating} out of 5`}>
                     {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} className="h-[15px] w-[15px] fill-[#FBBC14] text-[#FBBC14]" />
+                      <Star
+                        key={i}
+                        className={`h-[15px] w-[15px] ${i < Math.round(rating) ? "fill-[#FBBC14] text-[#FBBC14]" : "fill-[#E5E5E5] text-[#E5E5E5]"}`}
+                      />
                     ))}
                   </span>
                   <span>
-                    <span className="font-semibold text-[#111]">{extras.rating}</span> ({extras.reviewCount} Reviews)
+                    <span className="font-semibold text-[#111]">{rating}</span>
+                    {reviewCount > 0 && ` (${reviewCount.toLocaleString("en-IN")} Reviews)`}
                   </span>
-                  <span className="h-[16px] w-px bg-[#D0D0D0]" />
-                  <Users className="h-[16px] w-[16px] text-[#E59819]" strokeWidth={1.8} />
-                  <span>
-                    <span className="font-semibold text-[#111]">{extras.happyCustomers}</span> Happy Customers
-                  </span>
+                  {happyCustomers && (
+                    <>
+                      <span className="h-[16px] w-px bg-[#D0D0D0]" />
+                      <Users className="h-[16px] w-[16px] text-[#E59819]" strokeWidth={1.8} />
+                      <span>
+                        <span className="font-semibold text-[#111]">{happyCustomers}</span> Happy Customers
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -529,21 +560,23 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
               {/* Service features */}
               <ul className="grid grid-cols-2 gap-y-1 sm:flex sm:justify-between">
-                {[
-                  { icon: Truck, a: "Fast Delivery", b: "(2–5 Days)" },
-                  { icon: ShieldCheck, a: "Secure", b: "Packaging" },
-                  { icon: CreditCard, a: "Multiple", b: "Payment Options" },
-                  { icon: RefreshCw, a: "Easy", b: "Returns*" },
-                ].map(({ icon: Icon, a, b }, i) => (
-                  <li key={a} className={`flex items-center gap-[7px] ${i ? "sm:border-l sm:border-[#E2E2E2] sm:pl-[9px]" : ""}`}>
-                    <Icon className="h-[20px] w-[20px] shrink-0 text-[#2F6B3A]" strokeWidth={1.6} />
-                    <span className="whitespace-nowrap text-[10.5px] font-medium leading-[14px] text-[#444]">
-                      <span className="font-semibold text-[#222]">{a}</span>
-                      <br />
-                      {b}
-                    </span>
-                  </li>
-                ))}
+                {features.map(({ a, b }, i) => {
+                  const Icon = FEATURE_ICONS[i % FEATURE_ICONS.length];
+                  return (
+                    <li key={`${i}-${a}`} className={`flex items-center gap-[7px] ${i ? "sm:border-l sm:border-[#E2E2E2] sm:pl-[9px]" : ""}`}>
+                      <Icon className="h-[20px] w-[20px] shrink-0 text-[#2F6B3A]" strokeWidth={1.6} />
+                      <span className="whitespace-nowrap text-[10.5px] font-medium leading-[14px] text-[#444]">
+                        <span className="font-semibold text-[#222]">{a}</span>
+                        {b && (
+                          <>
+                            <br />
+                            {b}
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -564,11 +597,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               />
               <div className="flex items-center gap-[8px]">
                 <MapPin className="h-[20px] w-[20px] fill-[#F5B60B] text-[#0B4A1E]" strokeWidth={1.6} />
-                <h2 className="text-[15.5px] font-semibold leading-none">Check Delivery</h2>
+                <h2 className="text-[15.5px] font-semibold leading-none">{texts.deliveryTitle}</h2>
               </div>
-              <p className="mt-[4px] max-w-[240px] text-[11.5px] font-medium leading-[16px] text-white/85">
-                Enter your PIN code to check delivery availability in your area.
-              </p>
+              <p className="mt-[4px] max-w-[240px] text-[11.5px] font-medium leading-[16px] text-white/85">{texts.deliveryDescription}</p>
               <div className="mt-[8px] flex gap-[8px]">
                 <label className="flex h-[34px] min-w-0 flex-1 items-center gap-[8px] rounded-[8px] bg-white px-[10px] text-[#555]">
                   <MapPin className="h-[15px] w-[15px] shrink-0 text-[#666]" strokeWidth={1.8} />
@@ -579,7 +610,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       setPinMsg(null);
                     }}
                     inputMode="numeric"
-                    placeholder="Enter PIN Code"
+                    placeholder={texts.deliveryPlaceholder}
                     aria-label="PIN code"
                     className="min-w-0 flex-1 bg-transparent text-[12.5px] font-medium text-[#111] outline-none placeholder:text-[#8A8A8A]"
                   />
@@ -589,7 +620,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   className="h-[34px] w-[74px] shrink-0 rounded-[8px] text-[13px] font-semibold text-[#0A1F0A] hover:brightness-105"
                   style={{ background: GOLD_BTN }}
                 >
-                  Check
+                  {texts.deliveryButtonLabel}
                 </button>
               </div>
               {pinMsg && <p className={`mt-2 text-[11px] font-medium ${pinMsg.ok ? "text-[#D8F5C8]" : "text-[#FFD7A0]"}`}>{pinMsg.text}</p>}
@@ -599,12 +630,12 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             <div className="rounded-[14px] border border-[#EEEEEE] bg-white px-[16px] pb-[8px] pt-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
               <div className="flex items-center gap-[8px]">
                 <img src="/product-v2/leaf.png" alt="" className="h-[30px] w-[32px] object-contain" />
-                <h2 className="text-[15.5px] font-semibold leading-none" style={{ color: GREEN }}>Why Choose Vaidhyashala?</h2>
+                <h2 className="text-[15.5px] font-semibold leading-none" style={{ color: GREEN }}>{texts.whyChooseTitle}</h2>
               </div>
               <ul className="mt-[6px]">
-                {["Authentic Ayurvedic Formulation", "High-Quality, Natural Ingredients", "Safe for Daily Use", "Trusted for Long-Term Wellness"].map(
-                  (t, i) => (
-                    <li key={t} className={`flex h-[26px] items-center gap-[8px] ${i < 3 ? "border-b border-[#F0F0F0]" : ""}`}>
+                {linesOf(texts.whyChooseBullets).map(
+                  (t, i, all) => (
+                    <li key={`${i}-${t}`} className={`flex min-h-[26px] items-center gap-[8px] ${i < all.length - 1 ? "border-b border-[#F0F0F0]" : ""}`}>
                       <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#9FD356,#3D9A2B)]">
                         <Check className="h-[10px] w-[10px] text-white" strokeWidth={2.8} />
                       </span>
@@ -620,8 +651,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               <div className="flex items-center gap-[10px]">
                 <img src="/product-v2/doctor.png" alt="" className="h-[38px] w-[38px] shrink-0 object-contain" />
                 <div>
-                  <h2 className="text-[15px] font-semibold leading-tight text-[#092810]">Need Guidance?</h2>
-                  <p className="mt-[2px] text-[11.5px] font-medium leading-[15px] text-[#444]">Consult our Ayurvedic Experts for personalized advice.</p>
+                  <h2 className="text-[15px] font-semibold leading-tight text-[#092810]">{texts.guidanceTitle}</h2>
+                  <p className="mt-[2px] text-[11.5px] font-medium leading-[15px] text-[#444]">{texts.guidanceDescription}</p>
                 </div>
               </div>
               <button
@@ -631,7 +662,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 style={{ background: GREEN_BTN }}
               >
                 <CalendarDays className="h-[15px] w-[15px]" strokeWidth={1.8} />
-                <span>Book a Consultation</span>
+                <span>{texts.guidanceButtonLabel}</span>
                 <ArrowRight className="h-[14px] w-[14px]" strokeWidth={2.2} />
               </button>
             </div>
@@ -675,8 +706,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                     <span className="mt-[3px] block h-[2.5px] w-[40px] rounded-full bg-[#EDA515]" />
                     <p className="mt-[6px] whitespace-pre-line text-[12.5px] font-medium leading-[20px] text-[#444]">{about}</p>
                   </div>
-                  {extras.aboutImage && (
-                    <img src={extras.aboutImage} alt="" className="-my-[4px] mr-[10px] h-[75px] w-auto shrink-0 self-center object-contain mix-blend-multiply" />
+                  {aboutImage && (
+                    <img src={aboutImage} alt="" className="-my-[4px] mr-[10px] h-[75px] w-auto shrink-0 self-center object-contain mix-blend-multiply" />
                   )}
                 </div>
               )}
@@ -712,16 +743,17 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
               {tab === "reviews" && (
                 <div className="text-[12.5px] font-medium leading-[20px] text-[#444]">
-                  {extras.rating ? (
+                  {rating > 0 ? (
                     <p>
-                      Rated <span className="font-semibold text-[#111]">{extras.rating} out of 5</span> by {extras.reviewCount} customers.
+                      Rated <span className="font-semibold text-[#111]">{rating} out of 5</span>
+                      {reviewCount > 0 && ` by ${reviewCount.toLocaleString("en-IN")} customers`}.
                     </p>
                   ) : (
-                    <p>No reviews yet.</p>
+                    <p>{texts.noReviewsText}</p>
                   )}
                   <p className="mt-2 text-[#666]">
-                    Bought this product? Share your experience with our team at{" "}
-                    <a href="mailto:care@vaidhyashala.com" className="font-semibold text-[#0B5924] underline">care@vaidhyashala.com</a>.
+                    {texts.reviewsDescription}{" "}
+                    <a href={`mailto:${texts.email}`} className="font-semibold text-[#0B5924] underline">{texts.email}</a>.
                   </p>
                 </div>
               )}
@@ -732,24 +764,23 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           <aside className="rounded-[14px] border border-[#EEEFE8] bg-[#FBFCF6] px-[16px] pb-[8px] pt-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.05)] min-[1360px]:w-[342px] min-[1360px]:shrink-0">
             <div className="flex items-center gap-[8px]">
               <ShieldCheck className="h-[22px] w-[22px] shrink-0 text-[#1F5F2A]" strokeWidth={1.7} />
-              <h2 className="whitespace-nowrap text-[15.5px] font-semibold leading-none" style={{ color: GREEN }}>Your Trust, Our Commitment</h2>
+              <h2 className="text-[15.5px] font-semibold leading-tight" style={{ color: GREEN }}>{texts.trustTitle}</h2>
             </div>
             <ul className="mt-[4px]">
-              {[
-                { icon: Leaf, t: "Genuine Ayurvedic Products" },
-                { icon: Award, t: "Clinic-Backed Quality & Safety" },
-                { icon: Headset, t: "Dedicated Customer Support" },
-              ].map(({ icon: Icon, t }) => (
-                <li key={t} className="flex h-[28px] items-center gap-[10px] border-b border-[#ECEDE6]">
-                  <Icon className="h-[18px] w-[18px] shrink-0 text-[#2F7D32]" strokeWidth={1.6} />
-                  <span className="text-[12.5px] font-medium text-[#222]">{t}</span>
-                </li>
-              ))}
+              {linesOf(texts.trustBullets).map((t, i) => {
+                const Icon = TRUST_ICONS[i % TRUST_ICONS.length];
+                return (
+                  <li key={`${i}-${t}`} className="flex min-h-[28px] items-center gap-[10px] border-b border-[#ECEDE6]">
+                    <Icon className="h-[18px] w-[18px] shrink-0 text-[#2F7D32]" strokeWidth={1.6} />
+                    <span className="text-[12.5px] font-medium text-[#222]">{t}</span>
+                  </li>
+                );
+              })}
             </ul>
             <p className="mt-[6px] flex flex-wrap items-center gap-x-2.5 text-[12px] font-normal text-[#555]">
-              <a href="tel:+919811979147" className="hover:text-[#0B5924]">+91 98119 79147</a>
+              <a href={phoneHref} className="hover:text-[#0B5924]">{texts.phone}</a>
               <span className="text-[#888]">|</span>
-              <a href="mailto:care@vaidhyashala.com" className="hover:text-[#0B5924]">care@vaidhyashala.com</a>
+              <a href={`mailto:${texts.email}`} className="hover:text-[#0B5924]">{texts.email}</a>
             </p>
           </aside>
         </div>

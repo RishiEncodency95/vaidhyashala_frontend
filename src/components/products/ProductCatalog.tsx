@@ -47,6 +47,11 @@ export interface Product {
     shelfLife?: string;
     batchExpiry?: string;
     countryOfOrigin?: string;
+    benefits?: string;
+    rating?: number;
+    reviewCount?: number;
+    happyCustomers?: string;
+    aboutImage?: string;
   };
 }
 
@@ -117,6 +122,11 @@ export const fromApi = (raw: ApiProduct): Product => {
       shelfLife: p.shelfLife,
       batchExpiry: p.batchExpiry,
       countryOfOrigin: p.countryOfOrigin,
+      benefits: p.benefits,
+      rating: Number(p.rating) || 0,
+      reviewCount: Number(p.reviewCount) || 0,
+      happyCustomers: p.happyCustomers,
+      aboutImage: assetUrl(p.aboutImage?.trim()),
     },
   };
 };

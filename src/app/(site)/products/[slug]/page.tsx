@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ProductDetailPage from "@/components/products/ProductDetailPage";
 import { fetchProducts } from "@/lib/catalog";
 import { builtinProducts, slugify } from "@/lib/builtinProducts";
+import { ProductsProvider } from "@/lib/content/products";
 
 /** Product pages built ahead of time: the admin's products and the built-in ones (the website shows those the admin's
     list does not have). Products added later are rendered on their first visit. */
@@ -28,5 +29,10 @@ export default function Page({ params }: { params: Params }) {
 
 async function ProductForSlug({ params }: { params: Params }) {
   const { slug } = await params;
-  return <ProductDetailPage slug={slug} />;
+  // The page's shared texts (Admin → Pages & CMS → Products → Product Page)
+  return (
+    <ProductsProvider>
+      <ProductDetailPage slug={slug} />
+    </ProductsProvider>
+  );
 }

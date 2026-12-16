@@ -32,6 +32,12 @@ export interface ApiProduct {
   shelfLife?: string;
   batchExpiry?: string;
   countryOfOrigin?: string;
+  /** One per line: badges under the title (first three) and the Benefits tab */
+  benefits?: string;
+  rating?: number;
+  reviewCount?: number;
+  happyCustomers?: string;
+  aboutImage?: string;
 }
 
 export interface ApiTestimonial {

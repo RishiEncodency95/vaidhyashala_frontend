@@ -7,6 +7,7 @@ import { builtinCategoryNames } from "@/lib/builtinProducts";
 import { poppins } from "@/lib/fonts";
 import ProductPhoto from "@/components/products/ProductPhoto";
 import { useCatalogProducts, type Product } from "@/components/products/ProductCatalog";
+import { useProductPageTexts } from "@/lib/content/products";
 
 /** The tag icons of the design, one per category (in the catalogue's category order) */
 const TAG_ICONS = ["/explore-v2/tag1.png", "/explore-v2/tag2.png", "/explore-v2/tag3.png", "/explore-v2/tag4.png", "/explore-v2/tag5.png"];
@@ -42,6 +43,8 @@ export default function ProductExplore({
   currentCategory?: string;
 }) {
   const { products, ready } = useCatalogProducts();
+  // Heading shared by every product page (Admin → Pages & CMS → Products → Product Page)
+  const texts = useProductPageTexts();
   const others = products.filter((p) => p.slug !== currentSlug && p.title.toLowerCase() !== currentTitle.trim().toLowerCase());
   const sameCategory = (p: Product) => !!currentCategory && p.category.toLowerCase() === currentCategory.toLowerCase();
   const cards = [...others.filter(sameCategory), ...others.filter((p) => !sameCategory(p))].slice(0, 5).map((p) => ({
@@ -79,10 +82,10 @@ export default function ProductExplore({
             <span aria-hidden style={at(258, 64, { width: u(80), height: u(2), background: "linear-gradient(90deg,rgba(177,205,124,0),#8DB64F)" })} />
             <span aria-hidden style={at(1078, 64, { width: u(80), height: u(2), background: "linear-gradient(90deg,#8DB64F,rgba(177,205,124,0))" })} />
             <h2 id="explore-title" className={`${poppins.className} font-semibold`} style={cline(708, 64, 32, { color: INK, margin: 0, letterSpacing: "-0.01em", fontSize: u(27) })}>
-              Explore More <span style={{ color: GREEN }}>Ayurvedic Essentials</span>
+              {texts.exploreTitle} <span style={{ color: GREEN }}>{texts.exploreHighlight}</span>
             </h2>
             <p className="font-medium" style={cline(706, 96, 17, { color: "#444", margin: 0, fontSize: u(14.5) })}>
-              Discover wellness products that complement your healing journey.
+              {texts.exploreDescription}
             </p>
 
             {cards.map((c, i) => {
@@ -164,9 +167,9 @@ export default function ProductExplore({
       {/* ================= Mobile / tablet ================= */}
       <div className="px-4 py-6 sm:px-6 xl:hidden">
         <h2 className={`${poppins.className} text-center text-[22px] font-semibold leading-tight tracking-[-0.01em] sm:text-[26px]`} style={{ color: INK }}>
-          Explore More <span style={{ color: GREEN }}>Ayurvedic Essentials</span>
+          {texts.exploreTitle} <span style={{ color: GREEN }}>{texts.exploreHighlight}</span>
         </h2>
-        <p className="mt-1 text-center text-[13.5px] font-medium text-[#444] sm:text-[14.5px]">Discover wellness products that complement your healing journey.</p>
+        <p className="mt-1 text-center text-[13.5px] font-medium text-[#444] sm:text-[14.5px]">{texts.exploreDescription}</p>
         <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-3 [scrollbar-width:none]">
           {cards.map((c) => (
             <article key={c.key} className="flex w-[240px] shrink-0 snap-start flex-col items-center rounded-[18px] bg-[linear-gradient(180deg,#FCFBF5,#FAF7ED)] p-3.5 text-center shadow-[0_4px_12px_rgba(60,70,40,0.1)]">

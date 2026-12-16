@@ -27,6 +27,33 @@ export interface ProductsContent {
     emptyMessage: string;
     footnote: string;
   } | null;
+  /** Every product's own page (/products/<slug>): the texts that are the same for all products */
+  productPage: {
+    /** One per line, "Bold part | second line" (icons follow the order: delivery, packaging, payment, returns) */
+    featureBullets: string;
+    deliveryTitle: string;
+    deliveryDescription: string;
+    deliveryPlaceholder: string;
+    deliveryButtonLabel: string;
+    /** "{pin}" is replaced by the PIN code entered */
+    deliveryMessage: string;
+    whyChooseTitle: string;
+    whyChooseBullets: string;
+    guidanceTitle: string;
+    guidanceDescription: string;
+    guidanceButtonLabel: string;
+    trustTitle: string;
+    trustBullets: string;
+    phone: string;
+    email: string;
+    noReviewsText: string;
+    reviewsDescription: string;
+    guideHeading: string;
+    guideImage: string;
+    exploreTitle: string;
+    exploreHighlight: string;
+    exploreDescription: string;
+  } | null;
   guidance: {
     headingLine1: string;
     headingHighlight: string;
@@ -94,6 +121,30 @@ export const defaultProducts: ProductsContent = {
     emptyMessage: "No products found matching your criteria.",
     footnote: "Product selection and suitability depend on individual needs and doctor guidance.",
   },
+  productPage: {
+    featureBullets: "Fast Delivery | (2–5 Days)\nSecure | Packaging\nMultiple | Payment Options\nEasy | Returns*",
+    deliveryTitle: "Check Delivery",
+    deliveryDescription: "Enter your PIN code to check delivery availability in your area.",
+    deliveryPlaceholder: "Enter PIN Code",
+    deliveryButtonLabel: "Check",
+    deliveryMessage: "Thanks! Our team will confirm delivery to {pin} with your order.",
+    whyChooseTitle: "Why Choose Vaidhyashala?",
+    whyChooseBullets: "Authentic Ayurvedic Formulation\nHigh-Quality, Natural Ingredients\nSafe for Daily Use\nTrusted for Long-Term Wellness",
+    guidanceTitle: "Need Guidance?",
+    guidanceDescription: "Consult our Ayurvedic Experts for personalized advice.",
+    guidanceButtonLabel: "Book a Consultation",
+    trustTitle: "Your Trust, Our Commitment",
+    trustBullets: "Genuine Ayurvedic Products\nClinic-Backed Quality & Safety\nDedicated Customer Support",
+    phone: "+91 98119 79147",
+    email: "care@vaidhyashala.com",
+    noReviewsText: "No reviews yet.",
+    reviewsDescription: "Bought this product? Share your experience with our team at",
+    guideHeading: "Product Specifications & Usage Guide",
+    guideImage: "/product-v2/guide-woman.png",
+    exploreTitle: "Explore More",
+    exploreHighlight: "Ayurvedic Essentials",
+    exploreDescription: "Discover wellness products that complement your healing journey.",
+  },
   guidance: {
     headingLine1: "Choose with the right",
     headingHighlight: "guidance.",
@@ -153,3 +204,17 @@ export const { Provider: ProductsProvider, usePage: useProductsPage } = createCm
   "products",
   defaultProducts,
 );
+
+type ProductPageTexts = NonNullable<ProductsContent["productPage"]>;
+
+/** The product page's shared texts: each one the admin left empty (or the whole section turned off) shows the default */
+export function useProductPageTexts(): ProductPageTexts {
+  const { productPage } = useProductsPage();
+  const defaults = defaultProducts.productPage as ProductPageTexts;
+  return Object.fromEntries(
+    (Object.keys(defaults) as (keyof ProductPageTexts)[]).map((k) => [k, productPage?.[k]?.trim() ? productPage[k] : defaults[k]]),
+  ) as ProductPageTexts;
+}
+
+/** Lines of a multi-line admin field, empty ones left out */
+export const linesOf = (text: string) => text.split("\n").map((l) => l.trim()).filter(Boolean);

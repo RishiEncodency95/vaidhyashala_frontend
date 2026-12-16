@@ -142,6 +142,21 @@ export function productBenefits(title: string, productInfo?: string, description
   return { badges, list: items.length ? items : DEFAULT_BENEFITS };
 }
 
+/**
+ * The benefits the admin wrote for the product (one per line), or null when there are none: all of them in the Benefits
+ * tab, the first three as the badges under the title (topped up with the general ones when there are fewer).
+ */
+export function adminBenefits(text?: string) {
+  const own = (text ?? "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((label) => ({ label, icon: highlightIcon(label) }));
+  if (!own.length) return null;
+  const badges = [...own, ...DEFAULT_BENEFITS.filter((d) => !own.some((o) => o.label.toLowerCase() === d.label.toLowerCase()))].slice(0, 3);
+  return { badges, list: own };
+}
+
 /** Extracts a key-value like "Shelf Life: 24 Months" from admin text */
 export function extractFromInfo(text: string, field: string): string {
   if (!text) return "";
