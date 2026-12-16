@@ -61,6 +61,22 @@ export async function fetchProducts(signal?: AbortSignal): Promise<ApiProduct[] 
   return data?.items ?? null;
 }
 
+/** Match keys (productKey) of what the admin has hidden: turned-off products and hidden categories */
+export interface HiddenKeys {
+  products: string[];
+  categories: string[];
+}
+
+/** Active products and what the admin has hidden; null if the API is unreachable */
+export async function fetchCatalog(signal?: AbortSignal): Promise<{ items: ApiProduct[]; hidden: HiddenKeys } | null> {
+  const data = await getData<{ items?: ApiProduct[]; hidden?: Partial<HiddenKeys> }>("/website/products", signal);
+  if (!data) return null;
+  return {
+    items: data.items ?? [],
+    hidden: { products: data.hidden?.products ?? [], categories: data.hidden?.categories ?? [] },
+  };
+}
+
 /** One product by slug or id; null if not found or unreachable */
 export async function fetchProduct(slug: string, signal?: AbortSignal): Promise<ApiProduct | null> {
   return getData<ApiProduct>(`/website/products/${encodeURIComponent(slug)}`, signal);

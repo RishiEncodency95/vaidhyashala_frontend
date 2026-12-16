@@ -1,9 +1,10 @@
 /**
  * The Vaidyashala product range the website ships with (text from the product content sheets, photos of the packs).
- * The website shows these when the backend has no products or cannot be reached. Admin → Products →
- * "Import website products" copies them into the database (backend: products.defaults.ts holds the same list);
- * from then on the admin's copy is shown, and any field the admin leaves empty falls back to the text here
- * (a price left at 0 falls back to the price here; the checkout charges it the same way).
+ * The website shows the admin's products and, after them, each of these that is not in the admin's list (matched by
+ * slug or name, see productKey) and not hidden there. Admin → Products lists these too; saving one there adds it to
+ * the admin's list (backend: products.defaults.ts holds the same list). For an admin product that matches one of these,
+ * any field the admin leaves empty falls back to the text here (a price left at 0 falls back to the price here; the
+ * checkout charges it the same way).
  * Plain data, so both server code (static page list) and client components can use it.
  * Generated from one source together with the backend list: change both when editing by hand.
  */
@@ -42,6 +43,22 @@ export interface BuiltinProduct {
 
 export const slugify = (t: string) =>
   t.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/**
+ * A product's name or slug reduced for matching: lower case, without the brand word, the "amp" an "&" leaves in a slug,
+ * spaces and punctuation. "Vaidyashala Noni Juice", "noni-juice" and "vaidyashala-noni-juice" give the same key.
+ * Same as the backend's (modules/products/productKey.ts), which sends hidden products as these keys.
+ */
+export const productKey = (text = ""): string =>
+  text
+    .toLowerCase()
+    .replace(/&amp;|&/g, " ")
+    .replace(/\b(vaidh?yashala|amp)\b/g, " ")
+    .replace(/[^a-z0-9]/g, "");
+
+/** Both keys of a product (slug and name), empty ones left out */
+export const keysOf = (p: { slug?: string; title?: string }): string[] =>
+  [productKey(p.slug), productKey(p.title)].filter(Boolean);
 
 export const builtinProducts: BuiltinProduct[] = [
   {

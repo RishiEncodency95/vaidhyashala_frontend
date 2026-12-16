@@ -4,11 +4,11 @@ import ProductDetailPage from "@/components/products/ProductDetailPage";
 import { fetchProducts } from "@/lib/catalog";
 import { builtinProducts, slugify } from "@/lib/builtinProducts";
 
-/** Product pages built ahead of time: the admin's products, or the built-in ones if the API is down.
-    Products added later are rendered on their first visit. */
+/** Product pages built ahead of time: the admin's products and the built-in ones (the website shows those the admin's
+    list does not have). Products added later are rendered on their first visit. */
 export async function generateStaticParams() {
-  const items = await fetchProducts();
-  const slugs = items?.length ? items.map((p) => p.slug || slugify(p.title)) : builtinProducts.map((p) => p.slug);
+  const items = (await fetchProducts()) ?? [];
+  const slugs = [...items.map((p) => p.slug || slugify(p.title)), ...builtinProducts.map((p) => p.slug)];
   return Array.from(new Set(slugs.filter(Boolean))).map((slug) => ({ slug }));
 }
 

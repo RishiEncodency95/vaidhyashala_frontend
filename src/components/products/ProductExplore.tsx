@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { fetchProducts } from "@/lib/catalog";
 import { builtinCategoryNames } from "@/lib/builtinProducts";
 import { poppins } from "@/lib/fonts";
 import ProductPhoto from "@/components/products/ProductPhoto";
-import { allProducts, fromApi, type Product } from "@/components/products/ProductCatalog";
+import { useCatalogProducts, type Product } from "@/components/products/ProductCatalog";
 
 /** The tag icons of the design, one per category (in the catalogue's category order) */
 const TAG_ICONS = ["/explore-v2/tag1.png", "/explore-v2/tag2.png", "/explore-v2/tag3.png", "/explore-v2/tag4.png", "/explore-v2/tag5.png"];
@@ -15,19 +14,6 @@ const tagIconFor = (category: string) => {
   const i = builtinCategoryNames.findIndex((n) => n.toLowerCase() === category.toLowerCase());
   return TAG_ICONS[Math.max(i, 0) % TAG_ICONS.length];
 };
-
-/** The website's products: the admin's list once it loads, the built-in one until then (or if it is empty) */
-function useCatalogProducts(): Product[] {
-  const [live, setLive] = useState<Product[] | null>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchProducts(controller.signal).then((items) => {
-      if (!controller.signal.aborted && items?.length) setLive(items.map(fromApi));
-    });
-    return () => controller.abort();
-  }, []);
-  return live ?? allProducts;
-}
 
 /* Design grid: the card row spans 1416 units, mapped onto the page container. */
 const u = (n: number) => `calc(var(--eu) * ${n})`;
@@ -55,7 +41,7 @@ export default function ProductExplore({
   currentSlug?: string;
   currentCategory?: string;
 }) {
-  const products = useCatalogProducts();
+  const { products, ready } = useCatalogProducts();
   const others = products.filter((p) => p.slug !== currentSlug && p.title.toLowerCase() !== currentTitle.trim().toLowerCase());
   const sameCategory = (p: Product) => !!currentCategory && p.category.toLowerCase() === currentCategory.toLowerCase();
   const cards = [...others.filter(sameCategory), ...others.filter((p) => !sameCategory(p))].slice(0, 5).map((p) => ({
@@ -77,7 +63,11 @@ export default function ProductExplore({
   };
 
   return (
-    <section aria-labelledby="explore-title" className={`${poppins.className} w-full bg-white`}>
+    <section
+      aria-labelledby="explore-title"
+      aria-busy={!ready}
+      className={`${poppins.className} w-full bg-white transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`}
+    >
       {/* ================= Desktop ================= */}
       <div className="mx-auto hidden max-w-[1440px] px-12 xl:block">
         <div style={{ containerType: "inline-size", width: "100%", margin: "0 auto" }}>

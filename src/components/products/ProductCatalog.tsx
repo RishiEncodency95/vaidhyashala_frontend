@@ -5,10 +5,10 @@ import React, { useState, useMemo, useEffect } from "react";
 import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import { useProductsPage } from "@/lib/content/products";
 import { assetUrl } from "@/lib/api";
-import { ApiProduct, fetchProducts } from "@/lib/catalog";
+import { ApiProduct, fetchCatalog, type HiddenKeys } from "@/lib/catalog";
 import Link from "next/link";
 import CmsImage from "@/components/common/CmsImage";
-import { builtinCategoryNames, builtinProducts, slugify } from "@/lib/builtinProducts";
+import { builtinCategoryNames, builtinProducts, keysOf, productKey, slugify } from "@/lib/builtinProducts";
 
 export interface Product {
   id: string;
@@ -62,10 +62,10 @@ const DEFAULTABLE = [
   "batchExpiry", "countryOfOrigin",
 ] as const;
 
-/** The website's own copy of a product, matched by slug or title */
+/** The website's own copy of a product, matched by slug or name ("Vaidyashala Noni Juice" = "noni-juice") */
 const builtinFor = (p: ApiProduct) => {
-  const title = p.title.trim().toLowerCase();
-  return builtinProducts.find((b) => (p.slug && b.slug === p.slug) || b.title.toLowerCase() === title);
+  const keys = new Set(keysOf(p));
+  return builtinProducts.find((b) => keysOf(b).some((k) => keys.has(k)));
 };
 
 /** Admin product -> card. What the admin filled in wins; an empty field shows the website's own text or picture for it */
@@ -121,26 +121,74 @@ export const fromApi = (raw: ApiProduct): Product => {
   };
 };
 
-/** The products the website ships with, shown until the admin's list loads (or when it is empty or unreachable) */
+/** The products the website ships with, shown until the admin's list loads (or when it cannot be reached) */
 export const allProducts: Product[] = builtinProducts.map((b) =>
   fromApi({ ...b, _id: `builtin-${b.slug}`, category: { name: b.category, slug: slugify(b.category) } }),
 );
 
-export default function ProductCatalog() {
-  const { catalog, categoryFilter } = useProductsPage();
-  const [liveProducts, setLiveProducts] = useState<Product[] | null>(null);
+/**
+ * The website's products: the admin's, then each built-in product that is not in the admin's list (by slug or name)
+ * and that the admin has not hidden (turned off, or in a hidden category). Built-in ones can be shown but not ordered
+ * until they are saved in the admin.
+ */
+export const withBuiltins = (catalog: { items: ApiProduct[]; hidden: HiddenKeys }): Product[] => {
+  const taken = new Set([...catalog.items.flatMap(keysOf), ...catalog.hidden.products]);
+  const hiddenCategories = new Set(catalog.hidden.categories);
+  const missing = builtinProducts
+    .map((b, i) => ({ b, product: allProducts[i] }))
+    .filter(({ b }) => !keysOf(b).some((k) => taken.has(k)) && !hiddenCategories.has(productKey(b.category)))
+    .map(({ product }) => product);
+  return [...catalog.items.map(fromApi), ...missing];
+};
+
+/** How long to wait for the admin's list before showing the built-in one (slow API) */
+const CATALOG_WAIT_MS = 4000;
+
+/**
+ * The website's products from the API (see withBuiltins); the built-in list if it cannot be reached.
+ * `ready` is false while the admin's list is loading: hide the cards until then, so the built-in text and pictures do not
+ * flash before the admin's changes on every visit.
+ */
+export function useCatalogProducts(): { products: Product[]; loaded: boolean; ready: boolean } {
+  const [live, setLive] = useState<Product[] | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetchProducts(controller.signal).then((items) => {
-      if (!controller.signal.aborted && items && items.length) setLiveProducts(items.map(fromApi));
+    const timer = setTimeout(() => setGaveUp(true), CATALOG_WAIT_MS);
+    fetchCatalog(controller.signal).then((data) => {
+      if (controller.signal.aborted) return;
+      clearTimeout(timer);
+      if (data) setLive(withBuiltins(data));
+      else setGaveUp(true);
     });
-    return () => controller.abort();
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
-  // The admin's list once it loads; the built-in list if the API has nothing or cannot be reached
-  const products = liveProducts ?? allProducts;
-  const names = liveProducts
-    ? Array.from(new Set(liveProducts.map((p) => p.category).filter(Boolean)))
-    : categoryNames;
+  return { products: live ?? allProducts, loaded: live !== null, ready: live !== null || gaveUp };
+}
+
+/**
+ * The website's product for a URL slug, as the catalogue shows it (admin's first, hidden ones left out).
+ * An old link to a built-in product that the admin saved under another slug opens the admin's product.
+ */
+export const productForSlug = (slug: string, catalog: { items: ApiProduct[]; hidden: HiddenKeys } | null): Product | null => {
+  const wanted = slugify(slug);
+  if (!catalog) return allProducts.find((p) => p.slug === wanted) ?? null;
+  const direct = withBuiltins(catalog).find((p) => p.slug === wanted);
+  if (direct) return direct;
+  const builtin = builtinProducts.find((b) => b.slug === wanted);
+  if (!builtin) return null;
+  const keys = new Set(keysOf(builtin));
+  const saved = catalog.items.find((item) => keysOf(item).some((k) => keys.has(k)));
+  return saved ? fromApi(saved) : null;
+};
+
+export default function ProductCatalog() {
+  const { catalog, categoryFilter } = useProductsPage();
+  const { products, loaded, ready } = useCatalogProducts();
+  const names = loaded ? Array.from(new Set(products.map((p) => p.category).filter(Boolean))) : categoryNames;
   const allLabel = categoryFilter?.allLabel || "All Products";
   const categories = [allLabel, ...names];
   // "" means "All", so the selection survives the label being changed in the admin
@@ -222,7 +270,10 @@ export default function ProductCatalog() {
         </div>
 
         {/* 12 Product Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <div
+          aria-busy={!ready}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`}
+        >
           {filteredProducts.slice(0, visibleCount).map((product) => (
             <Link
               key={product.id}
