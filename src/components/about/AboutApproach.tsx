@@ -31,7 +31,7 @@ export default function AboutApproach() {
 
           {/* Right Column: Approach steps */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {approach.eyebrow}
             </span>
 
@@ -48,7 +48,7 @@ export default function AboutApproach() {
             <div className="mt-5 space-y-4">
               {approach.items.map((step, index) => (
                 <div key={`${step.number}-${index}`} className="flex items-start gap-4">
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D5] text-[12.5px] font-bold text-[#0D3226]">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D5] text-[12.5px] font-semibold text-[#0D3226]">
                     {step.number}
                   </div>
                   <div className="pt-0.5 border-l border-[#DFD7CB] pl-3.5">

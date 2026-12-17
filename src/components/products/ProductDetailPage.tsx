@@ -62,7 +62,7 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
     return (
       <div className="min-h-[50vh] bg-[#FAF8F3] flex flex-col items-center justify-center gap-4 px-4 text-center">
         <h1 className="font-serif text-[28px] text-[#0D3226]">Product not found</h1>
-        <Link href="/products" className="rounded-lg bg-[#0D382B] px-5 py-3 text-[14px] font-bold text-white">
+        <Link href="/products" className="rounded-lg bg-[#0D382B] px-5 py-3 text-[14px] font-semibold text-white">
           Back to all products
         </Link>
       </div>

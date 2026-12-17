@@ -61,7 +61,7 @@ export default function JobModal({
           </div>
         ) : (
           <div>
-            <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#8C713A]">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#8C713A]">
               {isGeneralProfile ? "Talent Network" : "Career Opportunity"}
             </span>
 

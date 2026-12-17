@@ -50,7 +50,7 @@ export default function NotFoundPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] items-center">
               {/* Left Column: 404 Text & CTA Buttons */}
               <div className="lg:col-span-6 px-4 sm:px-8 lg:pl-12 lg:pr-6 py-12 sm:py-16 lg:py-20">
-                <span className="text-[11.5px] font-bold tracking-[0.18em] uppercase text-[#A58351]">
+                <span className="text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#A58351]">
                   PAGE NOT FOUND
                 </span>
 

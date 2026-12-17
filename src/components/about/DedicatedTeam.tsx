@@ -15,7 +15,7 @@ export default function DedicatedTeam() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* Left Column: Heading and Text */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {team.eyebrow}
             </span>
 

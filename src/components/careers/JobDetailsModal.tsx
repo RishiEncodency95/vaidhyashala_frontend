@@ -14,7 +14,7 @@ function Section({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
     <div className="mt-5">
-      <h4 className="font-sans text-[16px] font-bold text-[#0F3526]">{title}</h4>
+      <h4 className="font-sans text-[16px] font-semibold text-[#0F3526]">{title}</h4>
       <ul className="mt-2 space-y-1.5">
         {items.map((item, idx) => (
           <li key={idx} className="flex items-start gap-2 text-[14px] leading-[1.4] text-[#4A5950]">
@@ -74,10 +74,10 @@ export default function JobDetailsModal({ isOpen, onClose, job }: JobDetailsModa
           <X className="h-5 w-5" />
         </button>
 
-        <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#8C713A]">
+        <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#8C713A]">
           {[job.company, job.department].filter(Boolean).join(" · ")}
         </span>
-        <h3 className="mt-1 pr-8 font-sans text-[26px] font-bold leading-tight text-[#0D3226]">{job.title}</h3>
+        <h3 className="mt-1 pr-8 font-sans text-[26px] font-semibold leading-tight text-[#0D3226]">{job.title}</h3>
 
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px] font-semibold text-[#1E2E25]">
           {facts.map(({ icon: Icon, value }) => (
@@ -105,13 +105,13 @@ export default function JobDetailsModal({ isOpen, onClose, job }: JobDetailsModa
 
         {job.reportingTo && (
           <p className="mt-5 text-[14px] text-[#4A5950]">
-            <span className="font-bold text-[#0F3526]">Reports to:</span> {job.reportingTo}
+            <span className="font-semibold text-[#0F3526]">Reports to:</span> {job.reportingTo}
           </p>
         )}
 
         {job.aboutCompany && (
           <div className="mt-5">
-            <h4 className="font-sans text-[16px] font-bold text-[#0F3526]">About {job.company}</h4>
+            <h4 className="font-sans text-[16px] font-semibold text-[#0F3526]">About {job.company}</h4>
             <p className="mt-1.5 whitespace-pre-line text-[14px] leading-relaxed text-[#4A5950]">{job.aboutCompany}</p>
           </div>
         )}

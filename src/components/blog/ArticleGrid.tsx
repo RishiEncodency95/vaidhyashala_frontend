@@ -22,7 +22,7 @@ export default function ArticleGrid({ articles }: ArticleGridProps) {
     <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2.5 sm:pt-3 pb-8 sm:pb-10">
       {/* Section Header */}
       <div className="mb-8 sm:mb-10">
-        <span className="text-[11.5px] font-bold tracking-[1.4px] uppercase text-[#A58351]">
+        <span className="text-[11.5px] font-semibold tracking-[1.4px] uppercase text-[#A58351]">
           {articlesSection.eyebrow}
         </span>
         <h2 className="mt-2.5 font-serif text-[29px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.15] tracking-[-0.015em] text-[#123E30]">

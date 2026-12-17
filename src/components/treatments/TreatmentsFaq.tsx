@@ -26,7 +26,7 @@ export default function TreatmentsFaq() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* Left Column: Heading and Description */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {faq.eyebrow}
             </span>
             <h2 className="mt-1.5 font-serif text-[28px] sm:text-[32px] md:text-[36px] lg:text-[38px] font-medium leading-[1.14] text-[#0D3226] whitespace-nowrap">

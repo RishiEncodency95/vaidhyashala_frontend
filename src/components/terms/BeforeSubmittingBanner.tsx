@@ -31,7 +31,7 @@ export default function BeforeSubmittingBanner() {
         {/* RELATED LINKS Row */}
         {relatedLinks && relatedLinks.items.length > 0 && (
           <div className="mt-8 flex items-center justify-between border-t border-[#E8E2D4] pt-5">
-            <span className="text-[11.5px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {relatedLinks.label}
             </span>
 

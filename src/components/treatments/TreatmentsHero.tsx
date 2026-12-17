@@ -34,7 +34,7 @@ export default function TreatmentsHero() {
       <div className="relative z-10 mx-auto flex min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] xl:min-h-[580px] max-w-[1400px] flex-col justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <div className="max-w-xl lg:max-w-2xl">
           {/* Eyebrow */}
-          <span className="text-[12px] sm:text-[12.5px] font-bold tracking-[1.8px] uppercase text-[#A58351]">
+          <span className="text-[12px] sm:text-[12.5px] font-semibold tracking-[1.8px] uppercase text-[#A58351]">
             {hero.eyebrow}
           </span>
 

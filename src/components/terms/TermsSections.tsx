@@ -209,7 +209,7 @@ export default function TermsSections() {
           {/* Left Column: Sticky Table of Contents */}
           <aside className="lg:col-span-4 xl:col-span-3">
             <div className="sticky top-28 rounded-xl border border-[#ECE5D8] bg-[#FAF8F3] p-5 shadow-2xs">
-              <span className="text-[11.5px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+              <span className="text-[11.5px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
                 {contentsLabel}
               </span>
 
@@ -220,18 +220,16 @@ export default function TermsSections() {
                     <button
                       key={section.id}
                       onClick={() => scrollTo(section.id)}
-                      className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors duration-150 ${
-                        isActive
+                      className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors duration-150 ${isActive
                           ? "bg-[#EFE9DF] text-[#0D3226]"
                           : "text-[#5A6860] hover:bg-[#F3EDE2] hover:text-[#0D3226]"
-                      }`}
+                        }`}
                     >
                       <span
-                        className={`flex h-6 w-7 flex-shrink-0 items-center justify-center rounded text-[11px] font-bold transition-colors ${
-                          isActive
+                        className={`flex h-6 w-7 flex-shrink-0 items-center justify-center rounded text-[11px] font-semibold transition-colors ${isActive
                             ? "bg-[#0D3226] text-white"
                             : "bg-[#EAE2D5] text-[#0D3226]"
-                        }`}
+                          }`}
                       >
                         {section.number}
                       </span>
@@ -255,7 +253,7 @@ export default function TermsSections() {
               >
                 <div className="flex items-start gap-4 sm:gap-5">
                   {/* Step Number Badge */}
-                  <div className="flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D5] text-[13px] sm:text-[14px] font-bold text-[#0D3226]">
+                  <div className="flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D5] text-[13px] sm:text-[14px] font-semibold text-[#0D3226]">
                     {section.number}
                   </div>
 
@@ -277,7 +275,7 @@ export default function TermsSections() {
                     <ul className="mt-3.5 space-y-2 text-[13.5px] sm:text-[14px] font-normal leading-[1.65] text-[#4A5950]">
                       {section.content.bullets.map((bullet, idx) => (
                         <li key={idx} className="flex items-start">
-                          <span className="mr-2.5 text-[#8C988F] font-bold">•</span>
+                          <span className="mr-2.5 text-[#8C988F] font-semibold">•</span>
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -301,7 +299,7 @@ export default function TermsSections() {
                     {section.content.closingNote && (
                       <ul className="mt-2 text-[13.5px] sm:text-[14px] font-normal leading-[1.65] text-[#4A5950]">
                         <li className="flex items-start">
-                          <span className="mr-2.5 text-[#8C988F] font-bold">•</span>
+                          <span className="mr-2.5 text-[#8C988F] font-semibold">•</span>
                           <span>{section.content.closingNote}</span>
                         </li>
                       </ul>

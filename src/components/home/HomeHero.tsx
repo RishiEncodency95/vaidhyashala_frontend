@@ -207,15 +207,13 @@ export default function HomeHero() {
               aria-hidden={!active}
               inert={!active}
               style={{ "--hero-dir": show.dir } as React.CSSProperties}
-              className={`relative col-start-1 row-start-1 ${
-                active ? "visible z-[1]" : leaving && animate ? "visible z-0" : "invisible z-0"
-              } ${
-                animate && active
+              className={`relative col-start-1 row-start-1 ${active ? "visible z-[1]" : leaving && animate ? "visible z-0" : "invisible z-0"
+                } ${animate && active
                   ? "animate-[heroSlideIn_0.9s_cubic-bezier(0.65,0,0.35,1)_both]"
                   : animate && leaving
                     ? "animate-[heroSlideOut_0.9s_cubic-bezier(0.65,0,0.35,1)_both]"
                     : ""
-              }`}
+                }`}
             >
               {/* Background image */}
               <div className="absolute inset-0 z-0">
@@ -232,7 +230,7 @@ export default function HomeHero() {
                 {withText && (
                   <div className="max-w-xl lg:max-w-2xl">
                     {slide.eyebrow && (
-                      <span className="text-[12.5px] sm:text-[13px] lg:text-[13.5px] font-bold tracking-[2px] uppercase text-[#A58351]">
+                      <span className="text-[12.5px] sm:text-[13px] lg:text-[13.5px] font-semibold tracking-[2px] uppercase text-[#A58351]">
                         {slide.eyebrow}
                       </span>
                     )}

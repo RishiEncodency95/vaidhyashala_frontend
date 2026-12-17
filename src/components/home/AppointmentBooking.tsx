@@ -47,7 +47,7 @@ export default function AppointmentBooking() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl">
-          <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+          <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
             {appointment.eyebrow}
           </span>
           <h2 className="mt-1.5 font-serif text-[32px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.14] text-[#0D3226]">
@@ -79,7 +79,7 @@ export default function AppointmentBooking() {
             <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
               {/* Contact details, so the clinic can reach the patient */}
               <div className="lg:col-span-6">
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-[#67776E] mb-1.5">Full name</label>
+                <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-[#67776E] mb-1.5">Full name</label>
                 <input
                   type="text"
                   value={name}
@@ -91,7 +91,7 @@ export default function AppointmentBooking() {
                 />
               </div>
               <div className="lg:col-span-6">
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-[#67776E] mb-1.5">Mobile number</label>
+                <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-[#67776E] mb-1.5">Mobile number</label>
                 <input
                   type="tel"
                   value={phone}
@@ -106,7 +106,7 @@ export default function AppointmentBooking() {
 
               {/* Field 1: Service */}
               <div className="lg:col-span-3">
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-[#67776E] mb-1.5">
+                <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-[#67776E] mb-1.5">
                   {appointment.serviceLabel}
                 </label>
                 <div className="relative">
@@ -129,7 +129,7 @@ export default function AppointmentBooking() {
 
               {/* Field 2: Preferred Date */}
               <div className="lg:col-span-3">
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-[#67776E] mb-1.5">
+                <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-[#67776E] mb-1.5">
                   {appointment.dateLabel}
                 </label>
                 <div className="relative">
@@ -147,7 +147,7 @@ export default function AppointmentBooking() {
 
               {/* Field 3: Consultation Type */}
               <div className="lg:col-span-3">
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-[#67776E] mb-1.5">
+                <label className="block text-[11.5px] font-semibold uppercase tracking-wider text-[#67776E] mb-1.5">
                   {appointment.typeLabel}
                 </label>
                 <div className="flex h-[44px] items-center gap-4 px-1">

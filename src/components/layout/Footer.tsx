@@ -121,7 +121,7 @@ function VLine({ left, top, height, color }: { left: number; top: number; height
 
 function Heading({ children, left, cy, size = 35.5 }: { children: ReactNode; left: number; cy: number; size?: number }) {
   return (
-    <h3 className="font-bold" style={{ ...line(left, cy + 2, size), color: TEXT, margin: 0 }}>
+    <h3 className="font-semibold" style={{ ...line(left, cy + 2, size), color: TEXT, margin: 0 }}>
       {children}
     </h3>
   );
@@ -146,7 +146,7 @@ function DesktopFooter({ onBook }: { onBook: () => void }) {
             <div className="relative" style={{ ...FU, height: u(128) }}>
               <span aria-hidden style={box(10, 25, { width: u(5), height: u(73), background: GOLD_LINE, borderRadius: u(3) })} />
               <p style={{ ...line(40, 40, 38.5), color: TEXT, margin: 0 }}>Your Partner in</p>
-              <p className="font-bold" style={{ ...line(40, 82, 44), color: GOLD, margin: 0 }}>
+              <p className="font-semibold" style={{ ...line(40, 82, 44), color: GOLD, margin: 0 }}>
                 Holistic Ayurvedic Wellness
               </p>
 
@@ -409,7 +409,7 @@ function DesktopFooter({ onBook }: { onBook: () => void }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="enCodency Pvt. Ltd."
-                className="font-bold transition-[filter] hover:brightness-110"
+                className="font-semibold transition-[filter] hover:brightness-110"
                 style={box(2183, 27, {
                   width: u(202),
                   height: u(63),
@@ -436,7 +436,7 @@ function DesktopFooter({ onBook }: { onBook: () => void }) {
 /* Mobile / tablet (below lg): same content, stacked                   */
 /* ------------------------------------------------------------------ */
 function MobileFooter({ onBook }: { onBook: () => void }) {
-  const h = "text-[18px] font-bold leading-none";
+  const h = "text-[18px] font-semibold leading-none";
   const ul = <span className="mt-2 mb-3 block h-[3px] w-[36px] rounded-sm" style={{ background: GOLD_LINE }} />;
   return (
     <div className="lg:hidden" style={{ color: TEXT, background: "#00170b" }}>
@@ -445,7 +445,7 @@ function MobileFooter({ onBook }: { onBook: () => void }) {
           <span className="h-10 w-[3px] rounded-full" style={{ background: GOLD_LINE }} />
           <div className="leading-tight">
             <p className="text-[16px]">Your Partner in</p>
-            <p className="text-[19px] font-bold" style={{ color: GOLD }}>Holistic Ayurvedic Wellness</p>
+            <p className="text-[19px] font-semibold" style={{ color: GOLD }}>Holistic Ayurvedic Wellness</p>
           </div>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -564,7 +564,7 @@ function MobileFooter({ onBook }: { onBook: () => void }) {
         </div>
         <div className="flex items-center gap-2">
           <span>Designed, Developed &amp; Maintained By:</span>
-          <a href="https://encodency.com" target="_blank" rel="noopener noreferrer" className="rounded-md px-2.5 py-1 font-bold text-white" style={{ background: "#B80F14" }}>
+          <a href="https://encodency.com" target="_blank" rel="noopener noreferrer" className="rounded-md px-2.5 py-1 font-semibold text-white" style={{ background: "#B80F14" }}>
             enCodency<sup>®</sup>
           </a>
         </div>

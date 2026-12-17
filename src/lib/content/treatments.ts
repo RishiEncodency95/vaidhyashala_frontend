@@ -5,6 +5,7 @@
  * only if the API cannot be reached.
  */
 import { API_BASE } from "@/lib/api";
+import { defaultConcernItems, type ConcernItem } from "./concerns";
 
 export interface TreatmentsContent {
   hero: {
@@ -29,8 +30,7 @@ export interface TreatmentsContent {
     eyebrow: string;
     heading: string;
     description: string;
-    image: string;
-    imageAlt: string;
+    items?: ConcernItem[];
   } | null;
   approach: {
     eyebrow: string;
@@ -122,8 +122,7 @@ export const defaultTreatments: TreatmentsContent = {
     eyebrow: "Explore by Health Concern",
     heading: "Start with your health concern.",
     description: "Discuss your concerns with our doctor to understand suitable care options.",
-    image: "/treatment/t1.webp",
-    imageAlt: "Explore our approach to common health concerns with Ayurvedic care and lifestyle guidance",
+    items: defaultConcernItems,
   },
   approach: {
     eyebrow: "Our Approach",

@@ -32,7 +32,7 @@ export default function ProductsBanner() {
       <div className="relative z-10 mx-auto flex min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] max-w-[1400px] flex-col justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
         <div className="max-w-xl">
           {/* Eyebrow */}
-          <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+          <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
             {products.eyebrow}
           </span>
 

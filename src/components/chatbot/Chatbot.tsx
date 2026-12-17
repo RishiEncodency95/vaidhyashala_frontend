@@ -485,11 +485,11 @@ const fillName = (line: string, name: string) =>
   name.trim()
     ? line.split("{name}").join(name.trim())
     : line
-        .replace(/(^|[.।!?]\s+)\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?\s*,?\s*(\p{L})?/giu, (_, start: string, next = "") => start + next.toUpperCase())
-        .replace(/\s*,?\s*\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?(?=\s*(?:[,.।!?]|$))/giu, "")
-        .replace(/\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?\s*/giu, "")
-        .replace(/\s{2,}/g, " ")
-        .trim();
+      .replace(/(^|[.।!?]\s+)\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?\s*,?\s*(\p{L})?/giu, (_, start: string, next = "") => start + next.toUpperCase())
+      .replace(/\s*,?\s*\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?(?=\s*(?:[,.।!?]|$))/giu, "")
+      .replace(/\{name\}\s*(?:(?:जी|ji)(?![\p{L}\p{M}]))?\s*/giu, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const now = () => Date.now();
@@ -899,7 +899,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
   const teamLiveRef = useRef(false);
   const teamSinceRef = useRef(0); // server time: the team's messages after this are new (0 = not asked yet)
   const teamSeenRef = useRef(new Set<number>()); // the team's messages already in the chat (by their time)
-  const checkTeamRef = useRef<() => Promise<void>>(async () => {});
+  const checkTeamRef = useRef<() => Promise<void>>(async () => { });
   const [blockedTill, setBlockedTill] = useState(blockedUntil);
   const [clock, setClock] = useState(now);
   const [chatEnded, setChatEnded] = useState(false);
@@ -968,20 +968,20 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
   const callTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Her note that the call's time is almost up (Vidya's Module 31; see scheduleCallEnd)
   const timeNoteTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const endCallRef = useRef<(note?: string) => void>(() => {});
+  const endCallRef = useRef<(note?: string) => void>(() => { });
   /* "Abhi baat karwao" in the call (call_me_now): their phone is being called (or the card asks for the number): the
      website call ends once her line about it has been said, and the chat shows the card that follows the phone call */
   const handOffRef = useRef<(CallOffer & { ready?: boolean }) | null>(null);
   const handOffTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const handOffSaidRef = useRef(false);
   // Puts a quiet call on hold (as the Hold button does); Resume carries on
-  const autoHoldRef = useRef<() => void>(() => {});
+  const autoHoldRef = useRef<() => void>(() => { });
   /* A quiet call: she first asks whether they are still there (they may be talking and not being heard, or waiting for
      her after she went quiet), and only if it stays quiet does it go on hold. Before, the call went on hold at once and
      muted the mic, so what they said next was never heard. Cleared when they speak or type. */
-  const askStillThereRef = useRef<() => void>(() => {});
+  const askStillThereRef = useRef<() => void>(() => { });
   const checkedInRef = useRef(false);
-  const onCallEventRef = useRef<(event: CallEvent) => void>(() => {});
+  const onCallEventRef = useRef<(event: CallEvent) => void>(() => { });
   // The call opened with "talk or type?": typing now (or saying "likhkar") moves to the typed chat
   const choosingRef = useRef(false);
   // The visitor ended the call (or chose typing): opening the chat again doesn't call them again
@@ -1686,39 +1686,39 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
      follows it — or, when it can't be placed, says so with the button to try again */
   const placeReady = (offer: CallOffer, english = langRef.current === "en") => {
     if (!API) return;
-      void (async () => {
-        let placed: { ok?: boolean; callId?: string; last4?: string } | null = null;
-        try {
-          const res = await chatFetch(`${API}/chat/call-me`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sessionId: sessionIdRef.current, ready: true }),
-          });
-          placed = (await res.json().catch(() => null))?.data ?? null;
-        } catch {
-          // said below
-        }
-        if (placed?.ok && placed.callId) {
-          const last4 = placed.last4 || offer.last4;
-          void botSay([
-            {
-              text: english
-                ? `📞 Our call is coming to your phone (…${last4}). Please pick it up — Vidya will connect you to our senior there.`
-                : `📞 आपके फ़ोन (…${last4}) पर हमारी कॉल आ रही है। कृपया उठाइए — वहीं विद्या आपको हमारे सीनियर से जोड़ देंगी।`,
-              callOffer: { verified: true, last4, callId: placed.callId },
-            },
-          ]);
-        } else
-          void botSay([
-            {
-              text: english
-                ? "Sorry, the call couldn't be placed just now. Try “Call me now” below again, or ask for a call back."
-                : "माफ़ कीजिए, अभी कॉल नहीं लग पाई। नीचे “अभी कॉल करें” से फिर कोशिश कीजिए, या कॉल-बैक नोट करवाइए।",
-              callOffer: { verified: offer.verified, last4: offer.last4 },
-              loud: true,
-            },
-          ]);
-      })();
+    void (async () => {
+      let placed: { ok?: boolean; callId?: string; last4?: string } | null = null;
+      try {
+        const res = await chatFetch(`${API}/chat/call-me`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId: sessionIdRef.current, ready: true }),
+        });
+        placed = (await res.json().catch(() => null))?.data ?? null;
+      } catch {
+        // said below
+      }
+      if (placed?.ok && placed.callId) {
+        const last4 = placed.last4 || offer.last4;
+        void botSay([
+          {
+            text: english
+              ? `📞 Our call is coming to your phone (…${last4}). Please pick it up — Vidya will connect you to our senior there.`
+              : `📞 आपके फ़ोन (…${last4}) पर हमारी कॉल आ रही है। कृपया उठाइए — वहीं विद्या आपको हमारे सीनियर से जोड़ देंगी।`,
+            callOffer: { verified: true, last4, callId: placed.callId },
+          },
+        ]);
+      } else
+        void botSay([
+          {
+            text: english
+              ? "Sorry, the call couldn't be placed just now. Try “Call me now” below again, or ask for a call back."
+              : "माफ़ कीजिए, अभी कॉल नहीं लग पाई। नीचे “अभी कॉल करें” से फिर कोशिश कीजिए, या कॉल-बैक नोट करवाइए।",
+            callOffer: { verified: offer.verified, last4: offer.last4 },
+            loud: true,
+          },
+        ]);
+    })();
   };
 
   const endCall = (note?: string) => {
@@ -1752,7 +1752,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: sessionIdRef.current }),
-      }).catch(() => {});
+      }).catch(() => { });
     }
     if (note && aliveRef.current) void botSay([{ text: note }]);
   };
@@ -1853,7 +1853,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
       return data;
     };
     const callEvents = {
-      onEvent: (event: { type: string; [key: string]: unknown }) => onCallEventRef.current(event as unknown as CallEvent),
+      onEvent: (event: { type: string;[key: string]: unknown }) => onCallEventRef.current(event as unknown as CallEvent),
       onLevel: (level: number) => {
         const ring = micRingRef.current;
         if (ring) ring.style.transform = `scale(${1 + Math.min(level * 14, 0.7)})`;
@@ -1888,7 +1888,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ sessionId: sessionIdRef.current }),
-        }).catch(() => {});
+        }).catch(() => { });
         if (gen === callGenRef.current) setCallState("off");
         return;
       }
@@ -2166,7 +2166,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId: sessionIdRef.current, pageUrl: window.location.pathname, messages: lines.map((l) => ({ ...l, content: l.content.slice(0, 2000) })) }),
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   // The quick buttons: the ones the team published in the Chatbot Manager, or the built-in ones
@@ -2395,7 +2395,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      for (;;) {
+      for (; ;) {
         const { value, done } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
@@ -3002,17 +3002,17 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
         ? onHold
           ? t.onHoldHint(holdMinutesOf(config))
           : micMuted
-          ? t.muted
-          : speaking
-            ? t.interruptHint
-            : t.listeningCall
+            ? t.muted
+            : speaking
+              ? t.interruptHint
+              : t.listeningCall
         : mic === "recording"
-      ? t.listening
-      : mic === "transcribing"
-        ? t.transcribing
-        : askingName
-          ? t.namePlaceholder
-          : t.placeholder;
+          ? t.listening
+          : mic === "transcribing"
+            ? t.transcribing
+            : askingName
+              ? t.namePlaceholder
+              : t.placeholder;
   // Her intro's captions: the sentence she is saying, and how many of its words she has said
   const introWordsSaid = INTRO_WORDS.filter(([, at]) => at <= introTime).length;
   const introLine = introWordsSaid ? INTRO_LINES.find((line) => line[line.length - 1].i >= introWordsSaid - 1) : undefined;
@@ -3027,14 +3027,14 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
     : onHold && inCall
       ? t.onHold
       : speaking
-      ? t.speaking
-      : inCall
-        ? t.inCall
-        : callState === "connecting"
-          ? t.connecting
-          : isTyping
-            ? t.typing
-            : config?.subtitle || t.subtitle;
+        ? t.speaking
+        : inCall
+          ? t.inCall
+          : callState === "connecting"
+            ? t.connecting
+            : isTyping
+              ? t.typing
+              : config?.subtitle || t.subtitle;
   const blockedForever = blockedTill - clock > 30 * 24 * 60 * 60 * 1000;
   const typingDots = [0, 0.15, 0.3].map((d) => <span key={d} className="mv-dot h-2 w-2 rounded-full bg-[#125742]" style={{ animationDelay: `${d}s` }} />);
   const botAvatar = (visible: boolean) => (
@@ -3115,9 +3115,8 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
             onDrop={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
             onContextMenu={(e) => e.preventDefault()}
-            className={`${closing ? "mv-chat-out" : "mv-chat-in"} fixed z-[1000] flex flex-col overflow-hidden select-none ${panelBg} ${chatFont.className} shadow-[0_24px_60px_-12px_rgba(90,14,25,0.45),0_0_0_1px_rgba(143,36,51,0.14)] inset-x-2 bottom-2 rounded-[24px] sm:inset-x-auto sm:right-5 sm:bottom-[88px] sm:w-[360px] ${
-              isMinimized ? "" : "h-[80dvh] sm:h-[540px] sm:max-h-[calc(100vh-108px)]"
-            }`}
+            className={`${closing ? "mv-chat-out" : "mv-chat-in"} fixed z-[1000] flex flex-col overflow-hidden select-none ${panelBg} ${chatFont.className} shadow-[0_24px_60px_-12px_rgba(90,14,25,0.45),0_0_0_1px_rgba(143,36,51,0.14)] inset-x-2 bottom-2 rounded-[24px] sm:inset-x-auto sm:right-5 sm:bottom-[88px] sm:w-[360px] ${isMinimized ? "" : "h-[80dvh] sm:h-[540px] sm:max-h-[calc(100vh-108px)]"
+              }`}
           >
             {/* Header: deep green with a lotus, the avatar in a gold ring, and a gold wave into the cream body */}
             <header className="mv-head-in relative shrink-0 bg-[linear-gradient(135deg,#0b3d2e_0%,#0f4c3a_55%,#125742_100%)] px-3.5 pt-4 pb-6 text-white">
@@ -3157,7 +3156,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                 <div className="min-w-0 flex-1">
                   {/* No "AI" label in the header (Vidya's script); she answers honestly when asked */}
                   <div className="flex min-w-0 items-center gap-2">
-                    <p className="truncate text-[18px] leading-tight font-bold">{teamLive ? t.teamTitle : botName}</p>
+                    <p className="truncate text-[18px] leading-tight font-semibold">{teamLive ? t.teamTitle : botName}</p>
                     {/* Total time with her in this conversation (minutes : seconds) */}
                     <span
                       title={t.talkTime}
@@ -3225,9 +3224,9 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                   {/* Who is on the call, live, and for how long */}
                   <div className="absolute inset-x-0 top-0 flex items-start gap-3 bg-gradient-to-b from-black/65 via-black/30 to-transparent px-4 pt-4 pb-12">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[18px] leading-tight font-bold [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">{botName}</p>
+                      <p className="truncate text-[18px] leading-tight font-semibold [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">{botName}</p>
                       <p className="truncate text-[11px] font-semibold text-[#fcd98a] [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">{t.subtitle}</p>
-                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2 py-[3px] text-[10px] font-bold tracking-[0.08em] backdrop-blur-sm">
+                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2 py-[3px] text-[10px] font-semibold tracking-[0.08em] backdrop-blur-sm">
                         <span className="mv-live h-1.5 w-1.5 rounded-full bg-[#ef4444]" />
                         LIVE · {callClock(intro === "listening" ? INTRO_LISTEN_AT + Math.max(0, clock - listenSince) / 1000 : Math.min(introTime, INTRO_SECONDS))}
                       </span>
@@ -3304,7 +3303,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                       <button
                         type="button"
                         onClick={finishIntro}
-                        className="h-11 rounded-full bg-[linear-gradient(135deg,#e8b85a,#c98a2b)] px-5 text-[13px] font-bold text-[#3b0b14] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)] transition hover:brightness-105"
+                        className="h-11 rounded-full bg-[linear-gradient(135deg,#e8b85a,#c98a2b)] px-5 text-[13px] font-semibold text-[#3b0b14] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)] transition hover:brightness-105"
                       >
                         {t.introSkip} ›
                       </button>
@@ -3368,7 +3367,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                                 <HeadsetIcon className="h-[18px] w-[18px]" />
                               </span>
                               <div className="max-w-[80%] min-w-0">
-                                <p className="mb-0.5 pl-1 text-[10.5px] font-bold text-[#125742]">
+                                <p className="mb-0.5 pl-1 text-[10.5px] font-semibold text-[#125742]">
                                   {t.teamName}
                                   {m.by ? <span className="font-medium text-[#606462]"> · {m.by}</span> : null}
                                 </p>
@@ -3404,11 +3403,10 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                             {botAvatar(showAvatar(i))}
                             <div className="max-w-[80%] min-w-0">
                               <div
-                                className={`relative rounded-[18px] border border-[#e2dec9] bg-[#fafbf7]/95 px-3.5 py-2.5 text-[13px] leading-[1.6] font-medium text-[#1c2c24] shadow-[0_8px_18px_-12px_rgba(110,40,20,0.4)] ${
-                                  showAvatar(i) ? "rounded-tl-[6px]" : ""
-                                }`}
+                                className={`relative rounded-[18px] border border-[#e2dec9] bg-[#fafbf7]/95 px-3.5 py-2.5 text-[13px] leading-[1.6] font-medium text-[#1c2c24] shadow-[0_8px_18px_-12px_rgba(110,40,20,0.4)] ${showAvatar(i) ? "rounded-tl-[6px]" : ""
+                                  }`}
                               >
-                                {m.title && <p className="text-[15px] font-bold text-[#0b3d2e]">{m.title}</p>}
+                                {m.title && <p className="text-[15px] font-semibold text-[#0b3d2e]">{m.title}</p>}
                                 {m.text && <RichText text={m.text} onNavigate={onNavigate} />}
                                 {m.live && !m.text && <span className="flex items-center gap-1 py-1">{typingDots}</span>}
                                 {m.link && (
@@ -3541,7 +3539,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                         <p className="text-[10.5px] text-red-600/80">{blockedForever ? t.blockedByTeam : t.blockedOpensIn}</p>
                       </div>
                       {!blockedForever && (
-                        <span className="shrink-0 rounded-lg bg-red-500 px-2 py-1 font-mono text-[13px] font-bold text-white tabular-nums">{countdown(blockedTill - clock)}</span>
+                        <span className="shrink-0 rounded-lg bg-red-500 px-2 py-1 font-mono text-[13px] font-semibold text-white tabular-nums">{countdown(blockedTill - clock)}</span>
                       )}
                     </div>
                   )}
@@ -3558,7 +3556,7 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                         aria-label={t.noise}
                         title={noiseOn ? t.noiseOnHint : t.noiseOffHint}
                         onClick={toggleNoise}
-                        className={`relative flex h-[22px] w-[52px] shrink-0 cursor-pointer items-center rounded-full px-1 text-[9px] font-bold transition ${noiseOn ? "bg-[#125742] text-white" : "bg-[#eadcc4] text-[#7a6650]"}`}
+                        className={`relative flex h-[22px] w-[52px] shrink-0 cursor-pointer items-center rounded-full px-1 text-[9px] font-semibold transition ${noiseOn ? "bg-[#125742] text-white" : "bg-[#eadcc4] text-[#7a6650]"}`}
                       >
                         <span className={`absolute top-[3px] h-4 w-4 rounded-full bg-white shadow transition-all ${noiseOn ? "left-[33px]" : "left-[3px]"}`} />
                         <span className={noiseOn ? "pl-0.5" : "ml-auto pr-0.5"}>{noiseOn ? "ON" : "OFF"}</span>
@@ -3566,13 +3564,12 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                     </div>
                   )}
                   <div
-                    className={`flex items-center gap-1.5 rounded-full border bg-white py-1.5 pr-1.5 pl-3 shadow-[0_10px_24px_-14px_rgba(110,40,20,0.55)] ${
-                      inputIsAbusive
+                    className={`flex items-center gap-1.5 rounded-full border bg-white py-1.5 pr-1.5 pl-3 shadow-[0_10px_24px_-14px_rgba(110,40,20,0.55)] ${inputIsAbusive
                         ? "border-red-500 ring-2 ring-red-200"
                         : mic === "recording" || (inCall && !micMuted)
                           ? "border-red-400 ring-2 ring-red-100"
                           : "border-[#ead6b4] focus-within:border-[#bf8a2e]"
-                    } ${blocked ? "opacity-60" : ""}`}
+                      } ${blocked ? "opacity-60" : ""}`}
                   >
                     <LotusMark className="h-[16px] w-[26px] shrink-0 text-[#125742]" />
                     <input
@@ -3635,9 +3632,8 @@ const Chatbot = ({ isOpen, setIsOpen, openRef, openAtOnce, onConfig }: ChatbotPr
                           disabled={blocked || (busy && !canTalk) || mic === "transcribing" || callState === "connecting" || chatEnded}
                           aria-label={canTalk ? t.callStart(botNameFor(config, lang)) : mic === "recording" ? t.micStop : t.micStart}
                           title={canTalk ? t.callStart(botNameFor(config, lang)) : mic === "recording" ? t.micStop : t.micStart}
-                          className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition disabled:cursor-default disabled:opacity-40 ${
-                            mic === "recording" ? "mv-recording bg-red-500 text-white" : "border border-[#125742]/25 text-[#125742] hover:bg-[#f1f5e8]"
-                          }`}
+                          className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition disabled:cursor-default disabled:opacity-40 ${mic === "recording" ? "mv-recording bg-red-500 text-white" : "border border-[#125742]/25 text-[#125742] hover:bg-[#f1f5e8]"
+                            }`}
                         >
                           {mic === "transcribing" || callState === "connecting" ? <SpinnerIcon className="h-4 w-4 animate-spin" /> : <MicIcon className="h-4 w-4" />}
                         </button>

@@ -80,7 +80,7 @@ function CardHeader({ icon: Icon, title, editHref }: { icon: LucideIcon; title: 
         <div className="w-6.5 h-6.5 rounded-full bg-[#0D5B3A] flex items-center justify-center shrink-0">
           <Icon className="w-3.5 h-3.5 text-white stroke-[2.4]" />
         </div>
-        <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight whitespace-nowrap">{title}</h3>
+        <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight whitespace-nowrap">{title}</h3>
       </div>
       <EditPill href={editHref} />
     </div>
@@ -195,10 +195,10 @@ export default function ReviewDetails({
 
         <div className="relative mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:pl-[122px] lg:pr-[60px] py-2.5 sm:py-3.5 z-20 flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] uppercase text-[#8C7A5B] mb-1">
+            <p className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#8C7A5B] mb-1">
               Careers at Vaidhyashala
             </p>
-            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
+            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
               Review Your Details
             </h1>
             <p className="mt-1 text-[13.5px] sm:text-[14.5px] font-medium leading-[1.4] text-[#4A5950]">
@@ -264,18 +264,17 @@ export default function ReviewDetails({
                         {idx + 1}
                       </div>
                     ) : (
-                      <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-bold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
+                      <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-semibold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
                         {idx + 1}
                       </div>
                     )}
                     <span
-                      className={`mt-0.5 text-[13px] sm:text-[13.5px] leading-tight ${
-                        step.state === "current"
-                          ? "font-bold text-[#0D3226]"
+                      className={`mt-0.5 text-[13px] sm:text-[13.5px] leading-tight ${step.state === "current"
+                          ? "font-semibold text-[#0D3226]"
                           : step.state === "next"
                             ? "font-medium text-[#475569]"
-                            : "font-bold text-[#0D3226]"
-                      }`}
+                            : "font-semibold text-[#0D3226]"
+                        }`}
                     >
                       {step.label}
                     </span>
@@ -348,7 +347,7 @@ export default function ReviewDetails({
                       <thead className="bg-[#F6F4EF]">
                         <tr>
                           {["Qualification", "Institute / University", "Year", "Percentage", "Specialization"].map((h) => (
-                            <th key={h} className="border border-[#E6E2D8] px-2.5 py-[7px] text-left font-bold whitespace-nowrap">{h}</th>
+                            <th key={h} className="border border-[#E6E2D8] px-2.5 py-[7px] text-left font-semibold whitespace-nowrap">{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -376,7 +375,7 @@ export default function ReviewDetails({
                       <thead className="bg-[#F6F4EF]">
                         <tr>
                           {["Organization", "Designation", "Duration", "Key Responsibilities"].map((h) => (
-                            <th key={h} className="border border-[#E6E2D8] px-2.5 py-[7px] text-left font-bold whitespace-nowrap">{h}</th>
+                            <th key={h} className="border border-[#E6E2D8] px-2.5 py-[7px] text-left font-semibold whitespace-nowrap">{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -460,7 +459,7 @@ export default function ReviewDetails({
 
               <div className="px-4 pt-3 pb-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Application Summary</h3>
+                  <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Application Summary</h3>
                   <EditPill href={applyHref} />
                 </div>
 
@@ -468,7 +467,7 @@ export default function ReviewDetails({
                 <div className="mt-2 flex items-start gap-3">
                   <DoctorIcon className="w-[48px] h-[48px] text-[#0F5E3C] shrink-0" />
                   <div className="min-w-0 pt-1">
-                    <h4 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{roleTitle}</h4>
+                    <h4 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{roleTitle}</h4>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#495C51] whitespace-nowrap">
                       <span className="flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-[#F29A1F] fill-[#F29A1F]/25" />
@@ -519,8 +518,8 @@ export default function ReviewDetails({
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                      <h4 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Profile Match</h4>
-                      <span className="flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-[12px] sm:text-[12.5px] font-bold text-[#0D3226] shadow-sm">
+                      <h4 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Profile Match</h4>
+                      <span className="flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-[12px] sm:text-[12.5px] font-semibold text-[#0D3226] shadow-sm">
                         <Star className="w-3.5 h-3.5 text-[#F2A71B] fill-[#F2A71B]" />
                         Strong Match
                       </span>
@@ -535,7 +534,7 @@ export default function ReviewDetails({
                 <div className="mt-2.5 rounded-xl border border-[#EEEAE2] bg-white/70 px-3 py-2 flex gap-3">
                   <Leaf className="w-6 h-6 text-[#0F5E3C] fill-[#0F5E3C] shrink-0 -rotate-12" />
                   <div>
-                    <h4 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Key Strengths Identified</h4>
+                    <h4 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Key Strengths Identified</h4>
                     <ul className="mt-1 space-y-[3px]">
                       {strengths.map((s) => (
                         <li key={s} className="flex items-center gap-2 text-[12.5px] font-medium text-[#3D5045] whitespace-nowrap">
@@ -555,14 +554,14 @@ export default function ReviewDetails({
                     <ChartColumn className="w-5 h-5 text-[#E8901E] stroke-[2.8]" />
                   </div>
                   <div>
-                    <h4 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                    <h4 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                       Areas for Improvement <span className="font-sans font-normal text-[13px] text-[#495C51]">(Optional)</span>
                     </h4>
                     <ul className="mt-1 space-y-[3px]">
                       {improvements.map((s) => (
                         <li key={s} className="flex items-center gap-2 text-[12.5px] font-medium text-[#3D5045] whitespace-nowrap">
                           <span className="w-[10px] h-[10px] rounded-full bg-[#F6B04A] ring-2 ring-[#FCE3BC] shrink-0" />
-                                                    {s}
+                          {s}
                         </li>
                       ))}
                     </ul>
@@ -572,7 +571,7 @@ export default function ReviewDetails({
                 {/* Actions */}
                 <Link
                   href={`/careers/complete-application?${query}`}
-                  className="mt-3 w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-bold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                  className="mt-3 w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-semibold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                 >
                   Submit Application
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />

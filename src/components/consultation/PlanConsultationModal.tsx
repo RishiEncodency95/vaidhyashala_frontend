@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useId, useRef } from "react";
 import { X, Calendar, ChevronDown, ArrowRight, Info, Check } from "lucide-react";
 import { submitConsultation } from "@/lib/consultation";
 import CmsImage from "@/components/common/CmsImage";
@@ -8,12 +8,16 @@ import CmsImage from "@/components/common/CmsImage";
 export interface PlanConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialMessage?: string;
 }
 
 export default function PlanConsultationModal({
   isOpen,
   onClose,
+  initialMessage = "",
 }: PlanConsultationModalProps) {
+  const titleId = useId();
+  const closeButton = useRef<HTMLButtonElement>(null);
   const [consultationType, setConsultationType] = useState<"clinic" | "online">("clinic");
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
@@ -21,11 +25,23 @@ export default function PlanConsultationModal({
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMessage);
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement;
+    return () => {
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) closeButton.current?.focus();
+  }, [isOpen, submitted]);
 
   // Close on Escape key & lock body scroll
   useEffect(() => {
@@ -99,14 +115,28 @@ export default function PlanConsultationModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="consultation-title"
+      aria-labelledby={titleId}
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-[2px] transition-all animate-in fade-in duration-150"
       onClick={onClose}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+          "button:enabled, input:enabled, select:enabled, textarea:enabled",
+        );
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && event.target === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && event.target === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }}
     >
       <div
-        className={`relative w-full ${
-          submitted ? "max-w-[490px]" : "max-w-[620px]"
-        } rounded-2xl bg-white border border-[#E5DFD5] shadow-2xl px-4 py-4 sm:px-6 sm:py-5 text-[#22332A] transition-all`}
+        className={`relative w-full ${submitted ? "max-w-[490px]" : "max-w-[620px]"
+          } max-h-full overflow-y-auto rounded-2xl bg-white border border-[#E5DFD5] shadow-2xl px-4 py-4 sm:px-6 sm:py-5 text-[#22332A] transition-all`}
         onClick={(e) => e.stopPropagation()}
       >
         {submitted ? (
@@ -124,6 +154,7 @@ export default function PlanConsultationModal({
 
               <button
                 type="button"
+                ref={closeButton}
                 onClick={handleReset}
                 aria-label="Close dialog"
                 className="absolute right-0 top-0 p-1 rounded-md text-[#4A5D52] hover:text-[#0D3226] hover:bg-[#F4F1EA] transition-colors"
@@ -140,12 +171,12 @@ export default function PlanConsultationModal({
             </div>
 
             {/* Eyebrow */}
-            <span className="mt-3 block text-[11px] font-bold tracking-[0.16em] uppercase text-[#A58252] font-sans text-center">
+            <span className="mt-3 block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#A58252] font-sans text-center">
               REQUEST RECEIVED
             </span>
 
             {/* Main Headline */}
-            <h2 className="mt-1 font-serif text-[28px] sm:text-[32px] font-normal leading-[1.14] text-[#0A291E] tracking-tight text-center">
+            <h2 id={titleId} className="mt-1 font-serif text-[28px] sm:text-[32px] font-normal leading-[1.14] text-[#0A291E] tracking-tight text-center">
               Thank you for reaching out.
             </h2>
 
@@ -187,12 +218,12 @@ export default function PlanConsultationModal({
 
             {/* What Happens Next Section */}
             <div className="mt-4 text-left">
-              <span className="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A58252] font-sans">
+              <span className="block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#A58252] font-sans">
                 WHAT HAPPENS NEXT?
               </span>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-bold text-[11.5px] flex items-center justify-center shrink-0">
+                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-semibold text-[11.5px] flex items-center justify-center shrink-0">
                     1
                   </span>
                   <span className="text-[13px] text-[#2C3E34]">
@@ -200,7 +231,7 @@ export default function PlanConsultationModal({
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-bold text-[11.5px] flex items-center justify-center shrink-0">
+                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-semibold text-[11.5px] flex items-center justify-center shrink-0">
                     2
                   </span>
                   <span className="text-[13px] text-[#2C3E34]">
@@ -208,7 +239,7 @@ export default function PlanConsultationModal({
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-bold text-[11.5px] flex items-center justify-center shrink-0">
+                  <span className="w-5.5 h-5.5 rounded-full bg-[#E2ECDD] text-[#0E382B] font-semibold text-[11.5px] flex items-center justify-center shrink-0">
                     3
                   </span>
                   <span className="text-[13px] text-[#2C3E34]">
@@ -254,6 +285,7 @@ export default function PlanConsultationModal({
 
               <button
                 type="button"
+                ref={closeButton}
                 onClick={onClose}
                 aria-label="Close dialog"
                 className="p-1 rounded-md text-[#4A5D52] hover:text-[#0D3226] hover:bg-[#F4F1EA] transition-colors"
@@ -262,13 +294,13 @@ export default function PlanConsultationModal({
               </button>
             </div>
             {/* Eyebrow */}
-            <span className="block text-[10.5px] font-bold tracking-[0.14em] uppercase text-[#A58252] font-sans">
+            <span className="block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#A58252] font-sans">
               Appointment Request
             </span>
 
             {/* Main Headline */}
             <h2
-              id="consultation-title"
+              id={titleId}
               className="mt-0.5 font-serif text-[26px] sm:text-[30px] font-normal leading-tight text-[#0A291E] tracking-tight"
             >
               Plan your consultation.
@@ -285,11 +317,10 @@ export default function PlanConsultationModal({
               <button
                 type="button"
                 onClick={() => setConsultationType("clinic")}
-                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] sm:text-[13.5px] font-medium transition-all ${
-                  consultationType === "clinic"
+                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] sm:text-[13.5px] font-medium transition-all ${consultationType === "clinic"
                     ? "bg-[#D5E1D3] text-[#0E3526] border border-[#BFD1BD] shadow-2xs"
                     : "bg-white text-[#4A5E52] border border-[#DDD7CD] hover:bg-[#FAF8F3]"
-                }`}
+                  }`}
               >
                 <svg
                   className="w-4 h-4 shrink-0"
@@ -314,11 +345,10 @@ export default function PlanConsultationModal({
               <button
                 type="button"
                 onClick={() => setConsultationType("online")}
-                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] sm:text-[13.5px] font-medium transition-all ${
-                  consultationType === "online"
+                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] sm:text-[13.5px] font-medium transition-all ${consultationType === "online"
                     ? "bg-[#D5E1D3] text-[#0E3526] border border-[#BFD1BD] shadow-2xs"
                     : "bg-white text-[#4A5E52] border border-[#DDD7CD] hover:bg-[#FAF8F3]"
-                }`}
+                  }`}
               >
                 <svg
                   className="w-4 h-4 shrink-0"
@@ -378,9 +408,8 @@ export default function PlanConsultationModal({
                     required
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className={`w-full h-[36px] appearance-none px-3 pr-8 text-[13px] bg-white border border-[#D8D2C6] rounded-md outline-none transition-all focus:border-[#0A3527] focus:ring-1 focus:ring-[#0A3527] cursor-pointer ${
-                      service ? "text-[#1E382B]" : "text-[#95A39B]"
-                    }`}
+                    className={`w-full h-[36px] appearance-none px-3 pr-8 text-[13px] bg-white border border-[#D8D2C6] rounded-md outline-none transition-all focus:border-[#0A3527] focus:ring-1 focus:ring-[#0A3527] cursor-pointer ${service ? "text-[#1E382B]" : "text-[#95A39B]"
+                      }`}
                   >
                     <option value="" disabled>
                       Select a service
@@ -436,9 +465,8 @@ export default function PlanConsultationModal({
                     required
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
-                    className={`w-full h-[36px] appearance-none px-3 pr-8 text-[13px] bg-white border border-[#D8D2C6] rounded-md outline-none transition-all focus:border-[#0A3527] focus:ring-1 focus:ring-[#0A3527] cursor-pointer ${
-                      preferredTime ? "text-[#1E382B]" : "text-[#95A39B]"
-                    }`}
+                    className={`w-full h-[36px] appearance-none px-3 pr-8 text-[13px] bg-white border border-[#D8D2C6] rounded-md outline-none transition-all focus:border-[#0A3527] focus:ring-1 focus:ring-[#0A3527] cursor-pointer ${preferredTime ? "text-[#1E382B]" : "text-[#95A39B]"
+                      }`}
                   >
                     <option value="" disabled>
                       Select a preferred slot

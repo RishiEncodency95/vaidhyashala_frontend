@@ -128,7 +128,7 @@ export default function EligibleResult({
               <span>Back to Job Details</span>
             </Link>
 
-            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
+            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
               AI Screening Result
             </h1>
             <p className="mt-1 text-[13.5px] sm:text-[14.5px] font-medium leading-[1.4] text-[#4A5950] max-w-lg">
@@ -202,7 +202,7 @@ export default function EligibleResult({
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
                         Upload CV
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-medium text-[#1E7F4E] leading-tight">
@@ -220,7 +220,7 @@ export default function EligibleResult({
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
                         AI Analysis
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-medium text-[#1E7F4E] leading-tight">
@@ -231,11 +231,11 @@ export default function EligibleResult({
 
                   {/* Step 3: Eligibility Result (Current Step - Active) */}
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-bold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
+                    <div className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-semibold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
                       3
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] leading-tight">
                         Eligibility Result
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-semibold text-[#1E7F4E] leading-tight">
@@ -304,7 +304,7 @@ export default function EligibleResult({
 
                 {/* VERIFIED DOCTOR badge on bottom-left */}
                 <div className="absolute bottom-2 left-2.5 sm:left-3 z-20">
-                  <span className="inline-block bg-[#0E5C3D] text-white text-[10.5px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                  <span className="inline-block bg-[#0E5C3D] text-white text-[10.5px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
                     VERIFIED DOCTOR
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export default function EligibleResult({
                   <div className="flex items-center gap-2 sm:gap-2.5 mt-2 flex-nowrap overflow-x-auto no-scrollbar">
                     <Link
                       href={continueHref}
-                      className="bg-[#0E5C3D] hover:bg-[#0A472E] text-white px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-bold text-[12.5px] sm:text-[13px] flex items-center gap-1.5 shadow-xs transition-colors shrink-0 whitespace-nowrap"
+                      className="bg-[#0E5C3D] hover:bg-[#0A472E] text-white px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-semibold text-[12.5px] sm:text-[13px] flex items-center gap-1.5 shadow-xs transition-colors shrink-0 whitespace-nowrap"
                     >
                       <span>Continue &amp; Apply for This Job</span>
                       <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
@@ -361,7 +361,7 @@ export default function EligibleResult({
                         <rect x="14.2" y="2" width="3.8" height="16" rx="1.4" />
                       </svg>
                     </div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                       Your Profile Match
                     </h3>
                   </div>
@@ -401,12 +401,12 @@ export default function EligibleResult({
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                         {showScore ? (
                           <>
-                          <span className="font-sans text-[28px] sm:text-[31px] font-extrabold text-[#0D3226] leading-none">
-                            {matchScore}%
-                          </span>
-                          <span className="text-[11px] sm:text-[11.5px] font-bold text-[#55695D] mt-0.5 tracking-tight">
-                            Match Score
-                          </span>
+                            <span className="font-sans text-[28px] sm:text-[31px] font-extrabold text-[#0D3226] leading-none">
+                              {matchScore}%
+                            </span>
+                            <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#55695D] mt-0.5 tracking-tight">
+                              Match Score
+                            </span>
                           </>
                         ) : (
                           <span className="font-sans text-[16px] sm:text-[17px] font-extrabold text-[#0D3226] leading-tight px-2">Eligible</span>
@@ -418,18 +418,18 @@ export default function EligibleResult({
                     <div className="space-y-1.5 text-[13.5px] sm:text-[14px] tracking-wide">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#059669] shrink-0 shadow-2xs" />
-                        <span className="text-[#112F24] font-bold min-w-[74px] tracking-wide">{eligibleFrom} – 100%</span>
+                        <span className="text-[#112F24] font-semibold min-w-[74px] tracking-wide">{eligibleFrom} – 100%</span>
                         <span className="font-extrabold text-[#0D3226] tracking-wide">Strong Match</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0 shadow-2xs" />
                         <span className="text-[#334155] font-semibold min-w-[74px] tracking-wide">{partialFrom} – {eligibleFrom - 1}%</span>
-                        <span className="font-bold text-[#334155] tracking-wide">Moderate Match</span>
+                        <span className="font-semibold text-[#334155] tracking-wide">Moderate Match</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] shrink-0 shadow-2xs" />
                         <span className="text-[#334155] font-semibold min-w-[74px] tracking-wide">Below {partialFrom}%</span>
-                        <span className="font-bold text-[#334155] tracking-wide">Not Eligible</span>
+                        <span className="font-semibold text-[#334155] tracking-wide">Not Eligible</span>
                       </div>
                     </div>
                   </div>
@@ -441,7 +441,7 @@ export default function EligibleResult({
                     <div className="w-6.5 h-6.5 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white shrink-0 shadow-2xs">
                       <Target className="w-3.5 h-3.5 stroke-[2.4]" />
                     </div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                       You Meet the Key Requirements
                     </h3>
                   </div>
@@ -482,7 +482,7 @@ export default function EligibleResult({
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">
+                      <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">
                         Match Breakdown
                       </h3>
                       <p className="text-[12px] sm:text-[12.5px] text-[#495C51] leading-tight mt-0.5">
@@ -490,7 +490,7 @@ export default function EligibleResult({
                       </p>
                     </div>
                   </div>
-  
+
                   {/* Two Separate Side-by-Side Containers with 3 Options Each */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 pt-0.5">
                     {/* Container 1: Left 3 Options (Reduced top/bottom padding only) */}
@@ -502,7 +502,7 @@ export default function EligibleResult({
                             <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[0].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -514,15 +514,15 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[0].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[0].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 2: Relevant Experience (85%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -533,7 +533,7 @@ export default function EligibleResult({
                             <rect x="10.5" y="9.5" width="3" height="3" rx="0.5" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[1].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -545,15 +545,15 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[1].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[1].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 3: Panchkarma Knowledge (80%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -570,7 +570,7 @@ export default function EligibleResult({
                             />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[2].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -582,13 +582,13 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[2].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[2].score}%
                           </span>
                         </div>
                       </div>
                     </div>
-  
+
                     {/* Container 2: Right 3 Options (Reduced top/bottom padding only) */}
                     <div className="rounded-md border border-[#ECE5D8] bg-[#FCFAF6]/60 py-1 sm:py-1.5 px-2.5 sm:px-3 flex flex-col justify-between">
                       {/* Item 4: Patient Counselling Skills (90%) */}
@@ -598,7 +598,7 @@ export default function EligibleResult({
                             <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[3].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -610,15 +610,15 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[3].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[3].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 5: Documentation (75%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -626,7 +626,7 @@ export default function EligibleResult({
                             <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2v4.5h4.5L13 4zm3 15H8v-1.5h8V19zm0-3H8v-1.5h8V16zm0-3H8v-1.5h8V13z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[4].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -638,15 +638,15 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[4].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[4].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 6: Role Fit (80%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -669,7 +669,7 @@ export default function EligibleResult({
                             />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[5].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -681,7 +681,7 @@ export default function EligibleResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full bg-[#0E5C3D] rounded-full transition-all duration-500" style={{ width: `${rows[5].score}%` }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[5].score}%
                           </span>
                         </div>
@@ -702,7 +702,7 @@ export default function EligibleResult({
               {/* Card 1: Your Profile */}
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-3 sm:p-3.5 px-3.5 sm:px-4">
                 <div className="flex items-center justify-between pb-1.5">
-                  <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                  <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                     Your Profile
                   </h3>
                   <Link
@@ -729,7 +729,7 @@ export default function EligibleResult({
 
                   {/* Profile info fields */}
                   <div className="space-y-1 min-w-0 flex-1">
-                    <h4 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight truncate">
+                    <h4 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight truncate">
                       {candidateName}
                     </h4>
 
@@ -773,7 +773,7 @@ export default function EligibleResult({
 
               {/* Card 2: Your CV - Exact replica with compact height */}
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-2.5 sm:p-3 px-3.5 sm:px-4">
-                <h3 className="font-sans font-bold text-[16px] sm:text-[16.5px] text-[#0D3226] mb-2 leading-tight">
+                <h3 className="font-sans font-semibold text-[16px] sm:text-[16.5px] text-[#0D3226] mb-2 leading-tight">
                   Your CV
                 </h3>
 
@@ -809,7 +809,7 @@ export default function EligibleResult({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-bold text-[13.5px] sm:text-[14px] text-[#0A261D] truncate leading-tight">
+                    <h4 className="font-semibold text-[13.5px] sm:text-[14px] text-[#0A261D] truncate leading-tight">
                       {fileName}
                     </h4>
                     <p className="text-[11.5px] sm:text-[12px] text-[#5C6E64] mt-0.5 leading-tight">
@@ -844,7 +844,7 @@ export default function EligibleResult({
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-2.5 sm:p-3 px-3 sm:px-3.5">
                 {/* Header without separator line and with blue Edit button */}
                 <div className="flex items-center justify-between pb-1">
-                  <h3 className="font-sans font-bold text-[15.5px] sm:text-[16.5px] text-[#0D3226] leading-tight">
+                  <h3 className="font-sans font-semibold text-[15.5px] sm:text-[16.5px] text-[#0D3226] leading-tight">
                     Job Summary
                   </h3>
                   <Link
@@ -986,7 +986,7 @@ export default function EligibleResult({
                 <div className="mt-2 pt-0.5 space-y-1.5">
                   <Link
                     href={continueHref}
-                    className="w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-bold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                    className="w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-semibold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                   >
                     <span>Continue &amp; Apply for This Job</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
@@ -998,9 +998,8 @@ export default function EligibleResult({
                     className="w-full border border-[#ECE5D8] bg-white hover:bg-[#FAF8F3] text-[#112F24] py-1.5 rounded-md font-semibold text-[12.5px] sm:text-[13px] flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                   >
                     <Bookmark
-                      className={`w-3.5 h-3.5 ${
-                        savedForLater ? "fill-[#0E5C3D] text-[#0E5C3D]" : "text-[#495C51]"
-                      }`}
+                      className={`w-3.5 h-3.5 ${savedForLater ? "fill-[#0E5C3D] text-[#0E5C3D]" : "text-[#495C51]"
+                        }`}
                     />
                     <span>{savedForLater ? "Saved to Applications" : "Save for Later"}</span>
                   </button>

@@ -45,7 +45,7 @@ export default function WhyWorkWithUs() {
         {/* Section Header: 2 Columns */}
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 mb-4 sm:mb-5 lg:mb-6">
           <div className="lg:col-span-6">
-            <span className="text-[12.5px] sm:text-[13px] font-bold tracking-[1.5px] uppercase text-[#D8B45D]">
+            <span className="text-[12.5px] sm:text-[13px] font-semibold tracking-[1.5px] uppercase text-[#D8B45D]">
               {whyWork.eyebrow}
             </span>
             <h2 className="mt-1 font-sans text-[32px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.14] text-[#FFFDF6]">

@@ -28,7 +28,7 @@ export default function GuidanceSection() {
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center h-full p-6 text-center text-[#7A8A80]">
-                  <span className="text-[13px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+                  <span className="text-[13px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
                     {guidance.badgeTitle}
                   </span>
                   <span className="mt-2 text-[16px] font-semibold text-[#0A3024]">

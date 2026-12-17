@@ -237,11 +237,10 @@ export default function ProductCatalog() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(value)}
-                  className={`rounded-full px-4 py-1.5 sm:py-2 text-[13.5px] font-medium transition-all ${
-                    isActive
+                  className={`rounded-full px-4 py-1.5 sm:py-2 text-[13.5px] font-medium transition-all ${isActive
                       ? "bg-[#0D3226] text-white shadow-2xs font-semibold"
                       : "border border-[#DFD7CB] bg-white text-[#55645C] hover:border-[#0D3226] hover:text-[#0D3226]"
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -302,7 +301,7 @@ export default function ProductCatalog() {
               </div>
 
               {/* Eyebrow Category */}
-              <span className="mt-3 text-[11.5px] sm:text-[12px] font-bold tracking-[1.4px] uppercase text-[#A58351]">
+              <span className="mt-3 text-[11.5px] sm:text-[12px] font-semibold tracking-[1.4px] uppercase text-[#A58351]">
                 {product.categoryTag}
               </span>
 

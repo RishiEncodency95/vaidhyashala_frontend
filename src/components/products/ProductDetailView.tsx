@@ -246,11 +246,10 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       <aside
         aria-live="assertive"
         aria-atomic="true"
-        className={`fixed top-4 right-4 z-[999] w-[calc(100vw-32px)] sm:w-[380px] max-w-[390px] transition-all duration-300 ease-out ${
-          showCartToast
+        className={`fixed top-4 right-4 z-[999] w-[calc(100vw-32px)] sm:w-[380px] max-w-[390px] transition-all duration-300 ease-out ${showCartToast
             ? "translate-y-0 opacity-100 pointer-events-auto"
             : "-translate-y-6 opacity-0 pointer-events-none"
-        }`}
+          }`}
       >
         <div className="relative overflow-hidden rounded-2xl border border-[#BDE3B4] bg-white p-4 shadow-[0_12px_36px_rgba(10,50,15,0.18)]">
           {/* Header row */}
@@ -283,7 +282,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             <div className="min-w-0 flex-1">
               <h4 className="truncate text-[13.5px] font-semibold text-[#111]">{title}</h4>
               <p className="text-[11.5px] font-medium text-[#666]">{qtyLabel} • Qty: {qty}</p>
-              <p className="text-[13px] font-bold text-[#145C1A]">{rupees(price * qty)}</p>
+              <p className="text-[13px] font-semibold text-[#145C1A]">{rupees(price * qty)}</p>
             </div>
           </div>
 
@@ -362,8 +361,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`Show picture ${idx + 1}`}
                       className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-[10px] bg-[#FBF3E6] transition-all ${activeImageIndex === idx
-                          ? "border-2 border-[#163217] p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-                          : "border border-[#ECE8E0] opacity-90 hover:opacity-100"
+                        ? "border-2 border-[#163217] p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+                        : "border border-[#ECE8E0] opacity-90 hover:opacity-100"
                         }`}
                     >
                       <span className="relative block h-full w-full overflow-hidden rounded-[7px]">
@@ -377,8 +376,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       onClick={() => setActiveImageIndex(videoIndex)}
                       aria-label="Play product video"
                       className={`relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-[10px] bg-[#FBF3E6] transition-all ${showingVideo
-                          ? "border-2 border-[#163217] p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-                          : "border border-[#ECE8E0] opacity-90 hover:opacity-100"
+                        ? "border-2 border-[#163217] p-[3px] shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+                        : "border border-[#ECE8E0] opacity-90 hover:opacity-100"
                         }`}
                     >
                       <span className="relative block h-full w-full overflow-hidden rounded-[7px] bg-[#1d2a1f]">
@@ -683,9 +682,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       aria-selected={active}
                       type="button"
                       onClick={() => setTab(key)}
-                      className={`flex h-[32px] shrink-0 items-center justify-center gap-[7px] rounded-[7px] text-[12.5px] sm:text-[13px] transition-colors ${
-                        active ? "w-[150px] font-semibold text-white shadow-sm" : "flex-1 px-[12px] font-medium text-[#444] hover:text-[#0B5924]"
-                      }`}
+                      className={`flex h-[32px] shrink-0 items-center justify-center gap-[7px] rounded-[7px] text-[12.5px] sm:text-[13px] transition-colors ${active ? "w-[150px] font-semibold text-white shadow-sm" : "flex-1 px-[12px] font-medium text-[#444] hover:text-[#0B5924]"
+                        }`}
                       style={active ? { background: "linear-gradient(180deg,#0B6125,#095D23)" } : undefined}
                     >
                       <Icon className={`h-[15px] w-[15px] ${active ? "fill-[#FFD54A]/30 text-[#FFD54A]" : "text-[#2D8717]"}`} strokeWidth={1.7} />

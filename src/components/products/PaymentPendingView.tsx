@@ -113,12 +113,12 @@ export default function PaymentPendingView() {
     return (
       <div className={`${poppins.className} flex min-h-[55vh] flex-col items-center justify-center gap-3 bg-white px-4 text-center text-[#1A1A1A]`}>
         <Clock className="h-12 w-12 text-[#B45309]" strokeWidth={1.6} />
-        <h1 className="text-[26px] font-bold text-[#92400E]">Payment Verification Pending</h1>
+        <h1 className="text-[26px] font-semibold text-[#92400E]">Payment Verification Pending</h1>
         {asked && <p className="text-[15px]">Order number: <b>{asked}</b></p>}
         <p className="max-w-md text-[14px] text-[#555]">
           If your payment was debited, your confirmation email will arrive shortly once your bank confirms. For help, call {SUPPORT_PHONE} or email {SUPPORT_EMAIL}.
         </p>
-        <Link href="/products" className="mt-2 rounded-lg px-6 py-3 text-[14px] font-bold text-white" style={{ background: BTN_GREEN }}>
+        <Link href="/products" className="mt-2 rounded-lg px-6 py-3 text-[14px] font-semibold text-white" style={{ background: BTN_GREEN }}>
           Continue Shopping
         </Link>
       </div>
@@ -314,7 +314,7 @@ export default function PaymentPendingView() {
           <aside className="rounded-[14px] border border-[#E5E8E0] bg-[#FAFBF7] p-[18px] shadow-[0_2px_8px_rgba(60,100,40,0.05)]">
             <h2 className="flex items-center justify-between text-[15.5px] font-semibold" style={{ color: GREEN }}>
               <span>Order Summary ({count} {count === 1 ? "Item" : "Items"})</span>
-              <span className="text-[16px] font-bold">{rupees(order.total)}</span>
+              <span className="text-[16px] font-semibold">{rupees(order.total)}</span>
             </h2>
             <ul className="mt-3 divide-y divide-[#EAECE4]">
               {order.items.map((item, idx) => (

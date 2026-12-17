@@ -83,9 +83,9 @@ export default function ExploreOpportunities() {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shownJobs = terms.length
     ? jobs.filter((job) => {
-        const text = `${job.title} ${job.location} ${job.type} ${job.keywords}`.toLowerCase();
-        return terms.every((t) => text.includes(t));
-      })
+      const text = `${job.title} ${job.location} ${job.type} ${job.keywords}`.toLowerCase();
+      return terms.every((t) => text.includes(t));
+    })
     : jobs;
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -141,7 +141,7 @@ export default function ExploreOpportunities() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 pb-3 sm:pb-4">
             <div>
               <div className="flex items-center gap-3">
-                <span className="text-[12.5px] sm:text-[13px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+                <span className="text-[12.5px] sm:text-[13px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
                   {openings.eyebrow}
                 </span>
               </div>
@@ -254,7 +254,7 @@ export default function ExploreOpportunities() {
                         )}
 
                         {job.featured && (
-                          <span className="absolute left-3 top-3 rounded-full bg-[#D8B45D] px-2.5 py-0.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#0A3527] shadow-xs">
+                          <span className="absolute left-3 top-3 rounded-full bg-[#D8B45D] px-2.5 py-0.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#0A3527] shadow-xs">
                             Featured
                           </span>
                         )}

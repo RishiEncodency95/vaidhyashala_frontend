@@ -24,7 +24,7 @@ export default function ContactCTA() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           {/* Left Text */}
           <div className="max-w-2xl">
-            <span className="text-[11.5px] font-bold tracking-[1.5px] uppercase text-[#C59B63]">
+            <span className="text-[11.5px] font-semibold tracking-[1.5px] uppercase text-[#C59B63]">
               {cta.eyebrow}
             </span>
             <h2 className="mt-1 font-serif text-[28px] sm:text-[34px] lg:text-[38px] font-normal leading-[1.15] text-[#F3F7F4]">

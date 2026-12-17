@@ -128,7 +128,7 @@ export default function PartialMatchResult({
               <span>Back to Job Details</span>
             </Link>
 
-            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
+            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
               AI Screening Result
             </h1>
             <p className="mt-1 text-[13.5px] sm:text-[14.5px] font-medium leading-[1.4] text-[#4A5950] max-w-lg">
@@ -202,7 +202,7 @@ export default function PartialMatchResult({
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
                         Upload CV
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-medium text-[#1E7F4E] leading-tight">
@@ -220,7 +220,7 @@ export default function PartialMatchResult({
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] group-hover:text-[#0D5B3A] leading-tight">
                         AI Analysis
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-medium text-[#1E7F4E] leading-tight">
@@ -231,11 +231,11 @@ export default function PartialMatchResult({
 
                   {/* Step 3: Eligibility Result (Current Step - Active) */}
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-[#F7931E] flex items-center justify-center text-white font-bold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#F7931E]/20">
+                    <div className="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-[#F7931E] flex items-center justify-center text-white font-semibold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#F7931E]/20">
                       3
                     </div>
                     <div className="mt-0.5">
-                      <span className="block font-bold text-[13px] sm:text-[13.5px] text-[#0D3226] leading-tight">
+                      <span className="block font-semibold text-[13px] sm:text-[13.5px] text-[#0D3226] leading-tight">
                         Eligibility Result
                       </span>
                       <span className="block text-[11.5px] sm:text-[12px] font-semibold text-[#F7931E] leading-tight">
@@ -276,7 +276,7 @@ export default function PartialMatchResult({
 
                 {/* Status badge on bottom-left */}
                 <div className="absolute bottom-2 left-2.5 sm:left-3 z-20">
-                  <span className="inline-block text-white text-[10.5px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs" style={{ backgroundColor: "#F7931E" }}>
+                  <span className="inline-block text-white text-[10.5px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs" style={{ backgroundColor: "#F7931E" }}>
                     PARTIAL MATCH
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export default function PartialMatchResult({
                       <h2 className="font-sans text-[23px] sm:text-[26px] md:text-[28px] font-extrabold leading-[1.12] whitespace-nowrap" style={{ color: "#F7931E" }}>
                         You&apos;re a Partial Match, {firstName}!
                       </h2>
-                      <p className="font-sans font-bold text-[14.5px] sm:text-[15.5px] text-[#1B2E55] mt-0.5 leading-tight max-w-[380px]">
+                      <p className="font-sans font-semibold text-[14.5px] sm:text-[15.5px] text-[#1B2E55] mt-0.5 leading-tight max-w-[380px]">
                         You are close to the requirements for this position.
                       </p>
                       <p className="text-[12.5px] sm:text-[13px] text-[#2B3A55] leading-[1.4] mt-1 max-w-xl">
@@ -299,15 +299,15 @@ export default function PartialMatchResult({
                           "Your profile shows good potential, but a few key areas need improvement. You can still apply after reviewing the suggestions below and updating your profile or CV to strengthen your application."}
                       </p>
                       <div className="mt-1.5 rounded-md bg-white/60 px-2.5 py-1 max-w-[360px] flex gap-1.5">
-                        <span className="font-sans text-[19px] leading-none font-bold" style={{ color: "#F7931E" }}>&ldquo;</span>
+                        <span className="font-sans text-[19px] leading-none font-semibold" style={{ color: "#F7931E" }}>&ldquo;</span>
                         <p className="italic text-[12.5px] text-[#1B2E55] leading-snug">
                           We encourage you to apply if you are confident about your relevant experience and skills.
-                          <span className="font-sans font-bold" style={{ color: "#F7931E" }}>&rdquo;</span>
+                          <span className="font-sans font-semibold" style={{ color: "#F7931E" }}>&rdquo;</span>
                         </p>
                       </div>
                       <div className="mt-1 pl-3 text-[13px] leading-tight">
-                        <p className="font-bold text-[#0F5E3C]">&mdash; Talent Acquisition Team</p>
-                        <p className="pl-4 italic font-bold text-[#0F5E3C]">{organization}</p>
+                        <p className="font-semibold text-[#0F5E3C]">&mdash; Talent Acquisition Team</p>
+                        <p className="pl-4 italic font-semibold text-[#0F5E3C]">{organization}</p>
                       </div>
                     </div>
                   </div>
@@ -327,7 +327,7 @@ export default function PartialMatchResult({
                         <rect x="14.2" y="2" width="3.8" height="16" rx="1.4" />
                       </svg>
                     </div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                       Your Profile Match
                     </h3>
                   </div>
@@ -367,12 +367,12 @@ export default function PartialMatchResult({
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                         {showScore ? (
                           <>
-                          <span className="font-sans text-[28px] sm:text-[31px] font-extrabold leading-none" style={{ color: "#F7931E" }}>
-                            {matchScore}%
-                          </span>
-                          <span className="text-[11px] sm:text-[11.5px] font-bold text-[#55695D] mt-0.5 tracking-tight">
-                            Match Score
-                          </span>
+                            <span className="font-sans text-[28px] sm:text-[31px] font-extrabold leading-none" style={{ color: "#F7931E" }}>
+                              {matchScore}%
+                            </span>
+                            <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#55695D] mt-0.5 tracking-tight">
+                              Match Score
+                            </span>
                           </>
                         ) : (
                           <span className="font-sans text-[16px] sm:text-[17px] font-extrabold text-[#0D3226] leading-tight px-2">Partial</span>
@@ -385,7 +385,7 @@ export default function PartialMatchResult({
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#059669] shrink-0 shadow-2xs" />
                         <span className="text-[#334155] font-semibold min-w-[74px] tracking-wide">{eligibleFrom} – 100%</span>
-                        <span className="font-bold text-[#334155] tracking-wide">Strong Match</span>
+                        <span className="font-semibold text-[#334155] tracking-wide">Strong Match</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0 shadow-2xs" />
@@ -395,7 +395,7 @@ export default function PartialMatchResult({
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] shrink-0 shadow-2xs" />
                         <span className="text-[#334155] font-semibold min-w-[74px] tracking-wide">Below {partialFrom}%</span>
-                        <span className="font-bold text-[#334155] tracking-wide">Not Eligible</span>
+                        <span className="font-semibold text-[#334155] tracking-wide">Not Eligible</span>
                       </div>
                     </div>
                   </div>
@@ -407,7 +407,7 @@ export default function PartialMatchResult({
                     <div className="w-6.5 h-6.5 rounded-full flex items-center justify-center text-white shrink-0 shadow-2xs" style={{ backgroundColor: "#F7931E" }}>
                       <Lightbulb className="w-3.5 h-3.5 stroke-[2.4]" />
                     </div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                       Key Suggestions to Improve Your Match
                     </h3>
                   </div>
@@ -422,7 +422,7 @@ export default function PartialMatchResult({
                       `Mention preferred location (${location})`,
                     ]).map((req, idx) => (
                       <div key={idx} className="flex items-center gap-2">
-                        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center text-white shrink-0 shadow-2xs text-[9.5px] font-bold" style={{ backgroundColor: "#F7931E" }}>
+                        <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center text-white shrink-0 shadow-2xs text-[9.5px] font-semibold" style={{ backgroundColor: "#F7931E" }}>
                           {idx + 1}
                         </div>
                         <span className="text-[12.5px] sm:text-[13px] font-medium text-[#3D5045] leading-tight">
@@ -447,7 +447,7 @@ export default function PartialMatchResult({
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">
+                      <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">
                         Match Breakdown
                       </h3>
                       <p className="text-[12px] sm:text-[12.5px] text-[#495C51] leading-tight mt-0.5">
@@ -455,7 +455,7 @@ export default function PartialMatchResult({
                       </p>
                     </div>
                   </div>
-  
+
                   {/* Two Separate Side-by-Side Containers with 3 Options Each */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5 pt-0.5">
                     {/* Container 1: Left 3 Options (Reduced top/bottom padding only) */}
@@ -467,7 +467,7 @@ export default function PartialMatchResult({
                             <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[0].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -479,15 +479,15 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[0].score}%`, backgroundColor: "#0E5C3D" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[0].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 2: Relevant Experience (60%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -498,7 +498,7 @@ export default function PartialMatchResult({
                             <rect x="10.5" y="9.5" width="3" height="3" rx="0.5" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[1].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -510,15 +510,15 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[1].score}%`, backgroundColor: "#F7931E" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
                             {rows[1].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 3: Panchkarma Knowledge (50%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -535,7 +535,7 @@ export default function PartialMatchResult({
                             />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[2].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -547,13 +547,13 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[2].score}%`, backgroundColor: "#F7931E" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
                             {rows[2].score}%
                           </span>
                         </div>
                       </div>
                     </div>
-  
+
                     {/* Container 2: Right 3 Options (Reduced top/bottom padding only) */}
                     <div className="rounded-md border border-[#ECE5D8] bg-[#FCFAF6]/60 py-1 sm:py-1.5 px-2.5 sm:px-3 flex flex-col justify-between">
                       {/* Item 4: Patient Counselling Skills (75%) */}
@@ -563,7 +563,7 @@ export default function PartialMatchResult({
                             <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[3].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -575,15 +575,15 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[3].score}%`, backgroundColor: "#0E5C3D" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#0E5C3D] w-8 sm:w-9 text-right tabular-nums">
                             {rows[3].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 5: Documentation (55%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -591,7 +591,7 @@ export default function PartialMatchResult({
                             <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2v4.5h4.5L13 4zm3 15H8v-1.5h8V19zm0-3H8v-1.5h8V16zm0-3H8v-1.5h8V13z" />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[4].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -603,15 +603,15 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[4].score}%`, backgroundColor: "#F7931E" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
                             {rows[4].score}%
                           </span>
                         </div>
                       </div>
-  
+
                       {/* Horizontal separator */}
                       <div className="border-b border-[#ECE5D8] my-0.5 sm:my-1" />
-  
+
                       {/* Item 6: Role Fit (65%) */}
                       <div className="flex items-center justify-between gap-2 py-0.5 sm:py-1">
                         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -634,7 +634,7 @@ export default function PartialMatchResult({
                             />
                           </svg>
                           <div className="min-w-0">
-                            <span className="font-bold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
+                            <span className="font-semibold text-[#112F24] text-[12.5px] sm:text-[13px] block leading-tight truncate">
                               {rows[5].label}
                             </span>
                             <span className="text-[11px] sm:text-[11.5px] text-[#495C51] block leading-tight truncate mt-0.5">
@@ -646,7 +646,7 @@ export default function PartialMatchResult({
                           <div className="w-20 sm:w-28 md:w-32 lg:w-36 h-2 bg-[#E2E8E4] rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${rows[5].score}%`, backgroundColor: "#F7931E" }} />
                           </div>
-                          <span className="font-bold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
+                          <span className="font-semibold text-[12.5px] sm:text-[13px] text-[#F7931E] w-8 sm:w-9 text-right tabular-nums">
                             {rows[5].score}%
                           </span>
                         </div>
@@ -667,7 +667,7 @@ export default function PartialMatchResult({
               {/* Card 1: Your Profile */}
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-3 sm:p-3.5 px-3.5 sm:px-4">
                 <div className="flex items-center justify-between pb-1.5">
-                  <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+                  <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
                     Your Profile
                   </h3>
                   <Link
@@ -694,7 +694,7 @@ export default function PartialMatchResult({
 
                   {/* Profile info fields */}
                   <div className="space-y-1 min-w-0 flex-1">
-                    <h4 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight truncate">
+                    <h4 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight truncate">
                       {candidateName}
                     </h4>
 
@@ -738,7 +738,7 @@ export default function PartialMatchResult({
 
               {/* Card 2: Your CV - Exact replica with compact height */}
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-2.5 sm:p-3 px-3.5 sm:px-4">
-                <h3 className="font-sans font-bold text-[16px] sm:text-[16.5px] text-[#0D3226] mb-2 leading-tight">
+                <h3 className="font-sans font-semibold text-[16px] sm:text-[16.5px] text-[#0D3226] mb-2 leading-tight">
                   Your CV
                 </h3>
 
@@ -774,7 +774,7 @@ export default function PartialMatchResult({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-bold text-[13.5px] sm:text-[14px] text-[#0A261D] truncate leading-tight">
+                    <h4 className="font-semibold text-[13.5px] sm:text-[14px] text-[#0A261D] truncate leading-tight">
                       {fileName}
                     </h4>
                     <p className="text-[11.5px] sm:text-[12px] text-[#5C6E64] mt-0.5 leading-tight">
@@ -809,7 +809,7 @@ export default function PartialMatchResult({
               <div className="rounded-md border border-[#ECE5D8] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-2.5 sm:p-3 px-3 sm:px-3.5">
                 {/* Header without separator line and with blue Edit button */}
                 <div className="flex items-center justify-between pb-1">
-                  <h3 className="font-sans font-bold text-[15.5px] sm:text-[16.5px] text-[#0D3226] leading-tight">
+                  <h3 className="font-sans font-semibold text-[15.5px] sm:text-[16.5px] text-[#0D3226] leading-tight">
                     Job Summary
                   </h3>
                   <Link
@@ -951,7 +951,7 @@ export default function PartialMatchResult({
                 <div className="mt-2 pt-0.5 space-y-1.5">
                   <Link
                     href={continueHref}
-                    className="w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-bold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                    className="w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-semibold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                   >
                     <span>Continue &amp; Apply</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
@@ -963,9 +963,8 @@ export default function PartialMatchResult({
                     className="w-full border border-[#ECE5D8] bg-white hover:bg-[#FAF8F3] text-[#112F24] py-1.5 rounded-md font-semibold text-[12.5px] sm:text-[13px] flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                   >
                     <Bookmark
-                      className={`w-3.5 h-3.5 ${
-                        savedForLater ? "fill-[#0E5C3D] text-[#0E5C3D]" : "text-[#495C51]"
-                      }`}
+                      className={`w-3.5 h-3.5 ${savedForLater ? "fill-[#0E5C3D] text-[#0E5C3D]" : "text-[#495C51]"
+                        }`}
                     />
                     <span>{savedForLater ? "Saved to Applications" : "Save for Later"}</span>
                   </button>

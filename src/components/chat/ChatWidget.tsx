@@ -190,7 +190,7 @@ export default function ChatWidget({ open, onClose }: { open: boolean; onClose: 
   const track = useCallback(
     (msgs: Msg[]) => {
       if (!session) return;
-      postJson("/chat/track", { sessionId: session.sessionId, pageUrl: pageUrl(), messages: msgs.slice(0, 10) }).catch(() => {});
+      postJson("/chat/track", { sessionId: session.sessionId, pageUrl: pageUrl(), messages: msgs.slice(0, 10) }).catch(() => { });
     },
     [session]
   );
@@ -244,7 +244,7 @@ export default function ChatWidget({ open, onClose }: { open: boolean; onClose: 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      for (;;) {
+      for (; ;) {
         const { value, done } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
@@ -329,10 +329,10 @@ export default function ChatWidget({ open, onClose }: { open: boolean; onClose: 
               <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#22C55E]" title="Online" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[16px] font-bold leading-tight">{botName}</p>
+              <p className="truncate text-[16px] font-semibold leading-tight">{botName}</p>
               <p className="mt-0.5 truncate text-[11.5px] text-white/85">{subtitle}</p>
             </div>
-            <div className="flex shrink-0 items-center rounded-full border border-white/20 bg-white/10 p-0.5 text-[11.5px] font-bold">
+            <div className="flex shrink-0 items-center rounded-full border border-white/20 bg-white/10 p-0.5 text-[11.5px] font-semibold">
               {(["en", "hi"] as const).map((l) => (
                 <button
                   key={l}
@@ -366,7 +366,7 @@ export default function ChatWidget({ open, onClose }: { open: boolean; onClose: 
 
           <div ref={bodyRef} className="absolute inset-0 space-y-2.5 overflow-y-auto px-3.5 py-4">
             <Bubble role="assistant" avatar>
-              <span className="font-bold text-[#14532D]">{greetTitle}</span>
+              <span className="font-semibold text-[#14532D]">{greetTitle}</span>
               {"\n"}
               {greetLine}
             </Bubble>
@@ -569,7 +569,7 @@ function CallbackCard({
   return (
     <div className="rounded-[14px] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[15.5px] font-bold text-[#1C5E31]">{t.callback}</h3>
+        <h3 className="text-[15.5px] font-semibold text-[#1C5E31]">{t.callback}</h3>
         <span className="flex items-center gap-1 rounded-full bg-[#E3EFDD] px-2.5 py-0.5 text-[11px] font-semibold text-[#1C5E31]">
           <CalendarCheck className="h-3 w-3" />
           {t.callbackTag}
@@ -620,7 +620,7 @@ function CallbackCard({
             type="button"
             onClick={sendOtp}
             disabled={busy}
-            className="mt-3 h-10 w-full rounded-[8px] bg-[#1C5E31] text-[14px] font-bold text-white transition-colors hover:bg-[#164D28] disabled:opacity-60"
+            className="mt-3 h-10 w-full rounded-[8px] bg-[#1C5E31] text-[14px] font-semibold text-white transition-colors hover:bg-[#164D28] disabled:opacity-60"
           >
             {busy ? "..." : t.sendOtp}
           </button>
@@ -639,7 +639,7 @@ function CallbackCard({
             type="button"
             onClick={verifyAndSubmit}
             disabled={busy}
-            className="mt-2.5 h-10 w-full rounded-[8px] bg-[#1C5E31] text-[14px] font-bold text-white transition-colors hover:bg-[#164D28] disabled:opacity-60"
+            className="mt-2.5 h-10 w-full rounded-[8px] bg-[#1C5E31] text-[14px] font-semibold text-white transition-colors hover:bg-[#164D28] disabled:opacity-60"
           >
             {busy ? "..." : form?.submitLabel || t.verify}
           </button>

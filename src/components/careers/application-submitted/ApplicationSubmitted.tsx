@@ -166,10 +166,10 @@ export default function ApplicationSubmitted({
                     className="absolute top-0 -translate-x-1/2 flex flex-col items-center text-center whitespace-nowrap"
                     style={{ left: step.left }}
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-bold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
+                    <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-semibold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
                       {idx + 1}
                     </div>
-                    <span className="mt-0.5 text-[13px] sm:text-[13.5px] font-bold leading-tight text-[#0D3226]">
+                    <span className="mt-0.5 text-[13px] sm:text-[13.5px] font-semibold leading-tight text-[#0D3226]">
                       {step.label}
                     </span>
                     <span className="text-[11.5px] sm:text-[12px] font-medium leading-tight text-[#1E7F4E]">Completed</span>
@@ -213,7 +213,7 @@ export default function ApplicationSubmitted({
                 {/* Message */}
                 <div className="relative flex-1 px-4 md:pl-7 md:pr-4 py-2.5">
                   <div className="flex items-center justify-between gap-3 flex-wrap">
-                    <span className="inline-flex items-center gap-2.5 rounded-full bg-white px-1.5 pr-4 py-1 shadow-sm text-[12.5px] sm:text-[13px] font-bold text-[#0D5B3A]">
+                    <span className="inline-flex items-center gap-2.5 rounded-full bg-white px-1.5 pr-4 py-1 shadow-sm text-[12.5px] sm:text-[13px] font-semibold text-[#0D5B3A]">
                       <span className="w-6 h-6 rounded-full bg-[#0F7A45] flex items-center justify-center">
                         <Check className="w-3.5 h-3.5 text-white stroke-[3.5]" />
                       </span>
@@ -235,7 +235,7 @@ export default function ApplicationSubmitted({
                       </div>
                       <div className="min-w-0">
                         <p className="text-[12px] sm:text-[12.5px] text-[#41536F]">Application ID</p>
-                        <p className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] mt-0.5">{applicationId}</p>
+                        <p className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] mt-0.5">{applicationId}</p>
                         <p className="text-[11.5px] sm:text-[12px] text-[#495C51] mt-1">Please keep this ID for future reference.</p>
                       </div>
                     </div>
@@ -245,7 +245,7 @@ export default function ApplicationSubmitted({
                       </div>
                       <div className="min-w-0">
                         <p className="text-[12px] sm:text-[12.5px] text-[#41536F]">Submitted On</p>
-                        <p className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] mt-0.5">{submittedOn}</p>
+                        <p className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] mt-0.5">{submittedOn}</p>
                         <p className="text-[11.5px] sm:text-[12px] text-[#495C51] mt-1 leading-snug">
                           A confirmation email has been sent to
                           <br />
@@ -259,7 +259,7 @@ export default function ApplicationSubmitted({
 
               {/* What Happens Next */}
               <div className={`${cardClass} px-4 pt-2 pb-2.5`}>
-                <h2 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">What Happens Next?</h2>
+                <h2 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#0D3226] leading-tight">What Happens Next?</h2>
                 <p className="text-[12px] sm:text-[12.5px] text-[#495C51] leading-tight mt-0.5">Here is what you can expect after submitting your application.</p>
                 <div className="mt-1.5 h-px bg-[#EEEAE2]" />
 
@@ -270,7 +270,7 @@ export default function ApplicationSubmitted({
                       <div className="w-9 h-9 rounded-lg bg-[#0F5E3C] border-[3px] border-[#DCEBDF] flex items-center justify-center shadow-sm">
                         <Icon className="w-6 h-6 text-white stroke-[2.2]" />
                       </div>
-                      <h3 className="mt-1.5 font-sans font-bold text-[15px] sm:text-[16px] text-[#0D3226]">{title}</h3>
+                      <h3 className="mt-1.5 font-sans font-semibold text-[15px] sm:text-[16px] text-[#0D3226]">{title}</h3>
                       <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-medium text-[#3D5045] leading-[1.35] max-w-[190px] min-h-[46px]">{desc}</p>
                       <span className="mt-1.5 rounded-md bg-[#EAF3EA] px-3 py-0.5 text-[12px] sm:text-[12.5px] font-semibold text-[#0D5B3A]">{time}</span>
                     </div>
@@ -284,7 +284,7 @@ export default function ApplicationSubmitted({
                   <Image src="/submit/s2.webp" alt="" width={2168} height={725} unoptimized className="absolute left-0 top-[-14px] h-[calc(100%+28px)] w-auto max-w-none [mask-image:linear-gradient(to_right,black_50%,transparent_92%)]" />
                 </div>
                 <div className="relative md:pl-[250px] flex-1 min-w-0">
-                  <p className="font-sans font-bold text-[15px] sm:text-[16px] text-[#C08A2B]">Join Our Mission</p>
+                  <p className="font-sans font-semibold text-[15px] sm:text-[16px] text-[#C08A2B]">Join Our Mission</p>
                   <h2 className="font-sans italic text-[23px] sm:text-[24px] text-[#16233F] leading-tight mt-1 lg:whitespace-nowrap">Together for a Healthier Tomorrow</h2>
                   <p className="mt-1.5 text-[12.5px] sm:text-[13px] text-[#4F6456] leading-[1.45] max-w-[380px]">
                     At Vaidhyashala, we believe in the power of Ayurveda to create healthier, happier communities. We are excited
@@ -306,7 +306,7 @@ export default function ApplicationSubmitted({
             {/* ================= RIGHT COLUMN ================= */}
             <aside className="rounded-xl bg-white/90 shadow-[0_4px_22px_rgba(0,0,0,0.05)] border border-[#ECE7DC] px-4 pt-2.5 pb-2.5">
               <div className="flex items-center justify-between">
-                <h2 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Your Application Summary</h2>
+                <h2 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Your Application Summary</h2>
               </div>
 
               {/* Candidate */}
@@ -320,7 +320,7 @@ export default function ApplicationSubmitted({
                   )}
                 </div>
                 <div className="min-w-0 pt-1.5">
-                  <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{candidateName}</h3>
+                  <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{candidateName}</h3>
                   <ul className="mt-1.5 space-y-[3px] text-[12.5px] sm:text-[13px] text-[#495C51]">
                     <li className="flex items-center gap-2.5 min-w-0">
                       <Mail className="w-4 h-4 text-[#0F5E3C] shrink-0" />
@@ -343,7 +343,7 @@ export default function ApplicationSubmitted({
                 <DoctorIcon className="w-[48px] h-[48px] text-[#0F5E3C] shrink-0 mt-1" />
                 <div className="min-w-0 pl-2">
                   <p className="text-[12px] sm:text-[12.5px] text-[#41536F]">Position Applied For</p>
-                  <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#0D5B3A] leading-tight mt-0.5">{roleTitle}</h3>
+                  <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#0D5B3A] leading-tight mt-0.5">{roleTitle}</h3>
                   <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] text-[#495C51]">
                     <BriefcaseBusiness className="w-4 h-4 text-[#F29A1F]" />
                     {positionDetails}
@@ -357,7 +357,7 @@ export default function ApplicationSubmitted({
 
               {/* AI Profile Match */}
               {matchScore != null && (
-              <div className="mt-2.5 rounded-xl bg-[#EEF5EC] px-3 py-2 flex items-center gap-4">
+                <div className="mt-2.5 rounded-xl bg-[#EEF5EC] px-3 py-2 flex items-center gap-4">
                   <div className="relative w-[76px] h-[76px] shrink-0">
                     <svg className="w-full h-full -rotate-90" viewBox="0 0 112 112">
                       <defs>
@@ -374,9 +374,9 @@ export default function ApplicationSubmitted({
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-x-2.5 whitespace-nowrap">
-                      <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">AI Profile Match</h3>
+                      <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">AI Profile Match</h3>
                       {match && (
-                        <span className="flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-[12px] sm:text-[12.5px] font-bold text-[#0D3226] shadow-sm">
+                        <span className="flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-[12px] sm:text-[12.5px] font-semibold text-[#0D3226] shadow-sm">
                           <Star className={`w-3.5 h-3.5 ${match.star}`} />
                           {match.label}
                         </span>
@@ -396,7 +396,7 @@ export default function ApplicationSubmitted({
                     <Search className="w-6 h-6 text-[#16233F] stroke-[2.6]" />
                   </div>
                   <div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Keep Exploring Opportunities</h3>
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Keep Exploring Opportunities</h3>
                     <p className="mt-1 text-[12.5px] sm:text-[13px] text-[#495C51] leading-snug">
                       Would you like to explore other suitable opportunities? We will notify you about relevant openings.
                     </p>
@@ -418,7 +418,7 @@ export default function ApplicationSubmitted({
                     <Headset className="w-6 h-6 text-white stroke-[2.2]" />
                   </div>
                   <div>
-                    <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Need Help?</h3>
+                    <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Need Help?</h3>
                     <p className="mt-1 text-[12.5px] sm:text-[13px] text-[#495C51] leading-snug">
                       If you have any questions regarding your application, feel free to reach us.
                     </p>

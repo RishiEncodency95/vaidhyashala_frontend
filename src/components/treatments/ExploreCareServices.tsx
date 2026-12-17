@@ -16,7 +16,7 @@ export default function ExploreCareServices() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
-          <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+          <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
             {careServices.eyebrow}
           </span>
           <h2 className="mt-1.5 font-serif text-[32px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.14] text-[#0D3226]">
@@ -50,7 +50,7 @@ export default function ExploreCareServices() {
               {/* Card Content: 58% proportion */}
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-6">
                 <div>
-                  <span className="text-[12px] sm:text-[13px] font-bold tracking-wider text-[#A58351]">
+                  <span className="text-[12px] sm:text-[13px] font-semibold tracking-wider text-[#A58351]">
                     {service.number}
                   </span>
                   <h3 className="mt-1 font-serif text-[18px] sm:text-[19px] lg:text-[20px] font-medium leading-[1.25] text-[#0D3226]">

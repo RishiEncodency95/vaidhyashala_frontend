@@ -6,6 +6,7 @@
  */
 
 import { API_BASE } from "@/lib/api";
+import { defaultConcernItems, type ConcernItem } from "./concerns";
 
 /** One home page banner (Admin → Home Banners). The backend sends only the live ones, in order. */
 export interface HeroSlide {
@@ -53,9 +54,7 @@ export interface Home2Content {
     eyebrow: string;
     heading: string;
     description: string;
-    image: string;
-    imageAlt: string;
-    items: { label: string; iconImage: string; link: string }[];
+    items?: ConcernItem[];
   } | null;
   products: {
     eyebrow: string;
@@ -176,9 +175,7 @@ export const defaultHome2: Home2Content = {
     eyebrow: "Explore Care by Concern",
     heading: "Find support for what matters to you.",
     description: "Explore our approach to common health concerns with Ayurvedic care and lifestyle guidance.",
-    image: "/treatment/t1.webp",
-    imageAlt: "Explore our approach to common health concerns with Ayurvedic care and lifestyle guidance",
-    items: [],
+    items: defaultConcernItems,
   },
   products: {
     eyebrow: "Authentic Ayurvedic Products",

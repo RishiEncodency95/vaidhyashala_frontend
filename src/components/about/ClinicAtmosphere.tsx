@@ -15,7 +15,7 @@ export default function ClinicAtmosphere() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading & Text */}
           <div className="lg:col-span-4 flex flex-col justify-center">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {atmosphere.eyebrow}
             </span>
 

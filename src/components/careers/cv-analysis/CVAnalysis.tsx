@@ -282,7 +282,7 @@ export default function CVAnalysis({
             <p className="text-[14px] sm:text-[16px] font-semibold tracking-[0.12em] uppercase text-[#8A6A3A]">
               Careers at Vaidhyashala
             </p>
-            <h1 className="mt-1 font-sans text-[36px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.08] text-[#151A17]">
+            <h1 className="mt-1 font-sans text-[36px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.08] text-[#151A17]">
               Application in Progress
             </h1>
             <p className="mt-2 text-[16px] sm:text-[19px] text-[#1F2A24]">
@@ -356,9 +356,8 @@ export default function CVAnalysis({
                       </div>
                     )}
                     <span
-                      className={`mt-1.5 text-[14px] leading-tight ${
-                        step.state === "pending" ? "font-medium text-[#4B5563]" : "font-semibold text-[#16233F]"
-                      }`}
+                      className={`mt-1.5 text-[14px] leading-tight ${step.state === "pending" ? "font-medium text-[#4B5563]" : "font-semibold text-[#16233F]"
+                        }`}
                     >
                       {step.label}
                     </span>
@@ -384,7 +383,7 @@ export default function CVAnalysis({
                       </svg>
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-sans font-bold text-[17px] text-[#16233F] truncate">{fileName}</h3>
+                      <h3 className="font-sans font-semibold text-[17px] text-[#16233F] truncate">{fileName}</h3>
                       <p className="text-[13.5px] text-[#374151] flex items-center gap-2.5 mt-0.5">
                         <span>Uploaded successfully</span>
                         <span className="text-[#C9D0D8]">|</span>
@@ -415,7 +414,7 @@ export default function CVAnalysis({
                       <svg className="w-6 h-6 text-[#F0A030] fill-current shrink-0" viewBox="0 0 24 24">
                         <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z" />
                       </svg>
-                      <h2 className="font-sans text-[21px] sm:text-[23px] font-bold text-[#16233F] leading-tight">
+                      <h2 className="font-sans text-[21px] sm:text-[23px] font-semibold text-[#16233F] leading-tight">
                         AI Analysis in Progress
                       </h2>
                     </div>
@@ -497,7 +496,7 @@ export default function CVAnalysis({
                             <path d="M20 22l7-9M21 15l5 6" stroke="#0F7A45" strokeWidth="2.2" strokeLinecap="round" />
                           </svg>
                         )}
-                        <span className={`font-bold text-[#16233F] leading-none ${isComplete ? "text-[29px]" : "text-[32px]"}`}>
+                        <span className={`font-semibold text-[#16233F] leading-none ${isComplete ? "text-[29px]" : "text-[32px]"}`}>
                           {progress}%
                         </span>
                         <span className="font-semibold text-[15px] text-[#16233F] mt-1">
@@ -610,7 +609,7 @@ export default function CVAnalysis({
                   <DoctorIcon className="w-[46px] h-[46px] text-[#0F5E3C] shrink-0 mt-1" />
                   <div className="min-w-0 pl-1">
                     <p className="text-[13px] text-[#16233F]">Position Applied For</p>
-                    <h3 className="font-sans text-[22px] font-bold text-[#0F5E3C] leading-tight">{roleTitle}</h3>
+                    <h3 className="font-sans text-[22px] font-semibold text-[#0F5E3C] leading-tight">{roleTitle}</h3>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#16233F] whitespace-nowrap">
                       {[
                         location && <MetaItem icon={MapPin}>{location}</MetaItem>,
@@ -637,7 +636,7 @@ export default function CVAnalysis({
 
                 {/* What Happens Next? */}
                 <div className="px-4 pt-3 pb-5 relative z-10">
-                  <h3 className="font-sans text-[20px] font-bold text-[#16233F]">What Happens Next?</h3>
+                  <h3 className="font-sans text-[20px] font-semibold text-[#16233F]">What Happens Next?</h3>
 
                   <ol className="mt-3 max-w-[300px]">
                     {nextSteps.map((step, idx) => {
@@ -647,15 +646,13 @@ export default function CVAnalysis({
                         <li key={step.title} className="relative flex gap-3 pb-3.5 last:pb-0">
                           {!last && (
                             <span
-                              className={`absolute left-[12px] top-[28px] bottom-[2px] border-l-2 border-dashed ${
-                                active ? "border-[#1E8A4C]" : "border-[#CBD2D9]"
-                              }`}
+                              className={`absolute left-[12px] top-[28px] bottom-[2px] border-l-2 border-dashed ${active ? "border-[#1E8A4C]" : "border-[#CBD2D9]"
+                                }`}
                             />
                           )}
                           <span
-                            className={`w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-semibold ${
-                              active ? "bg-[#1E8A4C] ring-4 ring-[#1E8A4C]/15" : "bg-[#BFC5CC]"
-                            }`}
+                            className={`w-[26px] h-[26px] rounded-full flex items-center justify-center shrink-0 text-white text-[13px] font-semibold ${active ? "bg-[#1E8A4C] ring-4 ring-[#1E8A4C]/15" : "bg-[#BFC5CC]"
+                              }`}
                           >
                             {idx + 1}
                           </span>

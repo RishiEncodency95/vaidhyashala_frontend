@@ -16,7 +16,7 @@ export default function LocationAndClinic() {
           {/* Left Column: Find our clinic & Map */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+              <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
                 {location.eyebrow}
               </span>
               <h2 className="mt-1 font-serif text-[28px] sm:text-[32px] lg:text-[36px] font-medium leading-[1.14] text-[#0D3226]">

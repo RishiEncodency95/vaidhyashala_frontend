@@ -239,7 +239,7 @@ export default function FeedbackForm() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group disabled:opacity-60 inline-flex items-center justify-center gap-2 rounded-md bg-[#0A291F] px-7 py-3 text-[15.5px] font-bold text-white shadow-xs transition-all hover:bg-[#154536] flex-shrink-0"
+                      className="group disabled:opacity-60 inline-flex items-center justify-center gap-2 rounded-md bg-[#0A291F] px-7 py-3 text-[15.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#154536] flex-shrink-0"
                     >
                       <span>{submitting ? "Sending..." : feedbackForm.buttonLabel}</span>
                       <ArrowRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5" />

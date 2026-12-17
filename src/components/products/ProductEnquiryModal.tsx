@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X, ChevronDown, ArrowRight, Check, Leaf } from "lucide-react";
 import { API_BASE } from "@/lib/api";
+import { CONTACT_NAME_MAX_LENGTH, getContactMobileError, getContactNameError, sanitizeContactMobile, sanitizeContactName } from "@/lib/contactFields";
 import CmsImage from "@/components/common/CmsImage";
 
 export interface ProductEnquiryModalProps {
@@ -66,9 +67,10 @@ export default function ProductEnquiryModal({
   // Saved with the Products page enquiries (Admin → Product Enquiries), marked as coming from this popup
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     setError("");
-    if (!formData.fullName.trim()) return setError("Please enter your full name.");
-    if (!/^[+\d][\d\s-]{6,18}$/.test(formData.mobile.trim())) return setError("Please enter a valid mobile number.");
+    const contactError = getContactNameError(formData.fullName) || getContactMobileError(formData.mobile);
+    if (contactError) return setError(contactError);
     if (!formData.enquiryType) return setError("Please choose what you would like to know.");
     if (!formData.consent) return setError("Please agree to be contacted about this product enquiry.");
 
@@ -145,10 +147,10 @@ export default function ProductEnquiryModal({
               className="h-9 w-9 sm:h-10 sm:w-10 object-contain"
             />
             <div>
-              <span className="block font-serif text-[16px] sm:text-[17.5px] font-bold tracking-[1.3px] uppercase text-[#0D382B] leading-tight">
+              <span className="block font-serif text-[16px] sm:text-[17.5px] font-semibold tracking-[1.3px] uppercase text-[#0D382B] leading-tight">
                 VAIDHYASHALA
               </span>
-              <span className="block text-[7.5px] sm:text-[8px] font-bold tracking-[0.9px] uppercase text-[#0D382B]">
+              <span className="block text-[7.5px] sm:text-[8px] font-semibold tracking-[0.9px] uppercase text-[#0D382B]">
                 AYURVEDIC CLINIC &amp; PANCHAKARMA CENTRE
               </span>
             </div>
@@ -176,7 +178,7 @@ export default function ProductEnquiryModal({
               <span className="block text-[11px] sm:text-[11.5px] font-extrabold tracking-[1.6px] uppercase text-[#9C6D38]">
                 ENQUIRY RECEIVED
               </span>
-              <h2 className="mt-1 font-serif text-[26px] sm:text-[29px] font-bold leading-[1.18] text-[#0A291F]">
+              <h2 className="mt-1 font-serif text-[26px] sm:text-[29px] font-semibold leading-[1.18] text-[#0A291F]">
                 Thank you for your enquiry.
               </h2>
               <p className="mt-1.5 text-[13.5px] sm:text-[14px] font-semibold leading-[1.5] text-[#334239] max-w-sm mx-auto">
@@ -202,7 +204,7 @@ export default function ProductEnquiryModal({
                 <span className="block text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[1.3px] text-[#9C6D38]">
                   YOUR ENQUIRY IS ABOUT
                 </span>
-                <h3 className="font-serif text-[17px] sm:text-[18.5px] font-bold text-[#0A291F] leading-snug truncate mt-0.5">
+                <h3 className="font-serif text-[17px] sm:text-[18.5px] font-semibold text-[#0A291F] leading-snug truncate mt-0.5">
                   {productTitle}
                 </h3>
               </div>
@@ -246,7 +248,7 @@ export default function ProductEnquiryModal({
               <button
                 type="button"
                 onClick={handleReset}
-                className="group flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A2E22] hover:bg-[#124232] py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-bold tracking-wide text-white shadow-xs transition-all cursor-pointer"
+                className="group flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A2E22] hover:bg-[#124232] py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold tracking-wide text-white shadow-xs transition-all cursor-pointer"
               >
                 <span>Continue Exploring Products</span>
                 <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" />
@@ -258,7 +260,7 @@ export default function ProductEnquiryModal({
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-[13px] sm:text-[13.5px] font-bold text-[#0A291F] underline decoration-[#0A291F] underline-offset-3 hover:opacity-80 transition-opacity cursor-pointer"
+                className="text-[13px] sm:text-[13.5px] font-semibold text-[#0A291F] underline decoration-[#0A291F] underline-offset-3 hover:opacity-80 transition-opacity cursor-pointer"
               >
                 Close
               </button>
@@ -280,7 +282,7 @@ export default function ProductEnquiryModal({
               <span className="text-[10px] sm:text-[10.5px] font-extrabold tracking-[1.4px] uppercase text-[#9C6D38]">
                 Product Enquiry
               </span>
-              <h2 className="mt-0.5 font-serif text-[23px] sm:text-[25px] font-bold leading-tight text-[#0A291F]">
+              <h2 className="mt-0.5 font-serif text-[23px] sm:text-[25px] font-semibold leading-tight text-[#0A291F]">
                 Ask us about this product.
               </h2>
               <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-medium leading-snug text-[#4A5950]">
@@ -306,7 +308,7 @@ export default function ProductEnquiryModal({
                 <span className="block text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#9C6D38]">
                   {productCategory}
                 </span>
-                <h3 className="font-serif text-[15px] sm:text-[16.5px] font-bold text-[#0A291F] leading-tight truncate mt-0.5">
+                <h3 className="font-serif text-[15px] sm:text-[16.5px] font-semibold text-[#0A291F] leading-tight truncate mt-0.5">
                   {productTitle}
                 </h3>
                 <span className="block text-[11px] font-semibold text-[#7D6B42] mt-0.5">
@@ -334,30 +336,34 @@ export default function ProductEnquiryModal({
               {/* Row 1: Full name * & Mobile number * */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[12px] sm:text-[12.5px] font-bold text-[#1F2F26] mb-1">
+                  <label className="block text-[12px] sm:text-[12.5px] font-semibold text-[#1F2F26] mb-1">
                     Full name <span className="text-[#A07038]">*</span>
                   </label>
                   <input
                     type="text"
+                    autoComplete="name"
+                    maxLength={CONTACT_NAME_MAX_LENGTH}
                     placeholder="Your full name"
                     value={formData.fullName}
                     onChange={(e) =>
-                      setFormData({ ...formData, fullName: e.target.value })
+                      setFormData({ ...formData, fullName: sanitizeContactName(e.target.value) })
                     }
                     className="w-full rounded-md border border-[#D8D0C2] bg-white px-3 py-1.5 sm:py-2 text-[13px] sm:text-[13.5px] font-medium text-[#22332A] placeholder-[#8C988F] focus:border-[#0A291F] focus:outline-none shadow-2xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[12px] sm:text-[12.5px] font-bold text-[#1F2F26] mb-1">
+                  <label className="block text-[12px] sm:text-[12.5px] font-semibold text-[#1F2F26] mb-1">
                     Mobile number <span className="text-[#A07038]">*</span>
                   </label>
                   <input
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     placeholder="Your mobile number"
                     value={formData.mobile}
                     onChange={(e) =>
-                      setFormData({ ...formData, mobile: e.target.value })
+                      setFormData({ ...formData, mobile: sanitizeContactMobile(e.target.value) })
                     }
                     className="w-full rounded-md border border-[#D8D0C2] bg-white px-3 py-1.5 sm:py-2 text-[13px] sm:text-[13.5px] font-medium text-[#22332A] placeholder-[#8C988F] focus:border-[#0A291F] focus:outline-none shadow-2xs"
                   />
@@ -366,7 +372,7 @@ export default function ProductEnquiryModal({
 
               {/* Row 2: Email (optional) */}
               <div>
-                <label className="block text-[12px] sm:text-[12.5px] font-bold text-[#1F2F26] mb-1">
+                <label className="block text-[12px] sm:text-[12.5px] font-semibold text-[#1F2F26] mb-1">
                   Email (optional)
                 </label>
                 <input
@@ -382,7 +388,7 @@ export default function ProductEnquiryModal({
 
               {/* Row 3: What would you like to know? * */}
               <div>
-                <label className="block text-[12px] sm:text-[12.5px] font-bold text-[#1F2F26] mb-1">
+                <label className="block text-[12px] sm:text-[12.5px] font-semibold text-[#1F2F26] mb-1">
                   What would you like to know? <span className="text-[#A07038]">*</span>
                 </label>
                 <div className="relative">
@@ -406,7 +412,7 @@ export default function ProductEnquiryModal({
 
               {/* Row 4: Your message (optional) */}
               <div>
-                <label className="block text-[12px] sm:text-[12.5px] font-bold text-[#1F2F26] mb-1">
+                <label className="block text-[12px] sm:text-[12.5px] font-semibold text-[#1F2F26] mb-1">
                   Your message (optional)
                 </label>
                 <textarea
@@ -453,7 +459,7 @@ export default function ProductEnquiryModal({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="rounded-md border border-[#0D382B] bg-white px-4 py-1.5 sm:py-2 text-[12.5px] sm:text-[13px] font-bold text-[#0D382B] transition-all hover:bg-[#F3ECE0] cursor-pointer"
+                    className="rounded-md border border-[#0D382B] bg-white px-4 py-1.5 sm:py-2 text-[12.5px] sm:text-[13px] font-semibold text-[#0D382B] transition-all hover:bg-[#F3ECE0] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -461,7 +467,7 @@ export default function ProductEnquiryModal({
                   <button
                     type="submit"
                     disabled={sending || !formData.consent}
-                    className="group inline-flex items-center gap-2 rounded-md bg-[#0A2E22] hover:bg-[#124232] px-4.5 py-1.5 sm:py-2 text-[12.5px] sm:text-[13px] font-bold text-white shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#0A2E22]"
+                    className="group inline-flex items-center gap-2 rounded-md bg-[#0A2E22] hover:bg-[#124232] px-4.5 py-1.5 sm:py-2 text-[12.5px] sm:text-[13px] font-semibold text-white shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#0A2E22]"
                   >
                     <span>{sending ? "Sending..." : "Send Enquiry"}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -49,40 +49,40 @@ export default function ApplyPage() {
   const responsibilities = job?.responsibilities.length
     ? job.responsibilities.slice(0, 4)
     : [
-        "Consult patients and understand their health concerns.",
-        "Prepare personalised Ayurvedic treatment plans.",
-        "Guide patients on diet, lifestyle and wellness practices.",
-        "Maintain accurate patient records and follow-up care.",
-      ];
+      "Consult patients and understand their health concerns.",
+      "Prepare personalised Ayurvedic treatment plans.",
+      "Guide patients on diet, lifestyle and wellness practices.",
+      "Maintain accurate patient records and follow-up care.",
+    ];
   const qualifications = job
     ? (job.requirements.length
-        ? job.requirements
-        : [job.educationRequirements, `${experience} of relevant experience.`, ...job.skills.slice(0, 2)]
-      )
-        .filter(Boolean)
-        .slice(0, 4)
+      ? job.requirements
+      : [job.educationRequirements, `${experience} of relevant experience.`, ...job.skills.slice(0, 2)]
+    )
+      .filter(Boolean)
+      .slice(0, 4)
     : [
-        "BAMS or equivalent recognised degree.",
-        "Minimum 2–5 years of clinical experience (freshers with strong knowledge may also apply).",
-        "Good communication and counselling skills.",
-        "Passion for holistic and preventive healthcare.",
-      ];
+      "BAMS or equivalent recognised degree.",
+      "Minimum 2–5 years of clinical experience (freshers with strong knowledge may also apply).",
+      "Good communication and counselling skills.",
+      "Passion for holistic and preventive healthcare.",
+    ];
   // What the AI screening compares for this job (see the backend's CV screening prompt)
   const aiChecks = job
     ? [
-        `Relevant experience (${experience})`,
-        job.educationRequirements && `Qualification (${job.educationRequirements})`,
-        job.skills.length > 0 && `Key skills (${job.skills.slice(0, 3).join(", ")})`,
-        job.location && `Location (${job.location})`,
-        "Overall profile match",
-      ].filter((c): c is string => Boolean(c))
+      `Relevant experience (${experience})`,
+      job.educationRequirements && `Qualification (${job.educationRequirements})`,
+      job.skills.length > 0 && `Key skills (${job.skills.slice(0, 3).join(", ")})`,
+      job.location && `Location (${job.location})`,
+      "Overall profile match",
+    ].filter((c): c is string => Boolean(c))
     : [
-        "Relevant clinical experience",
-        "Ayurvedic qualification (BAMS/MD)",
-        "Key skills (patient consultation, treatment planning)",
-        "Communication & counselling skills",
-        "Overall profile match",
-      ];
+      "Relevant clinical experience",
+      "Ayurvedic qualification (BAMS/MD)",
+      "Key skills (patient consultation, treatment planning)",
+      "Communication & counselling skills",
+      "Overall profile match",
+    ];
   const eligibleFrom = job?.eligibleFrom ?? 70;
   const poster = assetUrl(job?.image) || DEFAULT_POSTER;
 
@@ -154,7 +154,7 @@ export default function ApplyPage() {
         {/* Hero Content - Exactly matching reference image structure */}
         <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12 py-3.5 sm:py-4.5 z-20 flex items-center justify-between gap-4">
           <div className="max-w-xl lg:max-w-2xl">
-            <h1 className="font-sans text-[23px] sm:text-[27px] lg:text-[30px] font-bold leading-[1.15] tracking-[0.04em] [word-spacing:0.16em] text-[#0F382B]">
+            <h1 className="font-sans text-[23px] sm:text-[27px] lg:text-[30px] font-semibold leading-[1.15] tracking-[0.04em] [word-spacing:0.16em] text-[#0F382B]">
               Careers at Vaidhyashala
             </h1>
             <p className="mt-2 text-[14px] sm:text-[15px] font-normal leading-[1.5] text-[#3E4F45] tracking-[0.02em] [word-spacing:0.06em] max-w-xl">
@@ -195,7 +195,7 @@ export default function ApplyPage() {
               Careers
             </Link>
             <span className="text-[#8B988F] text-[12px]">&gt;</span>
-            <span className="text-[#133D2D] font-bold" aria-current="page">
+            <span className="text-[#133D2D] font-semibold" aria-current="page">
               Apply for Position
             </span>
           </nav>
@@ -257,7 +257,7 @@ export default function ApplyPage() {
                       </div>
 
                       {/* Role Title */}
-                      <h2 className="font-sans text-[26px] sm:text-[29px] lg:text-[31px] font-bold leading-[1.12] text-[#112F24]">
+                      <h2 className="font-sans text-[26px] sm:text-[29px] lg:text-[31px] font-semibold leading-[1.12] text-[#112F24]">
                         {title}
                       </h2>
 
@@ -265,12 +265,12 @@ export default function ApplyPage() {
                       <div className="mt-2.5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[13.5px] sm:text-[14px] font-semibold text-[#1E2E25]">
                         {/* Location */}
                         {location && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <svg className="w-[15px] h-[15px] shrink-0" viewBox="0 0 24 24" fill="#C49535" stroke="#C49535" strokeWidth="0.8">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                          </svg>
-                          <span>{location}</span>
-                        </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <svg className="w-[15px] h-[15px] shrink-0" viewBox="0 0 24 24" fill="#C49535" stroke="#C49535" strokeWidth="0.8">
+                              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                            </svg>
+                            <span>{location}</span>
+                          </span>
                         )}
 
                         {/* Full Time */}
@@ -295,13 +295,13 @@ export default function ApplyPage() {
 
                         {/* Qualification */}
                         {qualification && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <svg className="w-[17px] h-[17px] shrink-0 text-[#1E6540]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                          </svg>
-                          <span>{qualification}</span>
-                        </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <svg className="w-[17px] h-[17px] shrink-0 text-[#1E6540]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                            </svg>
+                            <span>{qualification}</span>
+                          </span>
                         )}
                       </div>
 
@@ -324,7 +324,7 @@ export default function ApplyPage() {
                             unoptimized
                             className="w-[20px] h-[20px] shrink-0 object-contain mix-blend-multiply"
                           />
-                          <h3 className="font-sans text-[16px] sm:text-[17px] font-bold leading-tight text-[#0F3526]">
+                          <h3 className="font-sans text-[16px] sm:text-[17px] font-semibold leading-tight text-[#0F3526]">
                             Key Responsibilities
                           </h3>
                         </div>
@@ -351,7 +351,7 @@ export default function ApplyPage() {
                             unoptimized
                             className="w-[20px] h-[20px] shrink-0 object-contain mix-blend-multiply"
                           />
-                          <h3 className="font-sans text-[16px] sm:text-[17px] font-bold leading-tight text-[#0F3526]">
+                          <h3 className="font-sans text-[16px] sm:text-[17px] font-semibold leading-tight text-[#0F3526]">
                             Qualifications & Experience
                           </h3>
                         </div>
@@ -370,16 +370,16 @@ export default function ApplyPage() {
 
                     {/* View Full Job Details CTA Button */}
                     {job && (
-                    <div className="pt-1">
-                      <button
-                        type="button"
-                        onClick={() => setIsJobModalOpen(true)}
-                        className="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#052F20] px-5 py-2.5 text-[14px] font-semibold text-white shadow-xs transition-colors hover:bg-[#0c4430] cursor-pointer"
-                      >
-                        <span>View Full Job Details</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#E2BD5A] transition-transform duration-200 group-hover:translate-x-1" />
-                      </button>
-                    </div>
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setIsJobModalOpen(true)}
+                          className="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#052F20] px-5 py-2.5 text-[14px] font-semibold text-white shadow-xs transition-colors hover:bg-[#0c4430] cursor-pointer"
+                        >
+                          <span>View Full Job Details</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-[#E2BD5A] transition-transform duration-200 group-hover:translate-x-1" />
+                        </button>
+                      </div>
                     )}
                   </div>
 
@@ -496,11 +496,11 @@ export default function ApplyPage() {
                     <span className="text-[11.5px] sm:text-[12px] font-extrabold tracking-[1.4px] uppercase text-[#1C5139]">
                       {aiScreening ? "LET AI HELP YOU" : "APPLY NOW"}
                     </span>
-                    <span className="text-[#D97706] text-xs leading-none font-bold">✦</span>
+                    <span className="text-[#D97706] text-xs leading-none font-semibold">✦</span>
                   </div>
 
                   {/* Title */}
-                  <h2 className="mt-1 font-sans text-[20px] sm:text-[22px] lg:text-[24px] font-bold leading-[1.18] text-[#0C2D20]">
+                  <h2 className="mt-1 font-sans text-[20px] sm:text-[22px] lg:text-[24px] font-semibold leading-[1.18] text-[#0C2D20]">
                     {aiScreening ? (
                       <>
                         Check Your Eligibility<br />with AI
@@ -548,7 +548,7 @@ export default function ApplyPage() {
 
                   {closedMessage ? (
                     <div role="status" className="rounded-[14px] border-[1.5px] border-dashed border-[#E8C9A0] bg-[#FFF9F0] px-3.5 py-5 text-center">
-                      <p className="text-[15px] font-bold text-[#7A4B0F]">Applications not open</p>
+                      <p className="text-[15px] font-semibold text-[#7A4B0F]">Applications not open</p>
                       <p className="mt-1 text-[13px] font-medium text-[#6B5536]">{closedMessage}</p>
                       <Link
                         href="/careers"
@@ -558,63 +558,63 @@ export default function ApplyPage() {
                       </Link>
                     </div>
                   ) : (
-                  <div
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={handleDrop}
-                    onClick={() => fileInputRef.current?.click()}
-                    className="rounded-[14px] border-[1.5px] border-dashed border-[#B4D7C5] bg-[#FCFDFC] px-3.5 py-2.5 sm:py-3 text-center cursor-pointer transition-colors hover:border-[#1E5C41] hover:bg-[#F4F9F6]"
-                  >
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    accept=".pdf,.doc,.docx"
-                    className="hidden"
-                  />
-
-                  {/* Clean standalone green upload cloud icon */}
-                  <div className="mx-auto flex justify-center text-[#0E5434]">
-                    <svg
-                      className="h-8 w-8 text-[#0E5434]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                    <div
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={handleDrop}
+                      onClick={() => fileInputRef.current?.click()}
+                      className="rounded-[14px] border-[1.5px] border-dashed border-[#B4D7C5] bg-[#FCFDFC] px-3.5 py-2.5 sm:py-3 text-center cursor-pointer transition-colors hover:border-[#1E5C41] hover:bg-[#F4F9F6]"
                     >
-                      <path d="M7.5 19H6a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 15.6 8a4.5 4.5 0 0 1 4.4 5.2A4 4 0 0 1 18 19h-1.5" />
-                      <polyline points="8.5 14.5 12 11 15.5 14.5" />
-                      <line x1="12" y1="11" x2="12" y2="20" />
-                    </svg>
-                  </div>
+                      <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                        accept=".pdf,.doc,.docx"
+                        className="hidden"
+                      />
 
-                  <p className="mt-1.5 text-[15px] sm:text-[15.5px] font-bold text-[#0D2E22] leading-tight">
-                    {selectedFile ? selectedFile.name : "Upload Your CV"}
-                  </p>
+                      {/* Clean standalone green upload cloud icon */}
+                      <div className="mx-auto flex justify-center text-[#0E5434]">
+                        <svg
+                          className="h-8 w-8 text-[#0E5434]"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M7.5 19H6a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 15.6 8a4.5 4.5 0 0 1 4.4 5.2A4 4 0 0 1 18 19h-1.5" />
+                          <polyline points="8.5 14.5 12 11 15.5 14.5" />
+                          <line x1="12" y1="11" x2="12" y2="20" />
+                        </svg>
+                      </div>
 
-                  <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-medium text-[#44564D] leading-tight">
-                    Drag & drop your file here or click to browse
-                  </p>
-                  <p className="text-[12px] font-medium text-[#44564D] leading-tight mt-0.5">
-                    PDF, DOC or DOCX (Max 5 MB)
-                  </p>
+                      <p className="mt-1.5 text-[15px] sm:text-[15.5px] font-semibold text-[#0D2E22] leading-tight">
+                        {selectedFile ? selectedFile.name : "Upload Your CV"}
+                      </p>
 
-                  <div className="mt-2.5">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        fileInputRef.current?.click();
-                      }}
-                      className="inline-flex items-center justify-center min-w-[170px] sm:min-w-[190px] rounded-[8px] bg-[#073623] px-8 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-white shadow-2xs transition-colors hover:bg-[#0c4730] cursor-pointer"
-                    >
-                      Choose File
-                    </button>
-                  </div>
-                </div>
+                      <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-medium text-[#44564D] leading-tight">
+                        Drag & drop your file here or click to browse
+                      </p>
+                      <p className="text-[12px] font-medium text-[#44564D] leading-tight mt-0.5">
+                        PDF, DOC or DOCX (Max 5 MB)
+                      </p>
+
+                      <div className="mt-2.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            fileInputRef.current?.click();
+                          }}
+                          className="inline-flex items-center justify-center min-w-[170px] sm:min-w-[190px] rounded-[8px] bg-[#073623] px-8 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-white shadow-2xs transition-colors hover:bg-[#0c4730] cursor-pointer"
+                        >
+                          Choose File
+                        </button>
+                      </div>
+                    </div>
                   )}
-              </div>
+                </div>
 
                 {/* Upload in progress */}
                 {isAnalyzing && (
@@ -639,69 +639,69 @@ export default function ApplyPage() {
                 )}
 
                 {aiScreening && !closedMessage && (
-                <>
+                  <>
 
-                {/* AI will check: list */}
-                <div className="mt-2">
-                  <p className="text-[14.5px] sm:text-[15px] font-bold text-[#0D3023]">
-                    AI will check:
-                  </p>
-                  <ul className="mt-1.5 space-y-1">
-                    {aiChecks.map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-[13px] sm:text-[13.5px] font-medium leading-[1.15] text-[#2C3E34]">
-                        <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#0D4F34] text-white">
-                          <Check className="h-2 w-2 stroke-[3.2]" />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Your Profile Match Result Card with reduced padding */}
-                <div className="mt-2.5 flex items-center gap-3 rounded-[14px] border border-[#CFE7DA] bg-[#EEF7F2] px-3 py-2 sm:px-3.5 sm:py-2">
-                  {/* Circular pass-mark indicator */}
-                  <div className="relative shrink-0 flex h-[64px] w-[64px] sm:h-[70px] sm:w-[70px] items-center justify-center">
-                    <svg className="h-full w-full -rotate-90 transform" viewBox="0 0 100 100">
-                      {/* Background track ring with solid white center */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="39"
-                        stroke="#BEE0CE"
-                        strokeWidth="11"
-                        fill="#FFFFFF"
-                      />
-                      {/* Pass-mark arc with flat butt caps */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="39"
-                        stroke="#086838"
-                        strokeWidth="11"
-                        strokeDasharray={RING}
-                        strokeDashoffset={RING - (RING * eligibleFrom) / 100}
-                        strokeLinecap="butt"
-                        fill="none"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="font-sans font-bold text-[#0D241C] text-[21px] sm:text-[23px] tracking-tight leading-none flex items-baseline">
-                        {eligibleFrom}<span className="text-[13px] sm:text-[14px] font-bold ml-[1px] -translate-y-1">%</span>
-                      </span>
+                    {/* AI will check: list */}
+                    <div className="mt-2">
+                      <p className="text-[14.5px] sm:text-[15px] font-semibold text-[#0D3023]">
+                        AI will check:
+                      </p>
+                      <ul className="mt-1.5 space-y-1">
+                        {aiChecks.map((item, idx) => (
+                          <li key={idx} className="flex items-center gap-2 text-[13px] sm:text-[13.5px] font-medium leading-[1.15] text-[#2C3E34]">
+                            <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#0D4F34] text-white">
+                              <Check className="h-2 w-2 stroke-[3.2]" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
 
-                  <div className="flex-1">
-                    <h4 className="font-sans text-[15px] sm:text-[15.5px] font-bold leading-tight text-[#0D3023]">
-                      Score Needed to Qualify
-                    </h4>
-                    <p className="mt-0.5 text-[13px] sm:text-[13.5px] font-medium leading-[1.38] text-[#44564D] max-w-[85%]">
-                      A match of {eligibleFrom}% or more with this job&apos;s experience, skills and qualification makes you eligible.
-                    </p>
-                  </div>
-                </div>
-                </>
+                    {/* Your Profile Match Result Card with reduced padding */}
+                    <div className="mt-2.5 flex items-center gap-3 rounded-[14px] border border-[#CFE7DA] bg-[#EEF7F2] px-3 py-2 sm:px-3.5 sm:py-2">
+                      {/* Circular pass-mark indicator */}
+                      <div className="relative shrink-0 flex h-[64px] w-[64px] sm:h-[70px] sm:w-[70px] items-center justify-center">
+                        <svg className="h-full w-full -rotate-90 transform" viewBox="0 0 100 100">
+                          {/* Background track ring with solid white center */}
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="39"
+                            stroke="#BEE0CE"
+                            strokeWidth="11"
+                            fill="#FFFFFF"
+                          />
+                          {/* Pass-mark arc with flat butt caps */}
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="39"
+                            stroke="#086838"
+                            strokeWidth="11"
+                            strokeDasharray={RING}
+                            strokeDashoffset={RING - (RING * eligibleFrom) / 100}
+                            strokeLinecap="butt"
+                            fill="none"
+                          />
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="font-sans font-semibold text-[#0D241C] text-[21px] sm:text-[23px] tracking-tight leading-none flex items-baseline">
+                            {eligibleFrom}<span className="text-[13px] sm:text-[14px] font-semibold ml-[1px] -translate-y-1">%</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex-1">
+                        <h4 className="font-sans text-[15px] sm:text-[15.5px] font-semibold leading-tight text-[#0D3023]">
+                          Score Needed to Qualify
+                        </h4>
+                        <p className="mt-0.5 text-[13px] sm:text-[13.5px] font-medium leading-[1.38] text-[#44564D] max-w-[85%]">
+                          A match of {eligibleFrom}% or more with this job&apos;s experience, skills and qualification makes you eligible.
+                        </p>
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
 

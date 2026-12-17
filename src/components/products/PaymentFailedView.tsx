@@ -62,13 +62,13 @@ export default function PaymentFailedView() {
     return (
       <div className={`${poppins.className} flex min-h-[55vh] flex-col items-center justify-center gap-3 bg-white px-4 text-center text-[#1A1A1A]`}>
         <XCircle className="h-12 w-12 text-[#B91C1C]" strokeWidth={1.6} />
-        <h1 className="text-[26px] font-bold text-[#991B1B]">Payment Could Not Be Completed</h1>
+        <h1 className="text-[26px] font-semibold text-[#991B1B]">Payment Could Not Be Completed</h1>
         {asked && <p className="text-[15px]">Order number: <b>{asked}</b></p>}
         <p className="max-w-md text-[14px] text-[#555]">
           You have not been charged. Please return to checkout to try again, or contact us at {SUPPORT_PHONE} or {SUPPORT_EMAIL}.
         </p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <Link href="/checkout" className="rounded-lg px-6 py-3 text-[14px] font-bold text-white" style={{ background: BTN_GREEN }}>
+          <Link href="/checkout" className="rounded-lg px-6 py-3 text-[14px] font-semibold text-white" style={{ background: BTN_GREEN }}>
             Return to Checkout
           </Link>
           <Link href="/products" className="rounded-lg border border-[#14602A]/40 bg-white px-6 py-3 text-[14px] font-semibold text-[#0A3314]">
@@ -156,7 +156,7 @@ export default function PaymentFailedView() {
             reason,
             code,
           }),
-        }).catch(() => {});
+        }).catch(() => { });
         setError(reason);
         setBusy(false);
       });
@@ -292,7 +292,7 @@ export default function PaymentFailedView() {
           <aside className="rounded-[14px] border border-[#E5E8E0] bg-[#FAFBF7] p-[18px] shadow-[0_2px_8px_rgba(60,100,40,0.05)]">
             <h2 className="flex items-center justify-between text-[15.5px] font-semibold" style={{ color: GREEN }}>
               <span>Order Summary ({count} {count === 1 ? "Item" : "Items"})</span>
-              <span className="text-[16px] font-bold">{rupees(order.total)}</span>
+              <span className="text-[16px] font-semibold">{rupees(order.total)}</span>
             </h2>
             <ul className="mt-3 divide-y divide-[#EAECE4]">
               {order.items.map((item, idx) => (

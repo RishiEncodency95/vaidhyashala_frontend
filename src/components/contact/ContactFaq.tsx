@@ -18,7 +18,7 @@ export default function ContactFaq() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Heading and Subtitle */}
           <div className="lg:col-span-5 flex flex-col justify-start">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {faq.eyebrow}
             </span>
             <h2 className="mt-1.5 font-serif text-[34px] sm:text-[40px] font-medium leading-[1.12] text-[#0D3226]">

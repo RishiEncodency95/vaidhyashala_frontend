@@ -39,7 +39,7 @@ export default function TestimonialsFAQ() {
                 <div key={index} className="py-3 sm:py-3.5">
                   <button
                     onClick={() => toggle(index)}
-                    className="flex w-full items-center justify-between text-left text-[17px] sm:text-[18px] font-bold text-[#0A291F] transition-colors hover:text-[#184838]"
+                    className="flex w-full items-center justify-between text-left text-[17px] sm:text-[18px] font-semibold text-[#0A291F] transition-colors hover:text-[#184838]"
                   >
                     <span>{item.question}</span>
                     <span className="ml-4 flex h-6 w-6 flex-shrink-0 items-center justify-center text-[#5D6B63]">

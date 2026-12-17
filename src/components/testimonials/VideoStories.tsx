@@ -24,7 +24,7 @@ export default function VideoStories() {
         )}
         {/* Positioned text in the reserved left-center space */}
         <div className="absolute inset-y-0 left-[7%] sm:left-[8%] md:left-[9%] lg:left-[10%] w-[32%] sm:w-[28%] md:w-[26%] flex flex-col justify-center pointer-events-none select-none">
-          <h2 className="font-serif text-[14px] sm:text-[24px] md:text-[32px] lg:text-[40px] xl:text-[46px] font-bold leading-[1.12] text-[#0A291F]">
+          <h2 className="font-serif text-[14px] sm:text-[24px] md:text-[32px] lg:text-[40px] xl:text-[46px] font-semibold leading-[1.12] text-[#0A291F]">
             {videoStories.headingLine1}
             <br />
             {videoStories.headingLine2}

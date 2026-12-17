@@ -2,6 +2,58 @@
 
 import { createCmsPage } from "@/lib/content/createCmsPage";
 
+interface PanchakarmaCardContent {
+  title: string;
+  description: string;
+  icon?: string;
+  iconImage: string;
+  iconWidth?: number;
+  iconHeight?: number;
+}
+
+export interface PanchakarmaStep extends PanchakarmaCardContent {
+  number: string;
+  image: string;
+  imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+
+export const defaultUnderstandingSteps: PanchakarmaStep[] = [
+  {
+    number: "01",
+    title: "Preparation",
+    description: "Consultation and preparatory care.",
+    icon: "preparation",
+    image: "/about/i2.webp",
+    imageAlt: "Ayurvedic doctor meeting with a patient before treatment",
+  },
+  {
+    number: "02",
+    title: "Selected procedures",
+    description: "As advised by the doctor.",
+    icon: "procedures",
+    image: "/panchakarma/02_Shirodhara.webp",
+    imageAlt: "A practitioner administering Shirodhara",
+  },
+  {
+    number: "03",
+    title: "Aftercare",
+    description: "Diet, routine and follow-up guidance.",
+    icon: "aftercare",
+    image: "/a2.webp",
+    imageAlt: "Ayurvedic practitioner discussing follow-up care with a patient",
+  },
+].map((step) => ({ ...step, iconImage: `/panchakarma/steps/${step.icon}.webp` }));
+
+export const defaultClassicalProcedures: PanchakarmaCardContent[] = [
+  { icon: "stomach", title: "Vamana", description: "Therapeutic emesis." },
+  { icon: "intestines", title: "Virechana", description: "Therapeutic purgation." },
+  { icon: "colon", title: "Basti", description: "Medicated enema procedures." },
+  { icon: "nose", title: "Nasya", description: "Nasal administration of prescribed preparations." },
+  { icon: "droplet", title: "Raktamokshana", description: "Bloodletting in selected clinical settings." },
+].map((procedure) => ({ ...procedure, iconImage: `/panchakarma/procedures/${procedure.icon}.webp` }));
+
 export interface PanchakarmaContent {
   hero: {
     breadcrumbHomeLabel: string;
@@ -18,16 +70,12 @@ export interface PanchakarmaContent {
   understanding: {
     heading: string;
     description: string;
-    image: string;
-    imageAlt: string;
-    items: { image: string; number: string; title: string; description: string; iconImage: string; imageAlt: string }[];
+    items?: PanchakarmaStep[];
   } | null;
   classicalProcedures: {
     heading: string;
     note: string;
-    image: string;
-    imageAlt: string;
-    items: { iconImage: string; title: string; description: string }[];
+    items?: PanchakarmaCardContent[];
   } | null;
   supportingTherapies: {
     heading: string;
@@ -100,16 +148,10 @@ export const defaultPanchakarma: PanchakarmaContent = {
     heading: "Understanding Panchakarma",
     description:
       "Panchakarma refers to a group of classical Ayurvedic procedures. A doctor assesses whether any procedure is suitable for you; every patient does not need every procedure.",
-    image: "/panchakarma/i2.webp",
-    imageAlt: "Understanding Panchakarma: 01 Preparation, 02 Selected procedures, 03 Aftercare",
-    items: [],
   },
   classicalProcedures: {
     heading: "The five classical procedures",
-    note: "",
-    image: "/panchakarma/i3.webp",
-    imageAlt: "The five classical procedures: Vamana, Virechana, Basti, Nasya, Raktamokshana",
-    items: [],
+    note: "These are specialised procedures requiring clinical assessment and qualified supervision. Availability must be confirmed with the clinic.",
   },
   supportingTherapies: {
     heading: "Explore supporting Ayurvedic therapies",

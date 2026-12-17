@@ -60,7 +60,7 @@ function SectionHeader({ icon, title, note }: { icon: React.ReactNode; title: st
       <div className="w-6.5 h-6.5 rounded-full bg-[#0D5B3A] flex items-center justify-center shrink-0 text-white [&>svg]:w-3.5 [&>svg]:h-3.5">
         {icon}
       </div>
-      <h2 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
+      <h2 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">
         {title}
         {note && <span className="font-sans font-normal text-[13px] text-[#495C51] ml-1.5">{note}</span>}
       </h2>
@@ -117,9 +117,8 @@ function GreenCheckbox({
     <label className={`flex items-center gap-2.5 cursor-pointer select-none ${className}`}>
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="sr-only" />
       <span
-        className={`w-[17px] h-[17px] rounded-[3px] flex items-center justify-center shrink-0 transition-colors ${
-          checked ? "bg-[#0F7A45] text-white" : "border border-[#AEB5BF] bg-white"
-        }`}
+        className={`w-[17px] h-[17px] rounded-[3px] flex items-center justify-center shrink-0 transition-colors ${checked ? "bg-[#0F7A45] text-white" : "border border-[#AEB5BF] bg-white"
+          }`}
       >
         {checked && <Check className="w-3 h-3 stroke-[3.5]" />}
       </span>
@@ -341,10 +340,10 @@ export default function CompleteApplicationForm({
 
         <div className="relative z-10 mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:pl-[120px] lg:pr-[24px] py-2.5 sm:py-3.5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] uppercase text-[#8C7A5B] mb-1">
+            <p className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#8C7A5B] mb-1">
               Careers at Vaidhyashala
             </p>
-            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
+            <h1 className="font-sans text-[26px] sm:text-[30px] lg:text-[34px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0F382B]">
               Complete Your Application
             </h1>
             <p className="mt-1 text-[13.5px] sm:text-[14.5px] font-medium leading-[1.4] text-[#4A5950]">
@@ -397,10 +396,10 @@ export default function CompleteApplicationForm({
                       className="absolute top-0 -translate-x-1/2 flex flex-col items-center text-center whitespace-nowrap"
                       style={{ left: step.left }}
                     >
-                      <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-bold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
+                      <div className="w-7 h-7 rounded-full bg-[#0D5B3A] flex items-center justify-center text-white font-semibold text-[13px] sm:text-[14px] shadow-xs ring-3 ring-[#0D5B3A]/15">
                         {idx + 1}
                       </div>
-                      <span className="mt-0.5 text-[13px] sm:text-[13.5px] font-bold leading-tight text-[#0D3226]">
+                      <span className="mt-0.5 text-[13px] sm:text-[13.5px] font-semibold leading-tight text-[#0D3226]">
                         {step.label}
                       </span>
                       <span className={`text-[11.5px] sm:text-[12px] leading-tight text-[#1E7F4E] ${current ? "font-semibold" : "font-medium"}`}>{step.sub}</span>
@@ -546,7 +545,7 @@ export default function CompleteApplicationForm({
                   </button>
                 </div>
                 <div className="min-w-0 flex-1 pt-1.5">
-                  <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight break-words">
+                  <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight break-words">
                     {name || "Your name"}
                   </h3>
                   <ul className="mt-1 space-y-[1px] leading-[1.35] text-[12.5px] sm:text-[13px] text-[#495C51]">
@@ -575,7 +574,7 @@ export default function CompleteApplicationForm({
                   <DoctorIcon className="w-8 h-8 text-[#0F5E3C]" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-sans font-bold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{title}</h3>
+                  <h3 className="font-sans font-semibold text-[16.5px] sm:text-[17.5px] text-[#112F24] leading-tight">{title}</h3>
                   {(employmentType || job?.educationRequirements) && (
                     <p className="text-[12.5px] sm:text-[13px] text-[#495C51] mt-0.5">
                       {[employmentType, job?.educationRequirements].filter(Boolean).join("  |  ")}
@@ -618,8 +617,8 @@ export default function CompleteApplicationForm({
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                      <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Profile Match</h3>
-                      <span className="flex items-center gap-1.5 rounded-md bg-white border border-[#ECE7DC] px-2 py-0.5 text-[12px] sm:text-[12.5px] font-bold text-[#0D3226] shadow-sm">
+                      <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Profile Match</h3>
+                      <span className="flex items-center gap-1.5 rounded-md bg-white border border-[#ECE7DC] px-2 py-0.5 text-[12px] sm:text-[12.5px] font-semibold text-[#0D3226] shadow-sm">
                         <Star className="w-4 h-4 text-[#F2A71B] fill-[#F2A71B]" />
                         {matchLabel}
                       </span>
@@ -637,7 +636,7 @@ export default function CompleteApplicationForm({
                   <div className="w-8 h-8 rounded-full bg-[#F7CD5E] flex items-center justify-center shrink-0">
                     <FileText className="w-5 h-5 text-[#0F5E3C] fill-white stroke-[2.2]" />
                   </div>
-                  <h3 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Before You Submit</h3>
+                  <h3 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#0D3226] leading-tight">Before You Submit</h3>
                 </div>
                 <div className="mt-1.5 pl-[44px] space-y-[5px] text-[12.5px] sm:text-[13px] font-medium text-[#3D5045]">
                   <GreenCheckbox checked={terms.correct} onChange={(v) => setTerms({ ...terms, correct: v })}>
@@ -670,7 +669,7 @@ export default function CompleteApplicationForm({
                 <button
                   type="submit"
                   disabled={submitting || loading}
-                  className="mt-3 w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-bold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-3 w-full bg-[#0E5C3D] hover:bg-[#0A472E] text-white py-2 rounded-md font-semibold text-[13.5px] sm:text-[14px] flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="w-3.5 h-3.5 fill-white -rotate-12" />
                   {submitting ? "Submitting…" : "Submit Application"}

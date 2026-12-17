@@ -127,11 +127,10 @@ export default function TestimonialGrid({ avatars }: TestimonialGridProps) {
               <button
                 key={cat.value || "all"}
                 onClick={() => setSelectedCategory(cat.value)}
-                className={`rounded-full px-4.5 py-1.5 sm:py-2 text-[14.5px] sm:text-[15px] transition-all ${
-                  isActive
-                    ? "bg-[#0A291F] text-white font-bold shadow-2xs"
+                className={`rounded-full px-4.5 py-1.5 sm:py-2 text-[14.5px] sm:text-[15px] transition-all ${isActive
+                    ? "bg-[#0A291F] text-white font-semibold shadow-2xs"
                     : "border border-[#DFD7CB] bg-white text-[#4A5B52] font-semibold hover:border-[#0A291F] hover:text-[#0A291F]"
-                }`}
+                  }`}
               >
                 {cat.label}
               </button>
@@ -159,7 +158,7 @@ export default function TestimonialGrid({ avatars }: TestimonialGridProps) {
                       className="h-full w-full object-cover object-top"
                     />
                   ) : (
-                    <div className="flex items-center justify-center w-full h-full text-[13px] font-bold text-[#8C988F]">
+                    <div className="flex items-center justify-center w-full h-full text-[13px] font-semibold text-[#8C988F]">
                       Photo
                     </div>
                   )}
@@ -180,7 +179,7 @@ export default function TestimonialGrid({ avatars }: TestimonialGridProps) {
                   </div>
 
                   {/* Name */}
-                  <h3 className="mt-1.5 font-serif text-[19px] sm:text-[20px] font-bold text-[#0A291F] leading-snug">
+                  <h3 className="mt-1.5 font-serif text-[19px] sm:text-[20px] font-semibold text-[#0A291F] leading-snug">
                     {item.name}
                   </h3>
 
@@ -196,7 +195,7 @@ export default function TestimonialGrid({ avatars }: TestimonialGridProps) {
 
         {/* Load More Button */}
         <div className="mt-5 sm:mt-6 flex justify-center">
-          <button className="inline-flex items-center gap-2 rounded-md border border-[#D5CDBC] bg-[#FAF8F3] px-7 py-3 text-[15px] font-bold text-[#0A291F] transition-all hover:bg-[#F3ECE0]">
+          <button className="inline-flex items-center gap-2 rounded-md border border-[#D5CDBC] bg-[#FAF8F3] px-7 py-3 text-[15px] font-semibold text-[#0A291F] transition-all hover:bg-[#F3ECE0]">
             <span>{grid.loadMoreLabel}</span>
             <ArrowDown className="h-4.5 w-4.5 stroke-[2.5]" />
           </button>

@@ -6,6 +6,17 @@
  */
 import { API_BASE } from "@/lib/api";
 
+export type CarePillarIcon = "flower" | "sprout" | "hand-heart" | "leaf";
+
+export interface CarePillar {
+  icon?: CarePillarIcon | "";
+  iconImage: string;
+  iconWidth?: number;
+  iconHeight?: number;
+  title: string;
+  description: string;
+}
+
 export interface AboutContent {
   hero: {
     breadcrumbHomeLabel: string;
@@ -22,9 +33,7 @@ export interface AboutContent {
     heading: string;
     paragraph1: string;
     paragraph2: string;
-    image: string;
-    imageAlt: string;
-    items: { iconImage: string; title: string; description: string }[];
+    items?: CarePillar[];
   } | null;
   approach: {
     eyebrow: string;
@@ -59,6 +68,33 @@ export interface AboutContent {
   seo?: { metaTitle?: string };
 }
 
+export const defaultCarePillars: CarePillar[] = [
+  {
+    icon: "flower",
+    iconImage: "",
+    iconWidth: 48,
+    iconHeight: 48,
+    title: "Listen with care",
+    description: "We take time to understand your health concerns, lifestyle and personal goals.",
+  },
+  {
+    icon: "sprout",
+    iconImage: "",
+    iconWidth: 48,
+    iconHeight: 48,
+    title: "Plan for the individual",
+    description: "We create personalised treatment plans that suit your unique needs.",
+  },
+  {
+    icon: "hand-heart",
+    iconImage: "",
+    iconWidth: 48,
+    iconHeight: 48,
+    title: "Guide at every step",
+    description: "We provide ongoing support and guidance to help you stay on track.",
+  },
+];
+
 export const defaultAbout: AboutContent = {
   hero: {
     breadcrumbHomeLabel: "Home",
@@ -77,9 +113,7 @@ export const defaultAbout: AboutContent = {
       "Vaidhyashala is an Ayurvedic clinic and Panchakarma centre dedicated to thoughtful, personalised care. We combine classical Ayurvedic wisdom with individualised consultations, Panchakarma therapies, yoga and lifestyle guidance to support your unique health journey.",
     paragraph2:
       "Our approach focuses on understanding your concerns, identifying the root causes and creating a care plan that is practical, sustainable and aligned with your lifestyle.",
-    image: "/about/i7.webp",
-    imageAlt: "Listen with care, Plan for the individual, Guide at every step",
-    items: [],
+    items: defaultCarePillars,
   },
   approach: {
     eyebrow: "Our Approach",

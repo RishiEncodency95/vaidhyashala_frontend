@@ -45,7 +45,7 @@ export default function CareersHero() {
       {/* Left Column Content - Aligned with Navbar */}
       <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12 py-5 sm:py-6 lg:py-8 z-20">
         <div className="max-w-xl lg:max-w-2xl">
-          <span className="relative inline-block text-[12.5px] sm:text-[13px] font-bold tracking-[1.5px] uppercase text-[#8F6D3C] [text-shadow:0_0_2px_#FAF7F2,0_0_5px_#FAF7F2,0_0_9px_#FAF7F2,0_0_14px_#FAF7F2,0_0_22px_#FAF7F2]">
+          <span className="relative inline-block text-[12.5px] sm:text-[13px] font-semibold tracking-[1.5px] uppercase text-[#8F6D3C] [text-shadow:0_0_2px_#FAF7F2,0_0_5px_#FAF7F2,0_0_9px_#FAF7F2,0_0_14px_#FAF7F2,0_0_22px_#FAF7F2]">
             {hero.eyebrow}
           </span>
 

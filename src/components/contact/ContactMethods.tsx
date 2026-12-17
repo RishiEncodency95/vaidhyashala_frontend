@@ -28,7 +28,7 @@ export default function ContactMethods() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl">
-          <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+          <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
             {contactMethods.eyebrow}
           </span>
           <h2 className="mt-1 font-serif text-[28px] sm:text-[34px] lg:text-[38px] font-medium leading-[1.14] text-[#0D3226]">
@@ -76,15 +76,15 @@ export default function ContactMethods() {
 
                 {/* Action Button */}
                 {method.buttonLabel && method.link && (
-                <div className="mt-5 pt-2">
-                  <Link
-                    href={method.link}
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0A3527] px-4 py-2.5 text-[13.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534]"
-                  >
-                    <span>{method.buttonLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
+                  <div className="mt-5 pt-2">
+                    <Link
+                      href={method.link}
+                      className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0A3527] px-4 py-2.5 text-[13.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#124534]"
+                    >
+                      <span>{method.buttonLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
                 )}
               </div>
             );

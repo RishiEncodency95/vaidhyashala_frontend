@@ -29,7 +29,7 @@ export default function HelpAssistant() {
           aria-label="May I help you? Open chat"
           className="group fixed bottom-3 right-3 z-50 flex flex-col items-end sm:bottom-5 sm:right-5"
         >
-          <span className="mr-12 mb-[-6px] animate-[helpFloat_3s_ease-in-out_infinite] whitespace-nowrap rounded-[14px] bg-white px-4 py-2 text-[15px] font-bold text-[#1E5631] shadow-[0_6px_20px_rgba(0,0,0,0.18)] transition-transform group-hover:scale-105 sm:text-[17px]">
+          <span className="mr-12 mb-[-6px] animate-[helpFloat_3s_ease-in-out_infinite] whitespace-nowrap rounded-[14px] bg-white px-4 py-2 text-[15px] font-semibold text-[#1E5631] shadow-[0_6px_20px_rgba(0,0,0,0.18)] transition-transform group-hover:scale-105 sm:text-[17px]">
             May I help you?
           </span>
           <span className="block h-[96px] w-[96px] transition-transform group-hover:scale-105 sm:h-[118px] sm:w-[118px]">

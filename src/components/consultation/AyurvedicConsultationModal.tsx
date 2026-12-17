@@ -22,7 +22,7 @@ export interface AyurvedicConsultationModalProps {
 
 export default function AyurvedicConsultationModal({
   isOpen = true,
-  onClose = () => {},
+  onClose = () => { },
   onRequestAppointment,
   onBackToWebsite,
   therapy,
@@ -162,11 +162,10 @@ export default function AyurvedicConsultationModal({
             <div className="space-y-1.5">
               {/* Accordion 1: How your session is planned */}
               <div
-                className={`rounded-[8px] border transition-colors overflow-hidden ${
-                  activeAccordion === 0
+                className={`rounded-[8px] border transition-colors overflow-hidden ${activeAccordion === 0
                     ? "bg-[#EEF4EC] border-[#CCDDC8]"
                     : "bg-[#FAF8F5] border-[#E8E1D5] hover:bg-[#F3EFE7]"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -190,7 +189,7 @@ export default function AyurvedicConsultationModal({
                         <polyline points="10 9 9 9 8 9" />
                       </svg>
                     </div>
-                    <span className="text-[13px] sm:text-[13.5px] font-bold text-[#0A2419]">
+                    <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0A2419]">
                       How your session is planned
                     </span>
                   </div>
@@ -211,11 +210,10 @@ export default function AyurvedicConsultationModal({
 
               {/* Accordion 2: Preparation & aftercare */}
               <div
-                className={`rounded-[8px] border transition-colors overflow-hidden ${
-                  activeAccordion === 1
+                className={`rounded-[8px] border transition-colors overflow-hidden ${activeAccordion === 1
                     ? "bg-[#EEF4EC] border-[#CCDDC8]"
                     : "bg-[#FAF8F5] border-[#E8E1D5] hover:bg-[#F3EFE7]"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -237,7 +235,7 @@ export default function AyurvedicConsultationModal({
                         <path d="M7 19c3.2 1.5 6.8 1.5 10 0" />
                       </svg>
                     </div>
-                    <span className="text-[13px] sm:text-[13.5px] font-bold text-[#0A2419]">
+                    <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0A2419]">
                       Preparation & aftercare
                     </span>
                   </div>
@@ -258,11 +256,10 @@ export default function AyurvedicConsultationModal({
 
               {/* Accordion 3: What to discuss with the doctor */}
               <div
-                className={`rounded-[8px] border transition-colors overflow-hidden ${
-                  activeAccordion === 2
+                className={`rounded-[8px] border transition-colors overflow-hidden ${activeAccordion === 2
                     ? "bg-[#EEF4EC] border-[#CCDDC8]"
                     : "bg-[#FAF8F5] border-[#E8E1D5] hover:bg-[#F3EFE7]"
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -285,7 +282,7 @@ export default function AyurvedicConsultationModal({
                         <circle cx="15.5" cy="11.5" r="0.75" fill="currentColor" />
                       </svg>
                     </div>
-                    <span className="text-[13px] sm:text-[13.5px] font-bold text-[#0A2419]">
+                    <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0A2419]">
                       What to discuss with the doctor
                     </span>
                   </div>
@@ -313,7 +310,7 @@ export default function AyurvedicConsultationModal({
                 </svg>
               </div>
               <div className="flex flex-col">
-                <h4 className="text-[12.5px] sm:text-[13px] font-bold text-[#082017] leading-tight">
+                <h4 className="text-[12.5px] sm:text-[13px] font-semibold text-[#082017] leading-tight">
                   Your plan is individual
                 </h4>
                 <p className="text-[11px] sm:text-[11.5px] text-[#263C30] font-semibold leading-snug mt-0.5">
@@ -355,7 +352,7 @@ export default function AyurvedicConsultationModal({
                   <circle cx="20" cy="10" r="2" />
                 </svg>
               </div>
-              <span className="text-[11px] sm:text-[11.5px] font-bold text-[#0D2D1E] leading-tight">
+              <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#0D2D1E] leading-tight">
                 Discuss your medical history
               </span>
             </div>
@@ -378,7 +375,7 @@ export default function AyurvedicConsultationModal({
                   <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
                 </svg>
               </div>
-              <span className="text-[11px] sm:text-[11.5px] font-bold text-[#0D2D1E] leading-tight">
+              <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#0D2D1E] leading-tight">
                 Confirm therapy availability
               </span>
             </div>
@@ -400,7 +397,7 @@ export default function AyurvedicConsultationModal({
                   <path d="M12 8C15 5 19 6 19 6s-.5 4-3.5 5c-2 .7-3.5-3-3.5-3z" />
                 </svg>
               </div>
-              <span className="text-[11px] sm:text-[11.5px] font-bold text-[#0D2D1E] leading-tight">
+              <span className="text-[11px] sm:text-[11.5px] font-semibold text-[#0D2D1E] leading-tight">
                 Follow personalised guidance
               </span>
             </div>
@@ -414,7 +411,7 @@ export default function AyurvedicConsultationModal({
             <button
               type="button"
               onClick={handleRequestAppointment}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#0A261C] px-4.5 py-2 text-[12.5px] sm:text-[13px] font-bold text-white shadow-xs hover:bg-[#051711] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#0A261C] px-4.5 py-2 text-[12.5px] sm:text-[13px] font-semibold text-white shadow-xs hover:bg-[#051711] transition-colors cursor-pointer"
             >
               Request a Consultation
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.4]" />
@@ -423,7 +420,7 @@ export default function AyurvedicConsultationModal({
             <button
               type="button"
               onClick={handleBackToWebsite}
-              className="inline-flex items-center justify-center rounded-[6px] border border-[#143B2A] bg-[#FAF8F5] px-4.5 py-2 text-[12.5px] sm:text-[13px] font-bold text-[#0E3523] hover:bg-[#EFE7DC] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-[6px] border border-[#143B2A] bg-[#FAF8F5] px-4.5 py-2 text-[12.5px] sm:text-[13px] font-semibold text-[#0E3523] hover:bg-[#EFE7DC] transition-colors cursor-pointer"
             >
               Back to Therapies
             </button>

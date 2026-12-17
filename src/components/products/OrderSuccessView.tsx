@@ -67,12 +67,12 @@ export default function OrderSuccessView() {
   if (!order || (asked && order.orderNumber !== asked)) {
     return (
       <div className={`${poppins.className} flex min-h-[55vh] flex-col items-center justify-center gap-3 bg-white px-4 text-center text-[#1A1A1A]`}>
-        <h1 className={`${poppins.className} text-[28px] font-bold`} style={{ color: GREEN }}>We couldn&apos;t load your order details</h1>
+        <h1 className={`${poppins.className} text-[28px] font-semibold`} style={{ color: GREEN }}>We couldn&apos;t load your order details</h1>
         {asked && <p className="text-[15px]">Order number: <b>{asked}</b></p>}
         <p className="max-w-md text-[14px] text-[#555]">
           If you completed a payment, a confirmation email is on its way. For any help, contact us at {SUPPORT_PHONE} or {SUPPORT_EMAIL}.
         </p>
-        <Link href="/products" className="mt-2 rounded-lg px-6 py-3 text-[14px] font-bold text-white" style={{ background: BTN_GREEN }}>Continue shopping</Link>
+        <Link href="/products" className="mt-2 rounded-lg px-6 py-3 text-[14px] font-semibold text-white" style={{ background: BTN_GREEN }}>Continue shopping</Link>
       </div>
     );
   }

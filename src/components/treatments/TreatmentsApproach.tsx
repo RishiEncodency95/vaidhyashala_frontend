@@ -31,7 +31,7 @@ export default function TreatmentsApproach() {
 
           {/* Right Column: Approach details */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {approach.eyebrow}
             </span>
 
@@ -50,7 +50,7 @@ export default function TreatmentsApproach() {
             <div className="mt-4 sm:mt-5 space-y-3.5">
               {approach.items.map((step, index) => (
                 <div key={`${step.number}-${index}`} className="flex items-start gap-3.5">
-                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F4EFE6] text-[13px] sm:text-[13.5px] font-bold text-[#A58351]">
+                  <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#F4EFE6] text-[13px] sm:text-[13.5px] font-semibold text-[#A58351]">
                     {step.number}
                   </div>
                   <div>

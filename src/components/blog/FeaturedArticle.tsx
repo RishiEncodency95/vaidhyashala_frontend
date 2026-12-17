@@ -46,7 +46,7 @@ export default function FeaturedArticle() {
             {/* Article Content */}
             <div className="relative z-10">
               {/* Eyebrow */}
-              <span className="text-[11.5px] font-bold tracking-[1.4px] uppercase text-[#A58351]">
+              <span className="text-[11.5px] font-semibold tracking-[1.4px] uppercase text-[#A58351]">
                 {featured.eyebrow}
               </span>
 

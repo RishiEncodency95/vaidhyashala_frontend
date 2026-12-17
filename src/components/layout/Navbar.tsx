@@ -50,11 +50,10 @@ export default function Navbar() {
                 className="relative inline-flex flex-col items-center py-1 transition-colors"
               >
                 <span
-                  className={`text-[14.5px] xl:text-[15px] leading-normal transition-colors ${
-                    item.active
+                  className={`text-[14.5px] xl:text-[15px] leading-normal transition-colors ${item.active
                       ? "font-semibold text-[#0E3A2A]"
                       : "font-normal text-[#5E645F] hover:text-[#0E3A2A]"
-                  }`}
+                    }`}
                 >
                   {item.name}
                 </span>
@@ -98,11 +97,10 @@ export default function Navbar() {
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block py-1.5 text-[15px] ${
-                  item.active
+                className={`block py-1.5 text-[15px] ${item.active
                     ? "font-semibold text-[#0E3A2A]"
                     : "font-normal text-[#5E645F]"
-                }`}
+                  }`}
               >
                 {item.name}
               </Link>
@@ -138,7 +136,7 @@ function CartLink() {
     <Link href="/checkout" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`} className="relative rounded-md p-2 text-[#2F4439] hover:bg-[#EFE9DF]">
       <ShoppingCart className="h-5 w-5" />
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C4933F] px-1 text-[11px] font-bold text-white">
+        <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C4933F] px-1 text-[11px] font-semibold text-white">
           {count}
         </span>
       )}

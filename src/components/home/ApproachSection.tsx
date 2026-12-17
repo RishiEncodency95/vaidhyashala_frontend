@@ -34,7 +34,7 @@ export default function ApproachSection() {
           {/* Right Column: Steps & Philosophy */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             {/* Eyebrow */}
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[1.5px] uppercase text-[#A58351]">
+            <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[1.5px] uppercase text-[#A58351]">
               {approach.eyebrow}
             </span>
 
@@ -58,7 +58,7 @@ export default function ApproachSection() {
                   className="flex items-start sm:items-center gap-3.5 rounded-xl border border-[#E6E0D3] bg-[#FAF8F3] px-4 py-2.5 sm:px-4.5 sm:py-3 transition-all hover:border-[#CFC4B3]"
                 >
                   {/* Number Badge */}
-                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D4] text-[12px] font-bold text-[#0D3226]">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#EAE2D4] text-[12px] font-semibold text-[#0D3226]">
                     {step.number}
                   </div>
 

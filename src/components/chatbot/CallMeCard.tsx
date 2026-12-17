@@ -448,7 +448,7 @@ export default function CallMeCard({
             )}
             <span className="min-w-0 flex-1">{said(state)}</span>
             {step === "calling" && connectedSince > 0 && (
-              <span className="shrink-0 rounded-full bg-[#dcfce7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#166534] tabular-nums">
+              <span className="shrink-0 rounded-full bg-[#dcfce7] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#166534] tabular-nums">
                 {clock((now || Date.now()) - connectedSince)}
               </span>
             )}
