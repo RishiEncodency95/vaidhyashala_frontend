@@ -2,6 +2,8 @@
 
 import { createCmsPage } from "@/lib/content/createCmsPage";
 
+export const DEFAULT_USAGE_GUIDE_IMAGE = "/product-v2/guide-combined.webp";
+
 /** Page texts for "/products" (Admin → Pages & CMS → Products). The product list itself is separate. */
 export interface ProductsContent {
   hero: {
@@ -140,7 +142,7 @@ export const defaultProducts: ProductsContent = {
     noReviewsText: "No reviews yet.",
     reviewsDescription: "Bought this product? Share your experience with our team at",
     guideHeading: "Product Specifications & Usage Guide",
-    guideImage: "/product-v2/guide-woman.png",
+    guideImage: DEFAULT_USAGE_GUIDE_IMAGE,
     exploreTitle: "Explore More",
     exploreHighlight: "Ayurvedic Essentials",
     exploreDescription: "Discover wellness products that complement your healing journey.",

@@ -1,8 +1,10 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRight, ClipboardList, Soup, Sprout, TriangleAlert } from "lucide-react";
-import { useProductPageTexts } from "@/lib/content/products";
+import CmsImage from "@/components/common/CmsImage";
+import { assetUrl } from "@/lib/api";
+import { DEFAULT_USAGE_GUIDE_IMAGE, useProductPageTexts } from "@/lib/content/products";
 import { DEFAULT_PRECAUTIONS, extractFromInfo, ingredients, netQuantity, productExtras, splitIngredient } from "@/lib/productExtras";
 
 export interface ProductUsageGuideProps {
@@ -115,7 +117,6 @@ export default function ProductUsageGuide({
   category = "",
   productInfo = "",
   directions = "",
-  usageNotes = "",
   productType = "",
   packOptions = "",
   howToStep1 = "",
@@ -130,10 +131,15 @@ export default function ProductUsageGuide({
   batchExpiry: batchExpiryProp = "",
   countryOfOrigin: countryOfOriginProp = "",
 }: ProductUsageGuideProps) {
+  const [failedGuideImage, setFailedGuideImage] = useState("");
   const isTriphala = title.toLowerCase().includes("triphala");
   const extras = productExtras(title);
   // Heading and picture shared by every product page (Admin → Pages & CMS → Products → Product Page)
   const texts = useProductPageTexts();
+  const guideImage = assetUrl(texts.guideImage.trim());
+  const displayedGuideImage = !guideImage || guideImage === "/product-v2/guide-woman.png" || guideImage === failedGuideImage
+    ? DEFAULT_USAGE_GUIDE_IMAGE
+    : guideImage;
   const subtitle = category || productType || extras.guideSubtitle || "Classical Ayurvedic Formulation";
 
   // Steps
@@ -243,31 +249,18 @@ export default function ProductUsageGuide({
           </h2>
           <span aria-hidden style={at(683, 158, { width: u(122), height: u(4), background: "#FBC408", borderRadius: u(2) })} />
 
-          {/* Imagery */}
-          <img
-            src={texts.guideImage}
+          <CmsImage
+            src={displayedGuideImage}
             alt=""
+            width={600}
+            height={1200}
+            sizes="(min-width: 1280px) 300px, 1px"
+            onError={() => setFailedGuideImage(guideImage)}
             className="mix-blend-multiply"
             style={at(0, 100, {
-              width: u(296),
-              height: u(422),
-              filter: "brightness(1.06) contrast(1.04)",
-              maskImage: "linear-gradient(90deg,#000 85%,transparent 100%), linear-gradient(180deg,#000 85%,transparent 100%)",
-              maskComposite: "intersect",
-              WebkitMaskImage: "linear-gradient(90deg,#000 85%,transparent 100%), linear-gradient(180deg,#000 85%,transparent 100%)",
-              WebkitMaskComposite: "source-in",
-            })}
-          />
-          <img
-            src="/product-v2/guide-herbs.png"
-            alt=""
-            className="mix-blend-multiply"
-            style={at(0, 520, {
               width: u(300),
-              height: u(185),
-              filter: "brightness(1.06) contrast(1.04)",
-              maskImage: "linear-gradient(180deg,transparent 0%,#000 18%)",
-              WebkitMaskImage: "linear-gradient(180deg,transparent 0%,#000 18%)",
+              height: u(600),
+              objectFit: "contain",
             })}
           />
 
