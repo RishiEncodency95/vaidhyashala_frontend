@@ -90,6 +90,8 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
           usageNotes: product.detail?.usageNotes,
           imageAlt: product.detail?.imageAlt,
           images: product.detail?.gallery ?? [product.imageSrc],
+          guideImage: product.guideImage,
+          defaultGuideImage: product.defaultGuideImage,
           video: product.detail?.video,
           howToStep1: product.detail?.howToStep1,
           howToStep2: product.detail?.howToStep2,

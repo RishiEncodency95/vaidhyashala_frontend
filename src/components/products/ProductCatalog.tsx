@@ -9,6 +9,7 @@ import { ApiProduct, fetchCatalog, type HiddenKeys } from "@/lib/catalog";
 import Link from "next/link";
 import CmsImage from "@/components/common/CmsImage";
 import { builtinCategoryNames, builtinProducts, keysOf, productKey, slugify } from "@/lib/builtinProducts";
+import { productGuideArtwork } from "@/lib/productGuideArtwork";
 
 export interface Product {
   id: string;
@@ -19,6 +20,8 @@ export interface Product {
   description: string;
   searchText: string;
   imageSrc: string;
+  guideImage?: string;
+  defaultGuideImage?: string;
   /** Only set for products from the admin */
   detail?: {
     shortDescription?: string;
@@ -97,6 +100,8 @@ export const fromApi = (raw: ApiProduct): Product => {
     description: text,
     searchText: [p.shortDescription, p.description, p.productType].filter(Boolean).join(" "),
     imageSrc,
+    guideImage: assetUrl(p.guideImage?.trim()),
+    defaultGuideImage: productGuideArtwork(bundled?.slug),
     detail: {
       shortDescription: p.shortDescription,
       description: p.description || p.shortDescription,

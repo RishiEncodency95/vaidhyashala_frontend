@@ -9,6 +9,8 @@ import { DEFAULT_PRECAUTIONS, extractFromInfo, ingredients, netQuantity, product
 
 export interface ProductUsageGuideProps {
   title: string;
+  guideImage?: string;
+  defaultGuideImage?: string;
   category?: string;
   productInfo?: string;
   directions?: string;
@@ -112,8 +114,27 @@ function Card({ left, top, width, height }: { left: number; top: number; width: 
   );
 }
 
+function GuideArtwork({ sources }: { sources: string[] }) {
+  const [index, setIndex] = useState(0);
+  return (
+    <CmsImage
+      key={sources[index]}
+      src={sources[index]}
+      alt=""
+      width={600}
+      height={1200}
+      sizes="(min-width: 1280px) 300px, 1px"
+      onError={() => setIndex(Math.min(index + 1, sources.length - 1))}
+      className="mix-blend-multiply"
+      style={at(0, 100, { width: u(300), height: u(600), objectFit: "contain" })}
+    />
+  );
+}
+
 export default function ProductUsageGuide({
   title,
+  guideImage,
+  defaultGuideImage,
   category = "",
   productInfo = "",
   directions = "",
@@ -131,15 +152,15 @@ export default function ProductUsageGuide({
   batchExpiry: batchExpiryProp = "",
   countryOfOrigin: countryOfOriginProp = "",
 }: ProductUsageGuideProps) {
-  const [failedGuideImage, setFailedGuideImage] = useState("");
   const isTriphala = title.toLowerCase().includes("triphala");
   const extras = productExtras(title);
-  // Heading and picture shared by every product page (Admin → Pages & CMS → Products → Product Page)
   const texts = useProductPageTexts();
-  const guideImage = assetUrl(texts.guideImage.trim());
-  const displayedGuideImage = !guideImage || guideImage === "/product-v2/guide-woman.png" || guideImage === failedGuideImage
-    ? DEFAULT_USAGE_GUIDE_IMAGE
-    : guideImage;
+  const artworkSources = Array.from(new Set([
+    guideImage,
+    defaultGuideImage,
+    assetUrl(texts.guideImage.trim()),
+    DEFAULT_USAGE_GUIDE_IMAGE,
+  ].filter((src): src is string => Boolean(src) && src !== "/product-v2/guide-woman.png")));
   const subtitle = category || productType || extras.guideSubtitle || "Classical Ayurvedic Formulation";
 
   // Steps
@@ -249,20 +270,7 @@ export default function ProductUsageGuide({
           </h2>
           <span aria-hidden style={at(683, 158, { width: u(122), height: u(4), background: "#FBC408", borderRadius: u(2) })} />
 
-          <CmsImage
-            src={displayedGuideImage}
-            alt=""
-            width={600}
-            height={1200}
-            sizes="(min-width: 1280px) 300px, 1px"
-            onError={() => setFailedGuideImage(guideImage)}
-            className="mix-blend-multiply"
-            style={at(0, 100, {
-              width: u(300),
-              height: u(600),
-              objectFit: "contain",
-            })}
-          />
+          <GuideArtwork key={JSON.stringify(artworkSources)} sources={artworkSources} />
 
           {/* How to use */}
           <Card left={305} top={195} width={587} height={133} />

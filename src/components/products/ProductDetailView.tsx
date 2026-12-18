@@ -67,6 +67,8 @@ export interface ProductDetailViewProps {
     imageAlt?: string;
     /** Main image first, then the extra images */
     images?: string[];
+    guideImage?: string;
+    defaultGuideImage?: string;
     /** Uploaded video file or a YouTube link; shown after the pictures */
     video?: string;
     howToStep1?: string;
@@ -786,6 +788,8 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
         {/* ============ Row 3: specifications & usage guide ============ */}
         <ProductUsageGuide
           title={title}
+          guideImage={product?.guideImage}
+          defaultGuideImage={product?.defaultGuideImage}
           category={category}
           productInfo={productInfo}
           directions={directions}

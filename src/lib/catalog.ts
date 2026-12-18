@@ -24,6 +24,7 @@ export interface ApiProduct {
   howToStep1?: string;
   howToStep2?: string;
   howToStep3?: string;
+  guideImage?: string;
   keyIngredients?: string;
   precautions?: string;
   netQuantity?: string;
