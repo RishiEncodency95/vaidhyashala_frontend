@@ -181,7 +181,9 @@ export const defaultTestimonials: TestimonialsContent = {
   },
 };
 
-export const { Provider: TestimonialsProvider, usePage: useTestimonialsPage } = createCmsPage<TestimonialsContent>(
+const testimonialsPage = createCmsPage<TestimonialsContent>(
   "testimonials",
   defaultTestimonials,
 );
+export const TestimonialsProvider = testimonialsPage.Provider;
+export const useTestimonialsPage = testimonialsPage.usePage;

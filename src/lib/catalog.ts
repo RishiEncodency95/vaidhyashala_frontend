@@ -1,6 +1,7 @@
 import { API_BASE } from "@/lib/api";
 
 export interface ApiProduct {
+  mediaOverrides?: Record<string, string>;
   _id: string;
   title: string;
   slug: string;
@@ -24,6 +25,7 @@ export interface ApiProduct {
   howToStep1?: string;
   howToStep2?: string;
   howToStep3?: string;
+  additionalHowToSteps?: string;
   guideImage?: string;
   keyIngredients?: string;
   precautions?: string;
@@ -33,6 +35,7 @@ export interface ApiProduct {
   shelfLife?: string;
   batchExpiry?: string;
   countryOfOrigin?: string;
+  additionalSpecifications?: string;
   /** One per line: badges under the title (first three) and the Benefits tab */
   benefits?: string;
   rating?: number;

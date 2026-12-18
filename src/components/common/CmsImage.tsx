@@ -7,7 +7,8 @@ const OPTIMIZED_HOSTS = new Set(["res.cloudinary.com"]);
 export function canOptimize(src: string) {
   if (src.startsWith("/") && !src.startsWith("//")) return true;
   try {
-    return OPTIMIZED_HOSTS.has(new URL(src).hostname);
+    const url = new URL(src);
+    return url.protocol === "https:" && !url.port && OPTIMIZED_HOSTS.has(url.hostname);
   } catch {
     return false;
   }

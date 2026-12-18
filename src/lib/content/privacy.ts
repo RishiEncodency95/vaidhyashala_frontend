@@ -66,7 +66,9 @@ export const defaultPrivacy: PrivacyContent = {
   },
 };
 
-export const { Provider: PrivacyProvider, usePage: usePrivacyPage } = createCmsPage<PrivacyContent>(
+const privacyPage = createCmsPage<PrivacyContent>(
   "privacy",
   defaultPrivacy,
 );
+export const PrivacyProvider = privacyPage.Provider;
+export const usePrivacyPage = privacyPage.usePage;

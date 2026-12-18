@@ -212,7 +212,9 @@ export const defaultContact: ContactContent = {
   },
 };
 
-export const { Provider: ContactProvider, usePage: useContactPage } = createCmsPage<ContactContent>(
+const contactPage = createCmsPage<ContactContent>(
   "contact",
   defaultContact,
 );
+export const ContactProvider = contactPage.Provider;
+export const useContactPage = contactPage.usePage;

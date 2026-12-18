@@ -53,7 +53,7 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
       clearTimeout(timer);
       controller.abort();
     };
-  }, [slug]);
+  }, [slug, initialApiProduct]);
 
   if (product === undefined) {
     return <div className="min-h-[60vh] bg-[#FAF8F3]" aria-busy="true" />;
@@ -74,6 +74,7 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
       <ProductDetailView
         product={{
           id: product.id,
+          mediaOverrides: product.mediaOverrides,
           title: product.title,
           category: product.category,
           categoryTag: product.categoryTag,
@@ -93,9 +94,7 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
           guideImage: product.guideImage,
           defaultGuideImage: product.defaultGuideImage,
           video: product.detail?.video,
-          howToStep1: product.detail?.howToStep1,
-          howToStep2: product.detail?.howToStep2,
-          howToStep3: product.detail?.howToStep3,
+          howToSteps: product.detail?.howToSteps,
           keyIngredients: product.detail?.keyIngredients,
           precautions: product.detail?.precautions,
           netQuantity: product.detail?.netQuantity,
@@ -104,6 +103,7 @@ export default function ProductDetailPage({ slug, initialApiProduct }: { slug: s
           shelfLife: product.detail?.shelfLife,
           batchExpiry: product.detail?.batchExpiry,
           countryOfOrigin: product.detail?.countryOfOrigin,
+          additionalSpecifications: product.detail?.additionalSpecifications,
           benefits: product.detail?.benefits,
           rating: product.detail?.rating,
           reviewCount: product.detail?.reviewCount,

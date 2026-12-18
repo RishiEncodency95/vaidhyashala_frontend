@@ -7,11 +7,12 @@ import { useProductsPage } from "@/lib/content/products";
 import { assetUrl } from "@/lib/api";
 import { ApiProduct, fetchCatalog, type HiddenKeys } from "@/lib/catalog";
 import Link from "next/link";
-import CmsImage from "@/components/common/CmsImage";
+import { ProductMedia } from "@/components/products/ProductMedia";
 import { builtinCategoryNames, builtinProducts, keysOf, productKey, slugify } from "@/lib/builtinProducts";
 import { productGuideArtwork } from "@/lib/productGuideArtwork";
 
 export interface Product {
+  mediaOverrides?: Record<string, string>;
   id: string;
   slug: string;
   title: string;
@@ -39,9 +40,7 @@ export interface Product {
     gallery: string[];
     /** Uploaded video or YouTube link, shown after the pictures */
     video?: string;
-    howToStep1?: string;
-    howToStep2?: string;
-    howToStep3?: string;
+    howToSteps: string[];
     keyIngredients?: string;
     precautions?: string;
     netQuantity?: string;
@@ -50,6 +49,7 @@ export interface Product {
     shelfLife?: string;
     batchExpiry?: string;
     countryOfOrigin?: string;
+    additionalSpecifications?: string;
     benefits?: string;
     rating?: number;
     reviewCount?: number;
@@ -100,6 +100,7 @@ export const fromApi = (raw: ApiProduct): Product => {
     description: text,
     searchText: [p.shortDescription, p.description, p.productType].filter(Boolean).join(" "),
     imageSrc,
+    mediaOverrides: p.mediaOverrides,
     guideImage: assetUrl(p.guideImage?.trim()),
     defaultGuideImage: productGuideArtwork(bundled?.slug),
     detail: {
@@ -116,9 +117,12 @@ export const fromApi = (raw: ApiProduct): Product => {
       imageAlt: p.imageAlt,
       gallery,
       video: assetUrl(p.video?.trim()),
-      howToStep1: p.howToStep1,
-      howToStep2: p.howToStep2,
-      howToStep3: p.howToStep3,
+      howToSteps: [
+        p.howToStep1,
+        p.howToStep2,
+        p.howToStep3,
+        ...(p.additionalHowToSteps?.split("\n") ?? []),
+      ].map((step) => step?.trim() ?? "").filter(Boolean),
       keyIngredients: p.keyIngredients,
       precautions: p.precautions,
       netQuantity: p.netQuantity,
@@ -127,6 +131,7 @@ export const fromApi = (raw: ApiProduct): Product => {
       shelfLife: p.shelfLife,
       batchExpiry: p.batchExpiry,
       countryOfOrigin: p.countryOfOrigin,
+      additionalSpecifications: p.additionalSpecifications,
       benefits: p.benefits,
       rating: Number(p.rating) || 0,
       reviewCount: Number(p.reviewCount) || 0,
@@ -324,7 +329,9 @@ export default function ProductCatalog() {
               <div className="mt-2.5">
                 <span className="inline-flex items-center gap-1.5 pb-1 border-b border-[#C5A265] text-[13.5px] sm:text-[14px] font-medium text-[#0D3226] transition-all group-hover:border-[#0D3226] group-hover:text-[#184838]">
                   <span>{catalog.viewDetailsLabel}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ProductMedia slot="catalog-arrow" overrides={product.mediaOverrides}>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </ProductMedia>
                 </span>
               </div>
             </Link>

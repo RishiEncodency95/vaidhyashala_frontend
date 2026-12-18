@@ -101,4 +101,6 @@ export const defaultCareers: CareersContent = {
   },
 };
 
-export const { Provider: CareersProvider, usePage: useCareersPage } = createCmsPage<CareersContent>("careers", defaultCareers);
+const careersPage = createCmsPage<CareersContent>("careers", defaultCareers);
+export const CareersProvider = careersPage.Provider;
+export const useCareersPage = careersPage.usePage;

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { builtinCategoryNames } from "@/lib/builtinProducts";
 import { poppins } from "@/lib/fonts";
 import ProductPhoto from "@/components/products/ProductPhoto";
+import { ProductMedia } from "@/components/products/ProductMedia";
 import { useCatalogProducts, type Product } from "@/components/products/ProductCatalog";
 import { useProductPageTexts } from "@/lib/content/products";
 
@@ -52,6 +53,7 @@ export default function ProductExplore({
     title: p.title,
     tag: p.category,
     tagIcon: tagIconFor(p.category),
+    mediaOverrides: p.mediaOverrides,
     text: p.description,
     image: p.imageSrc,
     href: `/products/${p.slug}`,
@@ -77,7 +79,7 @@ export default function ProductExplore({
           <div className="relative" style={{ "--eu": "calc(100cqw / 1416)", height: u(486) } as CSSProperties}>
             {/* Heading */}
             <span aria-hidden style={at(616, 28, { width: u(57), height: u(2), background: "#B1CD7C" })} />
-            <img src="/explore-v2/leaf.png" alt="" style={at(682, 6, { width: u(52), height: u(32) })} />
+            <ProductMedia slot="explore-artwork"><img src="/explore-v2/leaf.png" alt="" style={at(682, 6, { width: u(52), height: u(32) })} /></ProductMedia>
             <span aria-hidden style={at(744, 28, { width: u(54), height: u(2), background: "#B1CD7C" })} />
             <span aria-hidden style={at(258, 64, { width: u(80), height: u(2), background: "linear-gradient(90deg,rgba(177,205,124,0),#8DB64F)" })} />
             <span aria-hidden style={at(1078, 64, { width: u(80), height: u(2), background: "linear-gradient(90deg,#8DB64F,rgba(177,205,124,0))" })} />
@@ -119,7 +121,7 @@ export default function ProductExplore({
                       zIndex: 1,
                     })}
                   >
-                    <img src={c.tagIcon} alt="" className="mix-blend-multiply" style={{ width: u(16), height: u(16), flexShrink: 0 }} />
+                    <ProductMedia slot="explore-category" overrides={c.mediaOverrides ?? {}}><img src={c.tagIcon} alt="" className="mix-blend-multiply" style={{ width: u(16), height: u(16), flexShrink: 0 }} /></ProductMedia>
                     {/* a long category name takes a second line rather than being cut */}
                     <span>{c.tag}</span>
                   </span>
@@ -155,7 +157,7 @@ export default function ProductExplore({
                     })}
                   >
                     <span>View Product</span>
-                    <ArrowRight className="transition-transform group-hover:translate-x-0.5" style={{ width: u(14), height: u(14) }} strokeWidth={2.2} />
+                    <ProductMedia slot="explore-arrow"><ArrowRight className="transition-transform group-hover:translate-x-0.5" style={{ width: u(14), height: u(14) }} strokeWidth={2.2} /></ProductMedia>
                   </Link>
                 </article>
               );
@@ -174,7 +176,7 @@ export default function ProductExplore({
           {cards.map((c) => (
             <article key={c.key} className="flex w-[240px] shrink-0 snap-start flex-col items-center rounded-[18px] bg-[linear-gradient(180deg,#FCFBF5,#FAF7ED)] p-3.5 text-center shadow-[0_4px_12px_rgba(60,70,40,0.1)]">
               <span title={c.tag} className="flex max-w-full items-center gap-1.5 self-start rounded-[12px] bg-[#E8F1D6] py-0.5 pl-2 pr-2.5 text-left text-[11.5px] font-medium leading-[1.3] text-[#1B4D12]">
-                <img src={c.tagIcon} alt="" className="h-[16px] w-[16px] shrink-0 mix-blend-multiply" />
+                <ProductMedia slot="explore-category" overrides={c.mediaOverrides ?? {}}><img src={c.tagIcon} alt="" className="h-[16px] w-[16px] shrink-0 mix-blend-multiply" /></ProductMedia>
                 <span>{c.tag}</span>
               </span>
               <div className="relative mt-1.5 h-[145px] w-full overflow-hidden rounded-[12px]">
@@ -184,7 +186,7 @@ export default function ProductExplore({
               <p className="mt-1 line-clamp-2 text-[12.5px] font-medium leading-[1.35] text-[#4A4A4A]">{c.text}</p>
               <div className="flex-1" />
               <Link href={c.href} className="mt-3 flex h-[34px] w-[155px] items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-white shadow-sm" style={viewBtn}>
-                View Product <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                View Product <ProductMedia slot="explore-arrow"><ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} /></ProductMedia>
               </Link>
             </article>
           ))}

@@ -42,6 +42,7 @@ import PlanConsultationModal from "@/components/consultation/PlanConsultationMod
 import ProductUsageGuide from "@/components/products/ProductUsageGuide";
 import ProductTestimonials from "@/components/products/ProductTestimonials";
 import ProductExplore from "@/components/products/ProductExplore";
+import { ProductMedia, ProductMediaContext } from "@/components/products/ProductMedia";
 import { poppins } from "@/lib/fonts";
 import { adminBenefits, firstSentence, ingredients, netQuantity, productBenefits, productExtras, type BenefitIcon } from "@/lib/productExtras";
 import { linesOf, useProductPageTexts } from "@/lib/content/products";
@@ -49,6 +50,7 @@ import { linesOf, useProductPageTexts } from "@/lib/content/products";
 export interface ProductDetailViewProps {
   product?: {
     id?: string;
+    mediaOverrides?: Record<string, string>;
     title?: string;
     /** Category name as the admin wrote it, e.g. "Ayurvedic Preparations" */
     category?: string;
@@ -71,9 +73,7 @@ export interface ProductDetailViewProps {
     defaultGuideImage?: string;
     /** Uploaded video file or a YouTube link; shown after the pictures */
     video?: string;
-    howToStep1?: string;
-    howToStep2?: string;
-    howToStep3?: string;
+    howToSteps?: string[];
     keyIngredients?: string;
     precautions?: string;
     netQuantity?: string;
@@ -82,6 +82,7 @@ export interface ProductDetailViewProps {
     shelfLife?: string;
     batchExpiry?: string;
     countryOfOrigin?: string;
+    additionalSpecifications?: string;
     /** One per line: badges under the title (first three) and the Benefits tab */
     benefits?: string;
     rating?: number;
@@ -105,13 +106,16 @@ const GREEN_BTN = "linear-gradient(180deg,#17732F 0%,#0D5F26 55%,#0B5924 100%)";
 const GOLD_BTN = "linear-gradient(180deg,#FCCC47 0%,#F6BA1E 55%,#EBA900 100%)";
 
 /* eslint-disable @next/next/no-img-element -- small fixed-size design crops */
-function BenefitGlyph({ icon }: { icon: BenefitIcon }) {
+function BenefitGlyph({ icon, row }: { icon: BenefitIcon; row: number }) {
   const crop = { digestion: "benefit1", bowel: "benefit2", detox: "benefit3" } as const;
-  if (icon in crop) {
-    return <img src={`/product-v2/${crop[icon as keyof typeof crop]}.png`} alt="" className="h-[44px] w-[51px] object-contain" />;
-  }
   const Icon = icon === "doctor" ? Stethoscope : icon === "shield" ? ShieldCheck : Leaf;
-  return <Icon className="h-[38px] w-[38px] text-[#2F7D32]" strokeWidth={1.6} />;
+  return (
+    <ProductMedia slot={`benefit-${row}`}>
+      {icon in crop
+        ? <img src={`/product-v2/${crop[icon as keyof typeof crop]}.png`} alt="" className="h-[44px] w-[51px] object-contain" />
+        : <Icon className="h-[38px] w-[38px] text-[#2F7D32]" strokeWidth={1.6} />}
+    </ProductMedia>
+  );
 }
 
 const TABS = [
@@ -123,7 +127,41 @@ const TABS = [
 ] as const;
 type TabKey = (typeof TABS)[number]["key"];
 
-export default function ProductDetailView({ product }: ProductDetailViewProps) {
+function AboutArtwork({ sources }: {
+  sources: { src?: string; alt?: string; cropIngredients?: boolean }[];
+}) {
+  const [index, setIndex] = useState(0);
+  const artwork = sources[index];
+  if (!artwork?.src) return null;
+
+  return (
+    <div className="relative min-w-0 overflow-hidden [container-type:size]">
+      <div className={artwork.cropIngredients
+        ? "absolute right-0 top-1/2 aspect-[3/2] w-[min(100%,150cqh)] -translate-y-1/2 overflow-hidden"
+        : "absolute inset-0"}>
+        <CmsImage
+          key={artwork.src}
+          src={artwork.src}
+          alt={artwork.alt ?? ""}
+          fill
+          sizes="20vw"
+          onError={() => setIndex(index + 1)}
+          className={artwork.cropIngredients ? "object-cover object-bottom" : "object-contain object-right"}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function ProductDetailView(props: ProductDetailViewProps) {
+  return (
+    <ProductMediaContext.Provider value={props.product?.mediaOverrides}>
+      <ProductDetailContent {...props} />
+    </ProductMediaContext.Provider>
+  );
+}
+
+function ProductDetailContent({ product }: ProductDetailViewProps) {
   const router = useRouter();
   const { add } = useCart();
   const [qty, setQty] = useState(1);
@@ -166,7 +204,12 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
   const benefits = adminBenefits(product?.benefits) ?? productBenefits(title, productInfo, description);
   const tagline = product?.shortDescription || (isTriphala ? extras.tagline : "") || firstSentence(description);
   const about = description || extras.about;
-  const aboutImage = product?.aboutImage || extras.aboutImage || "";
+  const aboutArtwork = [
+    { src: product?.aboutImage },
+    // The bundled guide portrait has the product's ingredients together along its bottom edge.
+    { src: extras.aboutImage ?? product?.defaultGuideImage, cropIngredients: !extras.aboutImage },
+    { src: providedImages[0], alt: imageAlt },
+  ].filter(({ src }, index, sources) => src && sources.findIndex((image) => image.src === src) === index);
   // Rating row under the title: only when the admin has set a rating
   const rating = Number(product?.rating) || extras.rating || 0;
   const reviewCount = Number(product?.reviewCount) || extras.reviewCount || 0;
@@ -258,7 +301,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           <div className="flex items-center justify-between border-b border-[#EEF5EB] pb-2.5">
             <div className="flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E5F4DF] text-[#1B7826]">
-                <CheckCircle2 className="h-4 w-4" />
+                <ProductMedia slot="cart-success"><CheckCircle2 className="h-4 w-4" /></ProductMedia>
               </span>
               <p className="text-[13.5px] font-semibold text-[#0E491A]">Added to Cart Successfully!</p>
             </div>
@@ -268,7 +311,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               className="rounded-full p-1 text-[#888] transition-colors hover:bg-[#F3F4F3] hover:text-[#222]"
               aria-label="Close notification"
             >
-              <X className="h-4 w-4" />
+              <ProductMedia slot="cart-close"><X className="h-4 w-4" /></ProductMedia>
             </button>
           </div>
 
@@ -303,7 +346,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               className="flex h-[34px] flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-gradient-to-r from-[#20790B] to-[#125807] text-[12.5px] font-medium text-white shadow-sm transition-all hover:brightness-105"
             >
               <span>View Cart</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ProductMedia slot="cart-link"><ArrowRight className="h-3.5 w-3.5" /></ProductMedia>
             </Link>
           </div>
 
@@ -323,18 +366,18 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
         {/* ============ Breadcrumb ============ */}
         <nav aria-label="Breadcrumb" className="flex h-[34px] flex-wrap items-center gap-x-2 text-[12px] sm:text-[12.5px] font-medium text-[#666]">
           <Link href="/" aria-label="Home" className="text-[#555] hover:text-[#0B5924]">
-            <House className="h-[15px] w-[15px]" strokeWidth={1.8} />
+            <ProductMedia slot="breadcrumb-home"><House className="h-[15px] w-[15px]" strokeWidth={1.8} /></ProductMedia>
           </Link>
           <Link href="/" className="hover:text-[#0B5924]">Home</Link>
-          <ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} />
+          <ProductMedia slot="breadcrumb-divider"><ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} /></ProductMedia>
           <Link href="/products" className="hover:text-[#0B5924]">Products</Link>
           {category && (
             <>
-              <ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} />
+              <ProductMedia slot="breadcrumb-divider"><ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} /></ProductMedia>
               <Link href="/products" className="hover:text-[#0B5924]">{category}</Link>
             </>
           )}
-          <ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} />
+          <ProductMedia slot="breadcrumb-divider"><ChevronRight className="h-3.5 w-3.5 text-[#999]" strokeWidth={2} /></ProductMedia>
           <span className="font-semibold text-[#14602A]">{title}</span>
         </nav>
 
@@ -350,7 +393,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   onClick={() => scrollThumbs(-1)}
                   className="hidden h-[34px] items-center justify-center text-[#222] hover:text-[#0B5924] sm:flex"
                 >
-                  <ChevronUp className="h-[22px] w-[22px]" strokeWidth={2} />
+                  <ProductMedia slot="gallery-previous"><ChevronUp className="h-[22px] w-[22px]" strokeWidth={2} /></ProductMedia>
                 </button>
                 <div
                   ref={thumbsRef}
@@ -383,14 +426,16 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                         }`}
                     >
                       <span className="relative block h-full w-full overflow-hidden rounded-[7px] bg-[#1d2a1f]">
-                        {ytId ? (
-                          <img src={`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`} alt="" className="h-full w-full object-cover" />
-                        ) : (
-                          <video src={`${video}#t=0.5`} muted playsInline preload="metadata" className="pointer-events-none h-full w-full object-cover" />
-                        )}
+                        <ProductMedia slot="video-thumbnail" className="h-full w-full object-cover">
+                          {ytId ? (
+                            <img src={`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`} alt="" className="h-full w-full object-cover" />
+                          ) : (
+                            <video src={`${video}#t=0.5`} muted playsInline preload="metadata" className="pointer-events-none h-full w-full object-cover" />
+                          )}
+                        </ProductMedia>
                         <span className="absolute inset-0 flex items-center justify-center bg-black/25">
                           <span className="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-white/95 shadow-[0_1px_4px_rgba(0,0,0,0.3)]">
-                            <Play className="ml-[2px] h-[11px] w-[11px] fill-[#0B5924] text-[#0B5924]" />
+                            <ProductMedia slot="video-play"><Play className="ml-[2px] h-[11px] w-[11px] fill-[#0B5924] text-[#0B5924]" /></ProductMedia>
                           </span>
                         </span>
                       </span>
@@ -403,7 +448,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   onClick={() => scrollThumbs(1)}
                   className="mt-[10px] hidden h-[34px] items-center justify-center text-[#222] hover:text-[#0B5924] sm:flex"
                 >
-                  <ChevronDown className="h-[22px] w-[22px]" strokeWidth={2} />
+                  <ProductMedia slot="gallery-next"><ChevronDown className="h-[22px] w-[22px]" strokeWidth={2} /></ProductMedia>
                 </button>
               </div>
               <div
@@ -448,7 +493,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               <div>
                 {badge && (
                   <span className="inline-flex h-[26px] items-center gap-1.5 rounded-full bg-[#EEF3D4] px-[10px] text-[12px] font-medium text-[#1F3B1F]">
-                    <Leaf className="h-[14px] w-[14px] fill-[#4A9A22] text-[#3A8A1A]" strokeWidth={1.5} />
+                    <ProductMedia slot="category-badge"><Leaf className="h-[14px] w-[14px] fill-[#4A9A22] text-[#3A8A1A]" strokeWidth={1.5} /></ProductMedia>
                     <span>{badge}</span>
                   </span>
                 )}
@@ -462,10 +507,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] font-medium text-[#555]">
                   <span className="flex gap-[2px]" aria-label={`${rating} out of 5`}>
                     {[0, 1, 2, 3, 4].map((i) => (
-                      <Star
-                        key={i}
-                        className={`h-[15px] w-[15px] ${i < Math.round(rating) ? "fill-[#FBBC14] text-[#FBBC14]" : "fill-[#E5E5E5] text-[#E5E5E5]"}`}
-                      />
+                      <ProductMedia key={i} slot={i < Math.round(rating) ? "rating-star" : "rating-empty-star"}>
+                        <Star className={`h-[15px] w-[15px] ${i < Math.round(rating) ? "fill-[#FBBC14] text-[#FBBC14]" : "fill-[#E5E5E5] text-[#E5E5E5]"}`} />
+                      </ProductMedia>
                     ))}
                   </span>
                   <span>
@@ -475,7 +519,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   {happyCustomers && (
                     <>
                       <span className="h-[16px] w-px bg-[#D0D0D0]" />
-                      <Users className="h-[16px] w-[16px] text-[#E59819]" strokeWidth={1.8} />
+                      <ProductMedia slot="rating-customers"><Users className="h-[16px] w-[16px] text-[#E59819]" strokeWidth={1.8} /></ProductMedia>
                       <span>
                         <span className="font-semibold text-[#111]">{happyCustomers}</span> Happy Customers
                       </span>
@@ -488,7 +532,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               <div className="grid min-h-[72px] grid-cols-3 rounded-[16px] border border-[#EEEEED] bg-[#F8F8F3] shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:h-[72px]">
                 {benefits.badges.map((b, i) => (
                   <div key={b.label} className={`flex min-w-0 flex-col items-center justify-center gap-[3px] px-[4px] sm:px-0 ${i ? "border-l border-[#E2E2DE]" : ""} my-[4px]`}>
-                    <BenefitGlyph icon={b.icon} />
+                    <BenefitGlyph icon={b.icon} row={i + 1} />
                     <span className="text-center text-[12.5px] sm:text-[13px] font-semibold leading-[15px] sm:whitespace-nowrap sm:leading-[17px] text-[#1E2022]">{b.label}</span>
                   </div>
                 ))}
@@ -518,7 +562,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 )}
                 {qtyLabel && (
                   <span className="ml-auto flex shrink-0 items-center gap-[7px] self-stretch border-l border-[#DADAD4] my-[2px] pl-[12px]">
-                    <Milk className="h-[18px] w-[18px] text-[#444]" strokeWidth={1.5} />
+                    <ProductMedia slot="net-quantity"><Milk className="h-[18px] w-[18px] text-[#444]" strokeWidth={1.5} /></ProductMedia>
                     <span className="leading-tight">
                       <span className="block text-[10.5px] font-medium text-[#666]">Net Quantity</span>
                       <span className="block text-[13px] font-semibold text-[#111]">{qtyLabel}</span>
@@ -531,11 +575,11 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               <div className="flex flex-wrap items-center gap-[9px]">
                 <div className="inline-flex h-[36px] w-[92px] items-center justify-between rounded-[8px] border border-[#D5D5D5] bg-white px-[8px] shadow-sm">
                   <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="p-1 text-[#444] transition-colors hover:text-[#111]">
-                    <Minus className="h-[13px] w-[13px]" strokeWidth={2.2} />
+                    <ProductMedia slot="quantity-minus"><Minus className="h-[13px] w-[13px]" strokeWidth={2.2} /></ProductMedia>
                   </button>
                   <span className="text-[13.5px] font-medium text-[#111]" aria-live="polite">{qty}</span>
                   <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(20, q + 1))} className="p-1 text-[#444] transition-colors hover:text-[#111]">
-                    <Plus className="h-[13px] w-[13px]" strokeWidth={2.2} />
+                    <ProductMedia slot="quantity-plus"><Plus className="h-[13px] w-[13px]" strokeWidth={2.2} /></ProductMedia>
                   </button>
                 </div>
                 <button
@@ -544,7 +588,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   disabled={!orderable}
                   className="inline-flex h-[36px] w-[130px] items-center justify-center gap-[7px] rounded-[8px] border border-[#0A4A1F] bg-white text-[13px] font-medium text-[#0A4A1F] shadow-sm transition-all hover:bg-[#F3F8F2] disabled:opacity-50"
                 >
-                  {justAdded ? <Check className="h-[15px] w-[15px] text-[#0A4A1F]" /> : <ShoppingCart className="h-[15px] w-[15px] text-[#0A4A1F]" strokeWidth={1.9} />}
+                  <ProductMedia slot={justAdded ? "cart-added" : "cart-add"}>
+                    {justAdded ? <Check className="h-[15px] w-[15px] text-[#0A4A1F]" /> : <ShoppingCart className="h-[15px] w-[15px] text-[#0A4A1F]" strokeWidth={1.9} />}
+                  </ProductMedia>
                   <span>{justAdded ? "Added" : "Add to Cart"}</span>
                 </button>
                 <button
@@ -554,7 +600,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   className="inline-flex h-[36px] min-w-[140px] flex-1 items-center justify-center gap-[7px] rounded-[8px] text-[13.5px] font-medium text-[#0A1F0A] shadow-[0_2px_8px_rgba(235,169,0,0.3)] transition-all hover:brightness-105 disabled:opacity-50"
                   style={{ background: GOLD_BTN }}
                 >
-                  <Zap className="h-[15px] w-[15px] fill-[#0A3314] text-[#0A3314]" />
+                  <ProductMedia slot="buy-now"><Zap className="h-[15px] w-[15px] fill-[#0A3314] text-[#0A3314]" /></ProductMedia>
                   <span>Buy Now</span>
                 </button>
               </div>
@@ -565,7 +611,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   const Icon = FEATURE_ICONS[i % FEATURE_ICONS.length];
                   return (
                     <li key={`${i}-${a}`} className={`flex items-center gap-[7px] ${i ? "sm:border-l sm:border-[#E2E2E2] sm:pl-[9px]" : ""}`}>
-                      <Icon className="h-[20px] w-[20px] shrink-0 text-[#2F6B3A]" strokeWidth={1.6} />
+                      <ProductMedia slot={`feature-${i + 1}`}><Icon className="h-[20px] w-[20px] shrink-0 text-[#2F6B3A]" strokeWidth={1.6} /></ProductMedia>
                       <span className="whitespace-nowrap text-[10.5px] font-medium leading-[14px] text-[#444]">
                         <span className="font-semibold text-[#222]">{a}</span>
                         {b && (
@@ -590,20 +636,20 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               className="relative overflow-hidden rounded-[14px] px-[16px] pb-[12px] pt-[10px] text-white shadow-[0_4px_12px_rgba(0,46,20,0.25)]"
               style={{ background: "linear-gradient(180deg,#156229 0%,#0D5325 35%,#073E19 70%,#002E14 100%)" }}
             >
-              <img
+              <ProductMedia slot="delivery-artwork"><img
                 src="/product-v2/truck.png"
                 alt=""
                 className="absolute right-[14px] top-[10px] h-[44px] w-[70px] object-contain"
                 style={{ maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 75%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 75%, transparent 100%)" }}
-              />
+              /></ProductMedia>
               <div className="flex items-center gap-[8px]">
-                <MapPin className="h-[20px] w-[20px] fill-[#F5B60B] text-[#0B4A1E]" strokeWidth={1.6} />
+                <ProductMedia slot="delivery-location"><MapPin className="h-[20px] w-[20px] fill-[#F5B60B] text-[#0B4A1E]" strokeWidth={1.6} /></ProductMedia>
                 <h2 className="text-[15.5px] font-semibold leading-none">{texts.deliveryTitle}</h2>
               </div>
               <p className="mt-[4px] max-w-[240px] text-[11.5px] font-medium leading-[16px] text-white/85">{texts.deliveryDescription}</p>
               <div className="mt-[8px] flex gap-[8px]">
                 <label className="flex h-[34px] min-w-0 flex-1 items-center gap-[8px] rounded-[8px] bg-white px-[10px] text-[#555]">
-                  <MapPin className="h-[15px] w-[15px] shrink-0 text-[#666]" strokeWidth={1.8} />
+                  <ProductMedia slot="delivery-location"><MapPin className="h-[15px] w-[15px] shrink-0 text-[#666]" strokeWidth={1.8} /></ProductMedia>
                   <input
                     value={pin}
                     onChange={(e) => {
@@ -630,7 +676,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             {/* Why choose */}
             <div className="rounded-[14px] border border-[#EEEEEE] bg-white px-[16px] pb-[8px] pt-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
               <div className="flex items-center gap-[8px]">
-                <img src="/product-v2/leaf.png" alt="" className="h-[30px] w-[32px] object-contain" />
+                <ProductMedia slot="why-choose-artwork"><img src="/product-v2/leaf.png" alt="" className="h-[30px] w-[32px] object-contain" /></ProductMedia>
                 <h2 className="text-[15.5px] font-semibold leading-none" style={{ color: GREEN }}>{texts.whyChooseTitle}</h2>
               </div>
               <ul className="mt-[6px]">
@@ -638,7 +684,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                   (t, i, all) => (
                     <li key={`${i}-${t}`} className={`flex min-h-[26px] items-center gap-[8px] ${i < all.length - 1 ? "border-b border-[#F0F0F0]" : ""}`}>
                       <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#9FD356,#3D9A2B)]">
-                        <Check className="h-[10px] w-[10px] text-white" strokeWidth={2.8} />
+                        <ProductMedia slot={`why-choose-item-${i + 1}`}><Check className="h-[10px] w-[10px] text-white" strokeWidth={2.8} /></ProductMedia>
                       </span>
                       <span className="text-[12px] font-medium text-[#333]">{t}</span>
                     </li>
@@ -650,7 +696,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             {/* Guidance */}
             <div className="rounded-[14px] border border-[#F3EBD7] bg-[linear-gradient(180deg,#FEFCF5_0%,#FCF5E5_100%)] px-[16px] pb-[10px] pt-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
               <div className="flex items-center gap-[10px]">
-                <img src="/product-v2/doctor.png" alt="" className="h-[38px] w-[38px] shrink-0 object-contain" />
+                <ProductMedia slot="guidance-artwork"><img src="/product-v2/doctor.png" alt="" className="h-[38px] w-[38px] shrink-0 object-contain" /></ProductMedia>
                 <div>
                   <h2 className="text-[15px] font-semibold leading-tight text-[#092810]">{texts.guidanceTitle}</h2>
                   <p className="mt-[2px] text-[11.5px] font-medium leading-[15px] text-[#444]">{texts.guidanceDescription}</p>
@@ -662,9 +708,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 className="mt-[8px] flex h-[34px] w-full items-center justify-center gap-[7px] rounded-full text-[12.5px] font-semibold text-white shadow-[0_3px_8px_rgba(11,89,36,0.3)] transition-all hover:brightness-110"
                 style={{ background: GREEN_BTN }}
               >
-                <CalendarDays className="h-[15px] w-[15px]" strokeWidth={1.8} />
+                <ProductMedia slot="guidance-calendar"><CalendarDays className="h-[15px] w-[15px]" strokeWidth={1.8} /></ProductMedia>
                 <span>{texts.guidanceButtonLabel}</span>
-                <ArrowRight className="h-[14px] w-[14px]" strokeWidth={2.2} />
+                <ProductMedia slot="guidance-arrow"><ArrowRight className="h-[14px] w-[14px]" strokeWidth={2.2} /></ProductMedia>
               </button>
             </div>
           </aside>
@@ -672,7 +718,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
 
         {/* ============ Row 2: tabs · trust ============ */}
         <div className="mt-[10px] flex flex-col gap-4 min-[1360px]:flex-row min-[1360px]:gap-[16px]">
-          <section className="min-w-0 flex-1 overflow-hidden rounded-[16px] border border-[#EAEAEA] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
+          <section className={`min-w-0 flex-1 overflow-hidden rounded-[16px] border border-[#EAEAEA] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)] ${tab === "about" ? "min-[1360px]:self-start" : ""}`}>
             <div role="tablist" className="flex items-center overflow-x-auto border-b border-[#ECECEE] px-[8px] py-[5px] [scrollbar-width:none]">
               {TABS.map(({ key, label, icon: Icon }, i) => {
                 const active = tab === key;
@@ -688,7 +734,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                         }`}
                       style={active ? { background: "linear-gradient(180deg,#0B6125,#095D23)" } : undefined}
                     >
-                      <Icon className={`h-[15px] w-[15px] ${active ? "fill-[#FFD54A]/30 text-[#FFD54A]" : "text-[#2D8717]"}`} strokeWidth={1.7} />
+                      <ProductMedia slot={`tab-${key}`}><Icon className={`h-[15px] w-[15px] ${active ? "fill-[#FFD54A]/30 text-[#FFD54A]" : "text-[#2D8717]"}`} strokeWidth={1.7} /></ProductMedia>
                       <span className="whitespace-nowrap">{tabLabel(key, label)}</span>
                     </button>
                   </React.Fragment>
@@ -696,27 +742,30 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               })}
             </div>
 
-            {/* Scrolls inside, so everything down to the end of this section fits one screen under the navbar (wide screens:
-                the space left there; narrower ones, where the rows stack, a fixed height) */}
-            <div className="relative min-h-[0px] max-h-[280px] overflow-y-auto px-[16px] pb-[12px] pt-[10px] [scrollbar-color:#C9D8C4_transparent] [scrollbar-width:thin] min-[1360px]:max-h-[max(56px,calc(100svh-604px))]">
+            <div className={tab === "about" ? "" : "relative max-h-[280px] overflow-y-auto px-4 pb-3 pt-[10px] [scrollbar-color:#C9D8C4_transparent] [scrollbar-width:thin] min-[1360px]:max-h-[max(56px,calc(100svh-604px))]"}>
               {tab === "about" && (
-                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                  <div className="max-w-[620px]">
-                    <h2 className="text-[15.5px] font-semibold leading-tight" style={{ color: GREEN }}>About {title}</h2>
-                    <span className="mt-[3px] block h-[2.5px] w-[40px] rounded-full bg-[#EDA515]" />
-                    <p className="mt-[6px] whitespace-pre-line text-[12.5px] font-medium leading-[20px] text-[#444]">{about}</p>
+                <div className={`h-[173px] ${aboutArtwork.length ? "grid grid-cols-[minmax(0,1fr)_20%]" : ""}`}>
+                  <div className="flex h-full min-h-0 min-w-0 flex-col px-3 pb-3 pt-[10px] sm:px-4">
+                    <h2 id="product-about-heading" className="shrink-0 text-[15.5px] font-semibold leading-tight" style={{ color: GREEN }}>About {title}</h2>
+                    <span className="mt-[3px] block h-[2.5px] w-[40px] shrink-0 rounded-full bg-[#EDA515]" />
+                    <div
+                      role="region"
+                      aria-labelledby="product-about-heading"
+                      tabIndex={0}
+                      className="mt-[6px] min-h-0 flex-1 overflow-y-auto overscroll-y-contain pe-2 [scrollbar-color:#C9D8C4_transparent] [scrollbar-width:thin]"
+                    >
+                      <p className="whitespace-pre-line wrap-anywhere text-[12.5px] font-medium leading-[20px] text-[#444]">{about}</p>
+                    </div>
                   </div>
-                  {aboutImage && (
-                    <img src={aboutImage} alt="" className="-my-[4px] mr-[10px] h-[75px] w-auto shrink-0 self-center object-contain mix-blend-multiply" />
-                  )}
+                  <AboutArtwork key={JSON.stringify(aboutArtwork)} sources={aboutArtwork} />
                 </div>
               )}
 
               {tab === "benefits" && (
                 <ul className="grid gap-3 sm:grid-cols-3">
-                  {benefits.list.map((b) => (
+                  {benefits.list.map((b, i) => (
                     <li key={b.label} className="flex items-center gap-3 rounded-[12px] border border-[#EEEEED] bg-[#F8F8F3] p-3">
-                      <BenefitGlyph icon={b.icon} />
+                      <BenefitGlyph icon={b.icon} row={i + 1} />
                       <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#1E2022]">{b.label}</span>
                     </li>
                   ))}
@@ -726,9 +775,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
               {tab === "ingredients" &&
                 (ingredientList.length ? (
                   <ul className="grid gap-2.5 sm:grid-cols-3">
-                    {ingredientList.map((ing) => (
+                    {ingredientList.map((ing, i) => (
                       <li key={ing} className="flex items-center gap-2.5 rounded-[10px] border border-[#EEEEED] bg-[#F8F8F3] p-2.5 text-[12.5px] font-medium text-[#222]">
-                        <Leaf className="h-[16px] w-[16px] shrink-0 text-[#2D8717]" strokeWidth={1.7} />
+                        <ProductMedia slot={`ingredient-${i + 1}`}><Leaf className="h-[16px] w-[16px] shrink-0 text-[#2D8717]" strokeWidth={1.7} /></ProductMedia>
                         {ing}
                       </li>
                     ))}
@@ -763,7 +812,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           {/* Trust */}
           <aside className="rounded-[14px] border border-[#EEEFE8] bg-[#FBFCF6] px-[16px] pb-[8px] pt-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.05)] min-[1360px]:w-[342px] min-[1360px]:shrink-0">
             <div className="flex items-center gap-[8px]">
-              <ShieldCheck className="h-[22px] w-[22px] shrink-0 text-[#1F5F2A]" strokeWidth={1.7} />
+              <ProductMedia slot="trust-heading"><ShieldCheck className="h-[22px] w-[22px] shrink-0 text-[#1F5F2A]" strokeWidth={1.7} /></ProductMedia>
               <h2 className="text-[15.5px] font-semibold leading-tight" style={{ color: GREEN }}>{texts.trustTitle}</h2>
             </div>
             <ul className="mt-[4px]">
@@ -771,7 +820,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                 const Icon = TRUST_ICONS[i % TRUST_ICONS.length];
                 return (
                   <li key={`${i}-${t}`} className="flex min-h-[28px] items-center gap-[10px] border-b border-[#ECEDE6]">
-                    <Icon className="h-[18px] w-[18px] shrink-0 text-[#2F7D32]" strokeWidth={1.6} />
+                    <ProductMedia slot={`trust-item-${i + 1}`}><Icon className="h-[18px] w-[18px] shrink-0 text-[#2F7D32]" strokeWidth={1.6} /></ProductMedia>
                     <span className="text-[12.5px] font-medium text-[#222]">{t}</span>
                   </li>
                 );
@@ -797,9 +846,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           productType={product?.productType || ""}
           packOptions={product?.packOptions || ""}
           description={description}
-          howToStep1={product?.howToStep1}
-          howToStep2={product?.howToStep2}
-          howToStep3={product?.howToStep3}
+          howToSteps={product?.howToSteps}
           keyIngredients={product?.keyIngredients}
           precautionsText={product?.precautions}
           netQuantity={product?.netQuantity}
@@ -808,6 +855,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
           shelfLife={product?.shelfLife}
           batchExpiry={product?.batchExpiry}
           countryOfOrigin={product?.countryOfOrigin}
+          additionalSpecifications={product?.additionalSpecifications}
         />
       </div>
 

@@ -202,10 +202,12 @@ export const defaultProducts: ProductsContent = {
   },
 };
 
-export const { Provider: ProductsProvider, usePage: useProductsPage } = createCmsPage<ProductsContent>(
+const productsPage = createCmsPage<ProductsContent>(
   "products",
   defaultProducts,
 );
+export const ProductsProvider = productsPage.Provider;
+export const useProductsPage = productsPage.usePage;
 
 type ProductPageTexts = NonNullable<ProductsContent["productPage"]>;
 

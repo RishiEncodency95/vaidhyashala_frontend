@@ -62,4 +62,6 @@ export const defaultTerms: TermsContent = {
   },
 };
 
-export const { Provider: TermsProvider, usePage: useTermsPage } = createCmsPage<TermsContent>("terms", defaultTerms);
+const termsPage = createCmsPage<TermsContent>("terms", defaultTerms);
+export const TermsProvider = termsPage.Provider;
+export const useTermsPage = termsPage.usePage;

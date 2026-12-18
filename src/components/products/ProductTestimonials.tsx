@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { MapPin, Star } from "lucide-react";
 import { poppins } from "@/lib/fonts";
+import { ProductMedia } from "@/components/products/ProductMedia";
 
 export interface ProductTestimonial {
   name: string;
@@ -126,14 +127,14 @@ function Card({ t, left, top = 136 }: { t: ProductTestimonial; left: number; top
       <p className="font-medium" style={{ ...line(0, 22, 11, { color: "rgba(255,255,255,0.65)", margin: 0, fontSize: u(11) }), left: "auto", right: u(14) }}>{t.date}</p>
       {t.verified && (
         <>
-          <VerifiedTick style={at(62, 34, { width: u(12), height: u(12) })} />
+          <ProductMedia slot="testimonial-verified"><VerifiedTick style={at(62, 34, { width: u(12), height: u(12) })} /></ProductMedia>
           <p className="font-medium" style={line(79, 40, 12, { color: "#D1E2C8", margin: 0, fontSize: u(11.5) })}>Verified Buyer</p>
         </>
       )}
       {stars > 0 && (
         <span style={at(62, 53, { display: "flex", gap: u(2) })} aria-label={`${stars} out of 5 stars`}>
           {Array.from({ length: stars }, (_, i) => (
-            <Star key={i} style={{ width: u(15), height: u(15) }} fill="#F5B400" color="#F5B400" strokeWidth={1} />
+            <ProductMedia slot="testimonial-star" key={i}><Star style={{ width: u(15), height: u(15) }} fill="#F5B400" color="#F5B400" strokeWidth={1} /></ProductMedia>
           ))}
         </span>
       )}
@@ -154,9 +155,9 @@ function Card({ t, left, top = 136 }: { t: ProductTestimonial; left: number; top
         {t.quote}
       </blockquote>
       <span aria-hidden style={at(20, 186, { width: u(220), height: u(1), background: "rgba(255,255,255,0.2)" })} />
-      <MapPin style={at(20, 197, { width: u(14), height: u(14), color: "#A8D38D" })} fill="#A8D38D" stroke="#00220B" strokeWidth={1.5} />
+      <ProductMedia slot="testimonial-pin"><MapPin style={at(20, 197, { width: u(14), height: u(14), color: "#A8D38D" })} fill="#A8D38D" stroke="#00220B" strokeWidth={1.5} /></ProductMedia>
       <p className="font-medium" style={line(39, 204, 13, { color: "rgba(255,255,255,0.85)", margin: 0, fontSize: u(12.5) })}>{t.city}</p>
-      <QuoteMark style={at(CARD_W - 38, 196, { width: u(22), height: u(17) })} />
+      <ProductMedia slot="testimonial-quote"><QuoteMark style={at(CARD_W - 38, 196, { width: u(22), height: u(17) })} /></ProductMedia>
     </article>
   );
 }
@@ -210,9 +211,9 @@ export default function ProductTestimonials({ items = SAMPLE_TESTIMONIALS }: { i
       style={{ background: "radial-gradient(ellipse 70% 90% at 50% 25%, #00290E 0%, #00220B 55%, #001A08 100%)" }}
     >
       {/* Edge decorations (desktop) */}
-      <img src="/testimonial-v2/decor-jar.png" alt="" aria-hidden className="pointer-events-none absolute left-0 hidden xl:block" style={{ top: dv(235), width: dv(68), height: dv(145), ...fade("90deg", "180deg") }} />
-      <img src="/testimonial-v2/decor-mortar.png" alt="" aria-hidden className="pointer-events-none absolute bottom-0 left-0 hidden xl:block" style={{ width: dv(205), height: dv(123), ...fade("90deg", "0deg") }} />
-      <img src="/testimonial-v2/decor-right.png" alt="" aria-hidden className="pointer-events-none absolute right-0 hidden xl:block" style={{ top: dv(230), width: dv(56), height: dv(206), ...fade("270deg", "180deg") }} />
+      <ProductMedia slot="testimonial-jar" sizes="220px"><img src="/testimonial-v2/decor-jar.png" alt="" aria-hidden className="pointer-events-none absolute left-0 hidden xl:block" style={{ top: dv(235), width: dv(68), height: dv(145), ...fade("90deg", "180deg") }} /></ProductMedia>
+      <ProductMedia slot="testimonial-mortar" sizes="220px"><img src="/testimonial-v2/decor-mortar.png" alt="" aria-hidden className="pointer-events-none absolute bottom-0 left-0 hidden xl:block" style={{ width: dv(205), height: dv(123), ...fade("90deg", "0deg") }} /></ProductMedia>
+      <ProductMedia slot="testimonial-right" sizes="220px"><img src="/testimonial-v2/decor-right.png" alt="" aria-hidden className="pointer-events-none absolute right-0 hidden xl:block" style={{ top: dv(230), width: dv(56), height: dv(206), ...fade("270deg", "180deg") }} /></ProductMedia>
 
       {/* ================= Desktop ================= */}
       <div className="mx-auto hidden max-w-[1440px] px-12 xl:block">
@@ -258,7 +259,7 @@ export default function ProductTestimonials({ items = SAMPLE_TESTIMONIALS }: { i
 
             {FEATURES.map((f, i) => (
               <div key={f.a}>
-                <img src={f.icon} alt="" className="mix-blend-lighten" style={at(f.l, 394, { width: u(f.w), height: u(f.h) })} />
+                <ProductMedia slot={`testimonial-feature-${i + 1}`}><img src={f.icon} alt="" className="mix-blend-lighten" style={at(f.l, 394, { width: u(f.w), height: u(f.h) })} /></ProductMedia>
                 <div style={at(f.tl, 394, { height: u(f.h), display: "flex", flexDirection: "column", justifyContent: "center" })}>
                   <p className="font-medium text-white" style={{ fontSize: u(14), lineHeight: u(18), margin: 0, whiteSpace: "nowrap" }}>{f.a}</p>
                   <p className="font-medium text-white/90" style={{ fontSize: u(14), lineHeight: u(18), margin: 0, whiteSpace: "nowrap" }}>{f.b}</p>
@@ -289,7 +290,7 @@ export default function ProductTestimonials({ items = SAMPLE_TESTIMONIALS }: { i
                   </div>
                   {t.verified && (
                     <span className="mt-0.5 flex items-center gap-1 text-[11.5px] font-medium text-[#D1E2C8]">
-                      <VerifiedTick style={{ width: 12, height: 12 }} /> Verified Buyer
+                      <ProductMedia slot="testimonial-verified"><VerifiedTick style={{ width: 12, height: 12 }} /></ProductMedia> Verified Buyer
                     </span>
                   )}
                 </div>
@@ -297,7 +298,7 @@ export default function ProductTestimonials({ items = SAMPLE_TESTIMONIALS }: { i
               {(t.rating ?? 0) > 0 && (
                 <div className="mt-2 flex gap-1 pl-[48px]">
                   {Array.from({ length: Math.round(t.rating ?? 0) }, (_, s) => (
-                    <Star key={s} className="h-[15px] w-[15px]" fill="#F5B400" color="#F5B400" strokeWidth={1} />
+                    <ProductMedia slot="testimonial-star" key={s}><Star className="h-[15px] w-[15px]" fill="#F5B400" color="#F5B400" strokeWidth={1} /></ProductMedia>
                   ))}
                 </div>
               )}
@@ -306,17 +307,17 @@ export default function ProductTestimonials({ items = SAMPLE_TESTIMONIALS }: { i
               </blockquote>
               <div className="mt-3 flex items-center justify-between border-t border-white/20 pt-2.5">
                 <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-white/80">
-                  <MapPin className="h-3.5 w-3.5 text-[#A8D38D]" fill="currentColor" stroke="#00220B" strokeWidth={1.5} /> {t.city}
+                  <ProductMedia slot="testimonial-pin"><MapPin className="h-3.5 w-3.5 text-[#A8D38D]" fill="currentColor" stroke="#00220B" strokeWidth={1.5} /></ProductMedia> {t.city}
                 </span>
-                <QuoteMark style={{ width: 22, height: 16 }} />
+                <ProductMedia slot="testimonial-quote"><QuoteMark style={{ width: 22, height: 16 }} /></ProductMedia>
               </div>
             </article>
           ))}
         </div>
         <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
-          {FEATURES.map((f) => (
+          {FEATURES.map((f, i) => (
             <div key={f.a} className="flex items-center gap-3">
-              <img src={f.icon} alt="" className="h-[40px] w-auto shrink-0 mix-blend-lighten" />
+              <ProductMedia slot={`testimonial-feature-${i + 1}`}><img src={f.icon} alt="" className="h-[40px] w-auto shrink-0 mix-blend-lighten" /></ProductMedia>
               <span className="text-[13px] font-medium leading-[1.3] text-white">
                 {f.a}
                 <br />

@@ -245,7 +245,9 @@ export const defaultPanchakarma: PanchakarmaContent = {
   },
 };
 
-export const { Provider: PanchakarmaProvider, usePage: usePanchakarma } = createCmsPage<PanchakarmaContent>(
+const panchakarmaPage = createCmsPage<PanchakarmaContent>(
   "panchakarma",
   defaultPanchakarma,
 );
+export const PanchakarmaProvider = panchakarmaPage.Provider;
+export const usePanchakarma = panchakarmaPage.usePage;
