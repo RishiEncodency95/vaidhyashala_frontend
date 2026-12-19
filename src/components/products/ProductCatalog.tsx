@@ -61,11 +61,12 @@ export interface Product {
 const GUIDANCE_IMAGE = "/product/vaidhyashala_product_page_images/14_product_guidance_consultation.webp";
 
 const categoryNames = builtinCategoryNames;
+const PHOTO_FIELDS = ["image", "galleryImage1", "galleryImage2", "galleryImage3"] as const;
 
 /** Fields of a product the website ships with, used where the admin's copy leaves one empty */
 const DEFAULTABLE = [
   "shortDescription", "description", "productType", "packOptions", "availability", "productInfo", "directions",
-  "usageNotes", "image", "imageAlt", "galleryImage1", "galleryImage2", "galleryImage3", "howToStep1", "howToStep2",
+  "usageNotes", "imageAlt", "howToStep1", "howToStep2",
   "howToStep3", "keyIngredients", "precautions", "netQuantity", "formulationType", "manufacturer", "shelfLife",
   "batchExpiry", "countryOfOrigin",
 ] as const;
@@ -76,7 +77,7 @@ const builtinFor = (p: ApiProduct) => {
   return builtinProducts.find((b) => keysOf(b).some((k) => keys.has(k)));
 };
 
-/** Admin product -> card. What the admin filled in wins; an empty field shows the website's own text or picture for it */
+/** Map the admin product to a storefront card and its details. */
 export const fromApi = (raw: ApiProduct): Product => {
   const bundled = builtinFor(raw);
   const p: ApiProduct = { ...raw };
@@ -87,10 +88,12 @@ export const fromApi = (raw: ApiProduct): Product => {
   // Price and M.R.P.: the admin's when set, otherwise the website's own (the herbal juices: ₹699). The checkout charges it the same way
   const price = Number(p.price) > 0 ? Number(p.price) : bundled?.price ?? 0;
   const mrp = Number(p.mrp) > 0 ? Number(p.mrp) : bundled?.mrp ?? 0;
-  const imageSrc = assetUrl(p.image) || GUIDANCE_IMAGE;
   const text = p.shortDescription || p.description || "";
-  // Main image, then the popup images the admin added (each picture once)
-  const gallery = Array.from(new Set([imageSrc, assetUrl(p.galleryImage1), assetUrl(p.galleryImage2), assetUrl(p.galleryImage3)].filter(Boolean)));
+  // Use the saved gallery as a whole so optional slots cleared in the admin stay empty.
+  const photoSource = PHOTO_FIELDS.some((key) => raw[key]?.trim()) ? raw : bundled;
+  const gallery = Array.from(new Set(PHOTO_FIELDS.map((key) => assetUrl(photoSource?.[key]?.trim())).filter(Boolean)));
+  if (gallery.length === 0) gallery.push(GUIDANCE_IMAGE);
+  const imageSrc = gallery[0];
   return {
     id: p._id,
     slug: p.slug || slugify(p.title),
