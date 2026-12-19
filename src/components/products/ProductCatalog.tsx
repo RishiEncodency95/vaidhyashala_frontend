@@ -251,8 +251,8 @@ export default function ProductCatalog() {
                   key={cat}
                   onClick={() => setSelectedCategory(value)}
                   className={`rounded-full px-4 py-1.5 sm:py-2 text-[13.5px] font-medium transition-all ${isActive
-                      ? "bg-[#0D3226] text-white shadow-2xs font-semibold"
-                      : "border border-[#DFD7CB] bg-white text-[#55645C] hover:border-[#0D3226] hover:text-[#0D3226]"
+                    ? "bg-[#0D3226] text-white shadow-2xs font-semibold"
+                    : "border border-[#DFD7CB] bg-white text-[#55645C] hover:border-[#0D3226] hover:text-[#0D3226]"
                     }`}
                 >
                   {cat}
@@ -342,14 +342,16 @@ export default function ProductCatalog() {
         </div>
 
         {/* Load More Button */}
-        <div className="mt-7 sm:mt-9 flex flex-col items-center justify-center text-center">
-          <button
-            onClick={() => setShown(Math.min(visibleCount + catalog.loadMoreStep, filteredProducts.length))}
-            className="inline-flex items-center gap-2 rounded-md border border-[#D5CDBC] bg-[#FAF8F3] px-6 py-2.5 text-[14px] font-medium text-[#0D3226] transition-all hover:bg-[#F3ECE0]"
-          >
-            <span>{catalog.loadMoreLabel}</span>
-            <ChevronDown className="h-4 w-4" />
-          </button>
+        <div className="mt-4 sm:mt-4 flex flex-col items-center justify-center text-center">
+          {visibleCount < filteredProducts.length && (
+            <button
+              onClick={() => setShown(Math.min(visibleCount + catalog.loadMoreStep, filteredProducts.length))}
+              className="inline-flex items-center gap-2 rounded-md border border-[#D5CDBC] bg-[#FAF8F3] px-6 py-2.5 text-[14px] font-medium text-[#0D3226] transition-all hover:bg-[#F3ECE0]"
+            >
+              <span>{catalog.loadMoreLabel}</span>
+              <ChevronDown className="h-4 w-4" />
+            </button>
+          )}
           <p className="mt-2 text-[12px] sm:text-[12.5px] font-medium text-[#7A8880]">
             {catalog.footnote}
           </p>

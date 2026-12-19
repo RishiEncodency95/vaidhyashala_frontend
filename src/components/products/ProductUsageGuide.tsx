@@ -409,20 +409,23 @@ export default function ProductUsageGuide({
           {/* Precautions */}
           <Card left={910} top={205} width={520} height={250} />
           <Tab left={908} top={175} width={262} height={37} size={18} textLeft={998} label="Precautions" icon={<ProductMedia slot="guide-precautions"><TriangleAlert style={{ width: u(26), height: u(24) }} strokeWidth={2} /></ProductMedia>} />
-          {/* All of them, in the card: what doesn't fit scrolls (the design's four fill it exactly) */}
-          <div className="[scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]" style={at(925, 220, { width: u(495), height: u(228), overflowY: "auto" })}>
+          {/* All of them, in the card: 4 points fit without scrolling; longer lists scroll */}
+          <div
+            className="[scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]"
+            style={at(922, 218, { width: u(498), height: u(230), overflowY: precautions.length > 4 ? "auto" : "visible" })}
+          >
             {precautions.map((t, i) => (
-              <div key={t} style={{ display: "flex", alignItems: "center", gap: u(21), minHeight: u(52), paddingLeft: u(25) }}>
-                <ProductMedia slot={`precaution-${i + 1}`}><img src={`/product-v2/prec${(i % 4) + 1}.png`} alt="" style={{ width: u(44), height: u(42), flexShrink: 0 }} /></ProductMedia>
+              <div key={t} style={{ display: "flex", alignItems: "center", gap: u(14), minHeight: u(42), paddingLeft: u(14) }}>
+                <ProductMedia slot={`precaution-${i + 1}`}><img src={`/product-v2/prec${(i % 4) + 1}.png`} alt="" style={{ width: u(38), height: u(36), flexShrink: 0 }} /></ProductMedia>
                 <p
                   className="font-medium"
                   style={{
-                    width: u(390),
-                    fontSize: u(13.5),
-                    lineHeight: u(19),
+                    width: u(422),
+                    fontSize: u(12.5),
+                    lineHeight: u(16.5),
                     color: "#222",
                     margin: 0,
-                    padding: `${u(8)} 0`,
+                    padding: `${u(4.5)} 0`,
                     borderTop: i > 0 ? `${u(1)} solid #EDEDED` : undefined,
                   }}
                 >
@@ -452,7 +455,7 @@ export default function ProductUsageGuide({
             )}
           </MobileCard>
           <MobileCard title="Precautions" icon={<ProductMedia slot="guide-precautions"><TriangleAlert className="h-5 w-5" /></ProductMedia>}>
-            <ul className="max-h-[200px] space-y-2 overflow-y-auto [scrollbar-color:#2D8717_#EEF5EB] [scrollbar-width:thin]">
+            <ul className="space-y-2.5">
               {precautions.map((t, i) => (
                 <li key={t} className="flex items-center gap-3 text-[13px] font-medium text-[#222]">
                   <ProductMedia slot={`precaution-${i + 1}`}><img src={`/product-v2/prec${(i % 4) + 1}.png`} alt="" className="h-[36px] w-[38px] shrink-0" /></ProductMedia>

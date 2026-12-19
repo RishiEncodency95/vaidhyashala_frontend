@@ -146,7 +146,7 @@ function AboutArtwork({ sources }: {
           fill
           sizes="20vw"
           onError={() => setIndex(index + 1)}
-          className={artwork.cropIngredients ? "object-cover object-bottom" : "object-contain object-right"}
+          className={artwork.cropIngredients ? "object-cover object-bottom" : "h-full w-full object-fill"}
         />
       </div>
     </div>
