@@ -9,6 +9,9 @@ import type { OpenMode } from "./Chatbot";
 import "./SaumyaAvatar.css";
 
 // The chat window and everything behind it: only needed once the page is idle, or Vidya is clicked
+// The backend (as the chat window reads it)
+const CHAT_API = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+
 const Chatbot = dynamic(() => import("./Chatbot"), { ssr: false });
 
 /* Vidya in the corner: her video (public/videos/hh.mp4, or he.mp4 for a visitor who chats in English; their backdrop
@@ -334,6 +337,19 @@ export function ChatbotLauncher() {
   const [clickedEarly, setClickedEarly] = useState<OpenMode | false>(false);
   // From the admin's Chatbot Manager: no chat at all when it is switched off (its launcher text isn't shown any more)
   const [settings, setSettings] = useState({ enabled: true, label: "" });
+  /* Admin → Chatbot Settings → Show on Website: asked before anything is shown, so a hidden chatbot never appears for a
+     moment (the chat's own code, which also reads it, loads only seconds later). Shown if the server can't be asked. */
+  const [shown, setShown] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${CHAT_API}/chat/config`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => setShown(body?.data?.enabled !== false))
+      .catch(() => {
+        if (!controller.signal.aborted) setShown(true);
+      });
+    return () => controller.abort();
+  }, []);
   const openChat = useRef<((mode?: OpenMode) => void) | null>(null);
 
   useEffect(() => {
@@ -360,7 +376,7 @@ export function ChatbotLauncher() {
     window.dispatchEvent(new CustomEvent(CHAT_EVENT, { detail: { open } }));
   };
 
-  if (pathname === "/careers/application-submitted" || !settings.enabled || dismissed) return null;
+  if (pathname === "/careers/application-submitted" || !shown || !settings.enabled || dismissed) return null;
 
   return (
     <>
